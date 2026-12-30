@@ -261,7 +261,7 @@ def cadena(est):
     if "copec" in m: return "Copec"
     if "shell" in m or "enex" in m: return "Shell"
     if "aramco" in m or "petrobras" in m: return "Aramco"
-    return m.title() if m else "Sin bandera"
+    return titulo(m) if m and m != "sin bandera" else "Sin bandera"
 
 def antiguedad_dias(fecha):
     try:

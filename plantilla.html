@@ -273,9 +273,10 @@ const RE0=regiones.includes("Metropolitana")?"Metropolitana":regiones[0];
 const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s.lon)));
 const puedeGPS=conXY.length>0&&("geolocation" in navigator);
 const KEY="bencina.tarjetas.v1";
-let st={co:comunasDe(RE0)[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
+const CO0=(()=>{const cs=comunasDe(RE0);if(cs.includes("Santiago"))return "Santiago";const n={};DATA.st.forEach(x=>{if(reDe(x)===RE0)n[x.co]=(n[x.co]||0)+1});return cs.slice().sort((a,b)=>n[b]-n[a])[0]||comunas[0]})();
+let st={co:CO0,dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
 try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
-const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||comunas[0]):st.co,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
+const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||CO0):st.co,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
 
 const HAY_AUTO=DATA.st.some(s=>["a93","a95","a97","adiesel"].some(k=>s[k]!=null));
 const precio=s=>{let v;if(st.aten==="auto")v=s["a"+st.fuel];else{if(Array.isArray(s.fb)&&s.fb.includes(st.fuel))return null;v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel]}const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
