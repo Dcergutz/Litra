@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Litra</title>
 <meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en el Gran Santiago con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; el resultado aparece como una boleta: precio del surtidor, menos el descuento de tu tarjeta, igual a tu precio real, con botones para llegar y abajo otras opciones. Diseño verde con boleta color papel y botón amarillo. También llamado comparador de bencina o calculadora de descuentos de combustible.">
-<meta name="theme-color" content="#2f6b3c">
+<meta name="theme-color" content="#34716a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Litra">
@@ -16,10 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Funnel+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---bg:#2f6b3c;--bg2:#245530;--line:#4a8357;--on:#fff;--onm:#dcefe0;--chipb:#5e9a6b;
---paper:#fffdf6;--ink:#1b2e1f;--mut:#5b6b5f;--dash:#cfcaba;--g:#2b6338;--soft:#eaf4ec;
---y:#f4e36b;--warn:#8a5a00;--warnbg:#fdf3dc;--old:#f4e36b}
-@media (prefers-color-scheme:dark){:root{--bg:#173d22;--bg2:#12301b;--line:#2f5a3a;--paper:#f1eee3;--soft:#dfeedf}}
+--bg:#34716a;--bg2:#2a5f58;--line:#4e8a83;--on:#fff;--onm:#ddf0ec;--chipb:#6fa9a1;
+--paper:#fdfefd;--ink:#12302c;--mut:#5a6e6a;--dash:#cdd8d5;--g:#1f6b62;--soft:#e4f3f0;
+--y:#7fd1c7;--warn:#8a5a00;--warnbg:#fdf3dc;--old:#f4e36b}
+@media (prefers-color-scheme:dark){:root{--bg:#1f4a45;--bg2:#183d39;--line:#2f5f59;--paper:#f2f5f4;--soft:#ddeeea}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg)}
@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .tag{margin:0;font-size:12px;color:var(--onm)}
 .loc{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;max-width:52%;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);cursor:pointer;font-weight:600;font-size:14px}
 .loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.loc svg{width:16px;height:16px;flex:none;fill:#bfe3c6}
+.loc svg{width:16px;height:16px;flex:none;fill:#bfe8e2}
 .ico{width:44px;height:44px;border-radius:999px;border:0;background:var(--bg2);display:grid;place-items:center;cursor:pointer;flex:none}
 .ico svg{width:20px;height:20px;fill:none;stroke:var(--on);stroke-width:1.8}
 .msg{margin:10px 4px 0;font-size:14px;color:var(--onm)}
@@ -41,7 +41,14 @@ h2.title{margin:18px 4px 0;font:700 clamp(26px,7.6vw,32px)/1.12 "Funnel Display"
 .fuels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .fuels button{min-height:44px;border-radius:999px;border:1px solid var(--chipb);background:none;color:var(--onm);font-weight:600;font-size:15px;cursor:pointer}
 .fuels button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink);font-weight:700}
+.aten{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding:3px;border-radius:999px;border:1px solid var(--chipb)}
+.aten button{min-height:38px;border:0;border-radius:999px;background:none;color:var(--onm);font:600 14px "Funnel Sans",sans-serif;cursor:pointer}
+.aten button[aria-pressed=true]{background:var(--on);color:var(--ink);font-weight:700}
 .opts2{display:flex;gap:8px;margin-top:8px}
+.lnk3{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.about p{margin:0 0 12px;font-size:15px;line-height:1.5}
+.about h5{margin:16px 0 4px;font:700 15px "Funnel Sans",sans-serif}
+.about .src{display:block;margin:2px 0 12px;font-size:13px;color:var(--mut)}
 .pill{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer;color:var(--onm)}
 .pill b{color:var(--on);font-weight:700}
 .pill svg{width:13px;height:13px;fill:none;stroke:var(--onm);stroke-width:2.4}
@@ -74,7 +81,7 @@ details.cond ul{margin:2px 0 0;padding-left:18px;color:var(--mut)}
 .acc{display:flex;gap:8px;margin-top:16px}
 .go{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:var(--y);color:var(--ink);font-weight:700;text-decoration:none}
 .go svg{width:18px;height:18px;fill:currentColor}
-.go.alt{flex:0 0 auto;padding:0 22px;background:none;color:var(--on);border:1.5px solid #bfe3c6}
+.go.alt{flex:0 0 auto;padding:0 22px;background:none;color:var(--on);border:1.5px solid #bfe8e2}
 .upd{font-size:12px;color:var(--onm);margin:12px 4px 0}
 .week{margin-top:22px;background:var(--bg2);border-radius:18px;padding:14px 12px 10px}
 .week h3{margin:0 4px;font-size:16px;font-weight:700}
@@ -99,19 +106,24 @@ li:last-child{border-bottom:0}
 li>div:first-child{flex:1}
 .nm{font-weight:600;font-size:15px;line-height:1.3;color:var(--on)}
 .sub{color:var(--onm);font-size:13px;margin-top:2px}
-.sub .up{color:#bff0c9;font-weight:700}.sub .dn{color:var(--old);font-weight:600}
+.sub .up{color:#c6f1ea;font-weight:700}.sub .dn{color:var(--old);font-weight:600}
 .old{color:var(--old);font-size:12px;font-weight:600;margin-top:2px}
 .pr{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr span{display:block;font-weight:500;font-size:12px;color:var(--onm);text-decoration:line-through}
 .empty{color:var(--onm);font-size:14px}
-.cards{margin-top:24px;background:var(--bg2);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.cards .t{font-weight:700}
-.cards .s{color:var(--onm);font-size:14px}
-.btn{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #bfe3c6;background:none;color:var(--on);font-weight:700;cursor:pointer}
+.cards{margin-top:10px;width:100%;min-height:56px;background:var(--bg2);border:1.5px solid transparent;border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.cards.nudge{border-color:var(--y)}
+.cards>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linejoin:round}
+.cards .tx{flex:1;min-width:0}
+.cards .t{font-weight:700;font-size:15px;color:var(--on)}
+.cards .s{color:var(--onm);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards .btn{min-height:40px;pointer-events:none}
+.lnk2{border:0;background:none;color:var(--g);font:700 13px "Funnel Sans",sans-serif;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
+.btn{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #bfe8e2;background:none;color:var(--on);font-weight:700;cursor:pointer}
 .foot{color:var(--onm);font-size:13px;margin:22px 4px 0;line-height:1.5}
 .foot p{margin:0 0 6px}
 dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:86vh;border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink)}
-dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
+dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
 .sh{padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;max-height:86vh}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--dash);margin:0 auto 12px}
 .shh{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -155,10 +167,16 @@ dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
   <h2 class="title" id="titulo" aria-live="polite"></h2>
 
   <div class="fuels" id="fuels" role="group" aria-label="Combustible"></div>
+  <div class="aten" id="aten" role="group" aria-label="Tipo de atención"></div>
   <div class="opts2">
     <button class="pill" id="diabtn" type="button" aria-haspopup="dialog">Día: <b id="dianame">Hoy</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
     <button class="pill" id="kmbtn" type="button" aria-haspopup="dialog" hidden>Radio: <b id="kmname">5 km</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
+  <button class="cards" id="cardsbtn" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>
+    <span class="tx"><span class="t" style="display:block">Mis tarjetas</span><span class="s" id="cardsum" style="display:block"></span></span>
+    <span class="btn">Cambiar</span>
+  </button>
 
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="acc" id="acc"></div>
@@ -168,14 +186,11 @@ dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
   <div class="sec"><h3 id="rtitle">Otras opciones</h3><span id="rcount"></span></div>
   <ol id="lista"></ol>
 
-  <div class="cards">
-    <div><div class="t">Mis tarjetas</div><div class="s" id="cardsum"></div></div>
-    <button class="btn" id="cardsbtn" type="button" aria-haspopup="dialog">Administrar</button>
-  </div>
 
   <footer class="foot">
     <p id="fuente"></p>
     <p>Confirma el descuento en la app de la estación o del banco antes de cargar.</p>
+    <p><button type="button" class="lnk3" data-about>Acerca de Litra y de sus datos</button></p>
   </footer>
 </div>
 
@@ -198,6 +213,20 @@ dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
   <div class="row"><button class="lnk" id="todas" type="button">Marcar todas</button><button class="lnk" id="ninguna" type="button">Ninguna</button></div>
   <div class="opts" id="cardlist" style="gap:0"></div></div></dialog>
 
+<dialog class="sheet" id="sh-about"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h4>Acerca de Litra</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="about" style="overflow:auto">
+    <p>Litra te dice dónde te conviene cargar en el Gran Santiago, sumando el precio del surtidor y el descuento de tus tarjetas para el día que elijas.</p>
+    <h5>De dónde salen los precios</h5>
+    <p>Los precios del surtidor son los que cada bencinera informa a la Comisión Nacional de Energía (CNE), los mismos que se ven en Bencina en Línea. Litra los trae una vez al día.</p>
+    <span class="src" id="aboutupd"></span>
+    <h5>Los descuentos</h5>
+    <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes. Pueden tener topes, días fijos o condiciones que cambian sin aviso.</p>
+    <h5>Antes de cargar</h5>
+    <p>Todos los precios y descuentos de Litra son referenciales. Confirma en el surtidor y en la app de tu banco antes de pagar. Litra no responde por errores en los datos que informan las bencineras, la CNE o los bancos, ni por lo que decidas con ellos.</p>
+    <p>Litra es un proyecto independiente: no pertenece a ninguna bencinera, banco ni a la CNE.</p>
+  </div></div></dialog>
+
 <dialog class="sheet" id="sh-aj"><div class="sh"><div class="grab"></div>
   <div class="shh"><h4>Ajustes</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <label class="field" for="kml"><span>Mi auto rinde (km/L)</span><input id="kml" type="number" inputmode="decimal" min="3" max="40" step="0.5" value="10"></label>
@@ -207,6 +236,7 @@ dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
   <p class="note">Con tu ubicación, la app suma el viaje de ida y vuelta (1,3 veces la distancia en línea recta) para decirte si conviene ir más lejos.</p>
   <p class="note">Los topes de cada descuento se aplican a tu carga. Tenpo se cuenta con su mínimo de $50 y el 7% de Bci sobre el precio de cada bencinera. Los descuentos se aplican igual a 93, 95, 97 y diésel.</p>
   <p class="note">Si una bencinera no informa a la CNE el cambio de precio de esta semana, Litra muestra la fecha del último precio que informó.</p>
+  <p class="note"><button type="button" class="lnk3" data-about>Acerca de Litra y de sus datos</button></p>
 </div></dialog>
 
 <script>
@@ -225,11 +255,13 @@ const comunas=[...new Set(DATA.st.map(s=>s.co))].sort((a,b)=>a.localeCompare(b,"
 const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s.lon)));
 const puedeGPS=conXY.length>0&&("geolocation" in navigator);
 const KEY="bencina.tarjetas.v1";
-let st={co:comunas[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",kml:10,lit:40,nmes:4};
-try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
-const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||comunas[0]):st.co,fuel:st.fuel,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
+let st={co:comunas[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
+try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
+const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||comunas[0]):st.co,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
 
-const precio=s=>{const v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel];const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const HAY_AUTO=DATA.st.some(s=>["a93","a95","a97","adiesel"].some(k=>s[k]!=null));
+const precio=s=>{let v;if(st.aten==="auto")v=s["a"+st.fuel];else{if(Array.isArray(s.fb)&&s.fb.includes(st.fuel))return null;v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel]}const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const atenName=()=>st.aten==="auto"?"autoservicio":"asistido";
 const rad=x=>x*Math.PI/180;
 function dist(s){if(!st.geo||!isFinite(parseFloat(s.lat)))return null;const la=parseFloat(s.lat),lo=parseFloat(s.lon),a=rad(la-st.geo.lat),b=rad(lo-st.geo.lon);const h=Math.sin(a/2)**2+Math.cos(rad(st.geo.lat))*Math.cos(rad(la))*Math.sin(b/2)**2;return 12742*Math.asin(Math.sqrt(h))}
 const km=d=>d==null?"":(d<1?Math.round(d*1000)+" m":d.toFixed(1).replace(".",",")+" km");
@@ -256,7 +288,7 @@ function condHTML(b){const d=b.d,li=[];li.push(esc(d.cond));li.push(/no indicado
 const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 // Los precios cambian los jueves: si el último precio informado es anterior al jueves pasado, la bencinera no actualizó.
 const corte=(()=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(DATA.fecha||"");const d=m?new Date(+m[3],+m[2]-1,+m[1]):new Date();d.setDate(d.getDate()-((d.getDay()+3)%7||7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
-const viejo=s=>{const f=String(s.fecha||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(f)&&f<corte?`La bencinera no actualiza su precio desde el ${+f.slice(8,10)} ${MESES[+f.slice(5,7)-1]}`:""};
+const viejo=s=>{const f=String((st.aten==="auto"&&s.fa)||s.fecha||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(f)&&f<corte?`La bencinera no actualiza su precio desde el ${+f.slice(8,10)} ${MESES[+f.slice(5,7)-1]}`:""};
 const ZZ='<svg class="zz" viewBox="0 0 343 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h343v2l-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10L7 2l-7 8Z"/></svg>';
 const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ALR='<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5M12 3 2 20h20Z"/></svg>';
@@ -285,12 +317,14 @@ function render(){
   $("locname").textContent=st.co;
   $("upd").textContent=`Precios CNE: ${DATA.fecha||"sin fecha"} · Descuentos de ${DATA.mes||"este mes"}, revisados el ${DATA.revisado||"—"}`;
   $("fuente").textContent=DATA.fuente||"";
+  $("aten").innerHTML=[["asi","Asistido"],["auto","Autoservicio"]].map(([k,n])=>`<button type="button" data-aten="${k}" aria-pressed="${k===st.aten}">${n}</button>`).join("");
+  $("aboutupd").textContent=`Última actualización de precios: ${DATA.fecha||"sin fecha"}`;
   $("fuels").innerHTML=FUELS.map(([k,n])=>`<button type="button" data-fuel="${k}" aria-pressed="${k===st.fuel}">${n}</button>`).join("");
   $("dianame").textContent=st.dia===hoy?"Hoy":DIAS[st.dia];
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
-  $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"}`;
+  $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"} · ${atenName()}`;
   const {cerca,rows,prox,aviso}=calc();
-  if(!rows.length){$("titulo").textContent=`No hay precio de ${fuelName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">Prueba otro combustible o comuna.</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
   const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
   $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
@@ -304,11 +338,11 @@ function render(){
   const ahorro=w.b?`<div class="verd">${CHK}<div>Con ${st.lit} L ahorras ${fmt(w.b.tot)}${cerca&&w.d!=null?`, ${fmt(Math.max(0,w.b.tot-viaje(w)))} después del viaje`:""}</div></div>`:"";
   $("hero").innerHTML=`<div class="paper">
     <div class="rhead"><div class="rname">${esc(w.s.ca)} · ${esc(w.s.di)}</div>${cerca&&w.d!=null?`<div class="rkm">${km(w.d)}</div>`:""}</div>
-    <div class="rsub">${esc(w.s.co)} · ${st.dia===hoy?"hoy":DIAS[st.dia].toLowerCase()} · ${esc(fuelName())}</div>
+    <div class="rsub">${esc(w.s.co)} · ${st.dia===hoy?"hoy":DIAS[st.dia].toLowerCase()} · ${esc(fuelName())} ${atenName()}</div>
     ${vj?`<div class="stale">${esc(vj)}</div>`:""}
     <div class="lines">
       <div class="ln"><span>Precio surtidor</span><span>${fmt(w.pr)}</span></div>
-      ${w.b?`<div class="ln dsc"><span>${esc(w.b.t)}${w.b.tope?" (con tope)":""}${estTag(w.b)}</span><span>−${fmt(w.b.v)}</span></div>`:`<div class="ln mut"><span>Sin descuento con tus tarjetas</span><span>$0</span></div>`}
+      ${w.b?`<div class="ln dsc"><span>${esc(w.b.t)}${w.b.tope?" (con tope)":""}${estTag(w.b)}</span><span>−${fmt(w.b.v)}</span></div>`:`<div class="ln mut"><span>Sin descuento con tus tarjetas<button type="button" class="lnk2" data-cards>Elegir</button></span><span>$0</span></div>`}
     </div>
     <div class="tot"><span>Tu precio real</span><b>${fmt(w.real)}</b></div>
     <div class="pl">por litro</div>
@@ -355,6 +389,7 @@ function mensual(w){
 }
 function cardsum(){
   const n=st.mis.length;
+  $("cardsbtn").classList.toggle("nudge",n===tarjetas.length||n===0);
   $("cardsum").textContent=n===tarjetas.length?"Todas marcadas · elige las tuyas":n===0?"Ninguna marcada":n===1?st.mis[0]:`${n} tarjetas · ${st.mis.slice(0,2).join(", ")}${n>2?"…":""}`;
 }
 function cardlist(){
@@ -376,8 +411,11 @@ document.addEventListener("click",e=>{
   if(t.tagName==="DIALOG"){cerrar(t);return}
   const c=t.closest("[data-close]");if(c){cerrar(c);return}
   const f=t.closest("[data-fuel]");if(f){st.fuel=f.dataset.fuel;render();return}
+  const at=t.closest("[data-aten]");if(at){st.aten=at.dataset.aten;render();return}
+  const ab=t.closest("[data-about]");if(ab){cerrar(ab);abrir("sh-about");return}
   const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;render()}cerrar(l);return}
   const d=t.closest("[data-dia]");if(d){st.dia=+d.dataset.dia;render();cerrar(d);return}
+  if(t.closest("[data-cards]")){cardlist();abrir("sh-cards");return}
   const k=t.closest("[data-km]");if(k){st.km=+k.dataset.km;render();cerrar(k);return}
 });
 $("locbtn").addEventListener("click",()=>{locopts();abrir("sh-loc")});
@@ -391,9 +429,9 @@ $("todas").addEventListener("click",()=>{st.mis=tarjetas.slice();cardlist();rend
 $("ninguna").addEventListener("click",()=>{st.mis=[];cardlist();render()});
 for(const id of ["kml","lit","nmes"])$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>0){st[id]=n;render()}});
 const h=window.claude&&window.claude.hot;
-if(h&&h.snapshot)h.snapshot(()=>({co:st.co===CERCA?null:st.co,dia:st.dia,mis:st.mis,q:st.q,fuel:st.fuel,kml:st.kml,lit:st.lit,nmes:st.nmes}));
+if(h&&h.snapshot)h.snapshot(()=>({co:st.co===CERCA?null:st.co,dia:st.dia,mis:st.mis,q:st.q,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}));
 const start=d=>{
-  if(d&&Array.isArray(d.mis)){st.mis=d.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(d.co))st.co=d.co;if(d.dia>=0&&d.dia<7)st.dia=d.dia;st.q=d.q||"";if(FUELS.some(f=>f[0]===d.fuel))st.fuel=d.fuel;if(d.kml>0)st.kml=d.kml;if(d.lit>0)st.lit=d.lit;if(d.nmes>0)st.nmes=d.nmes}
+  if(d&&Array.isArray(d.mis)){st.mis=d.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(d.co))st.co=d.co;if(d.dia>=0&&d.dia<7)st.dia=d.dia;st.q=d.q||"";if(FUELS.some(f=>f[0]===d.fuel))st.fuel=d.fuel;if(d.aten==="auto"||d.aten==="asi")st.aten=d.aten;if(d.kml>0)st.kml=d.kml;if(d.lit>0)st.lit=d.lit;if(d.nmes>0)st.nmes=d.nmes}
   $("buscar").value=st.q;$("kml").value=st.kml;$("lit").value=st.lit;$("nmes").value=st.nmes;render();
 };
 if(h&&h.ready)h.ready(start);else start(null);

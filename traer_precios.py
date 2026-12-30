@@ -185,8 +185,14 @@ def tipo_combustible(nombre):
             return g
     return None
 
+def es_autoservicio(nombre, aten):
+    """La CNE marca el autoservicio en el tipo de atención o con una A delante (A93, ADI)."""
+    n = norm(nombre).replace(" ", "")
+    return "auto" in norm(aten) or n.startswith(("a93", "a95", "a97", "adi")) or "autoserv" in n
+
 def precios_de(est):
-    """Devuelve ({'93':..., '95':..., '97':..., 'diesel':...}, fecha_del_93). Prefiere atención asistida."""
+    """Devuelve (asistido, autoservicio, fechas). asistido y autoservicio son {'93':..., '95':..., '97':..., 'diesel':...};
+    fechas[(tipo, es_auto)] es la fecha en que la bencinera informó ese precio."""
     out, auto, fechas = {}, {}, {}
     p = est.get("precios") if isinstance(est, dict) else None
     if p is None:
@@ -195,31 +201,26 @@ def precios_de(est):
     if isinstance(p, dict):
         for k, v in p.items():
             if isinstance(v, dict):
-                aten = norm(v.get("tipo_atencion") or v.get("atencion") or "asistido")
+                aten = v.get("tipo_atencion") or v.get("atencion") or ""
                 fecha = f"{v.get('fecha_actualizacion') or ''} {v.get('hora_actualizacion') or ''}".strip()
-                items.append((k, v.get("precio", v.get("valor")), "auto" if "auto" in aten else "asistido", fecha))
+                items.append((k, v.get("precio", v.get("valor")), es_autoservicio(k, aten), fecha))
             else:
-                items.append((k, v, "auto" if "auto" in norm(k) else "asistido", ""))
+                items.append((k, v, es_autoservicio(k, ""), ""))
     elif isinstance(p, list):
         for v in p:
             if isinstance(v, dict):
                 nom = buscar(v, "combustible", "nombre", "tipo", "nombre_largo", "nombre_corto")
-                aten = norm(buscar(v, "tipo_atencion", "atencion") or "asistido")
+                aten = buscar(v, "tipo_atencion", "atencion") or ""
                 fecha = str(buscar(v, "fecha_actualizacion", "fecha") or "")
-                items.append((nom, buscar(v, "precio", "valor"), "auto" if "auto" in aten else "asistido", fecha))
-    for nom, val, aten, fecha in items:
+                items.append((nom, buscar(v, "precio", "valor"), es_autoservicio(nom or "", aten), fecha))
+    for nom, val, es_auto, fecha in items:
         t, x = tipo_combustible(nom), numero(val)
         if t and x:
-            es_auto = aten.startswith("auto")
             destino = auto if es_auto else out
             if t not in destino:
                 destino[t] = x
                 fechas[(t, es_auto)] = fecha
-    for t, x in auto.items():
-        if t not in out:
-            out[t] = x
-            fechas[(t, False)] = fechas.get((t, True), "")
-    return out, fechas.get(("93", False), "")
+    return out, auto, fechas
 
 def cadena(est):
     d = est.get("distribuidor") if isinstance(est, dict) else None
@@ -268,7 +269,12 @@ def normalizar(raw, toda_region=False):
         if str(e.get("en_mantenimiento") or "0") not in ("0", "False", "false"):
             mantencion += 1
             continue
-        pr, fecha93 = precios_de(e)
+        asi, aut, fechas = precios_de(e)
+        pr = dict(asi)
+        respaldo = [t for t in aut if t not in asi]   # sin asistido: se usa el autoservicio (páginas antiguas)
+        for t in respaldo:
+            pr[t] = aut[t]
+        fecha93 = fechas.get(("93", False)) or fechas.get(("93", True), "")
         if "93" not in pr:
             sin_precio += 1
             continue
@@ -286,6 +292,12 @@ def normalizar(raw, toda_region=False):
             "lat": buscar(e, "latitud", "lat"), "lon": buscar(e, "longitud", "lng", "lon"),
             "fecha": fecha93,
         })
+        if aut:   # precios de autoservicio por separado, para el selector asistido / autoservicio
+            fila = salida[-1]
+            fila.update({"a93": aut.get("93"), "a95": aut.get("95"), "a97": aut.get("97"), "adiesel": aut.get("diesel"),
+                         "fa": fechas.get(("93", True), "")})
+            if respaldo:
+                fila["fb"] = respaldo
     print(f"Gran Santiago: {len(salida)} con precio 93; {sin_precio} sin 93; {viejos} con precio de más de {MAX_DIAS} días; {mantencion} en mantención.")
     return salida, sin_precio
 
@@ -305,7 +317,7 @@ def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
         "name": "Litra", "short_name": "Litra",
         "description": "Carga mejor. Paga menos.",
         "start_url": salida, "scope": "./", "display": "standalone",
-        "background_color": "#2f6b3c", "theme_color": "#2f6b3c", "lang": "es-CL",
+        "background_color": "#34716a", "theme_color": "#34716a", "lang": "es-CL",
         "icons": [{"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }
