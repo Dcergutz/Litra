@@ -117,9 +117,24 @@ def diagnostico(crudo, lista):
         print("Claves de la respuesta:", list(crudo)[:20])
     else:
         print("Tipo de respuesta:", type(crudo).__name__)
-    if lista:
-        print("Primera estación (recortada):")
-        print(json.dumps(lista[0], ensure_ascii=False, indent=1)[:3000])
+    claves = {}
+    for e in lista:
+        p = e.get("precios") if isinstance(e, dict) else None
+        if isinstance(p, dict):
+            for k, v in p.items():
+                aten = v.get("tipo_atencion") if isinstance(v, dict) else ""
+                claves[(k, aten)] = claves.get((k, aten), 0) + 1
+    print("Combustibles (clave, atención): cantidad ->", sorted(claves.items(), key=lambda x: -x[1])[:25])
+    rm = [e for e in lista if isinstance(e, dict) and "metropolitana" in norm(buscar(e, "nombre_region") or "")]
+    marcas = {}
+    for e in rm:
+        m = cadena(e); marcas[m] = marcas.get(m, 0) + 1
+    print(f"Estaciones en la RM: {len(rm)}. Marcas:", sorted(marcas.items(), key=lambda x: -x[1])[:15])
+    ejemplo = rm[0] if rm else (lista[0] if lista else None)
+    if ejemplo:
+        corto = {k: v for k, v in ejemplo.items() if k not in ("servicios", "metodos_de_pago")}
+        print("Ejemplo de estación (recortada):")
+        print(json.dumps(corto, ensure_ascii=False, indent=1)[:2500])
     print("-----------------------------------------------")
 
 # ---------- lectura flexible de la respuesta (la doc de v4 no publica los campos) ----------
@@ -141,16 +156,25 @@ def buscar(d, *claves):
     return None
 
 def numero(v):
-    try:
-        t = str(v).strip().replace("$", "").replace(" ", "")
-        if "," in t:                      # 1.465,0  ->  1465.0
-            t = t.replace(".", "").replace(",", ".")
-        elif t.count(".") == 1 and len(t.split(".")[1]) == 3:   # 1.465 -> 1465
-            t = t.replace(".", "")
-        x = float(t)
-        return round(x) if 300 <= x <= 5000 else None   # descarta precios absurdos
-    except (TypeError, ValueError):
+    """Convierte '1265.000', '1.265', '1265,5' o 1265.0 en un entero; None si no es un precio razonable."""
+    t = str(v if v is not None else "").strip().replace("$", "").replace(" ", "")
+    if not t:
         return None
+    candidatos = []
+    if "," in t:                                   # 1.265,0  ->  1265.0
+        candidatos.append(t.replace(".", "").replace(",", "."))
+    else:
+        candidatos.append(t)                       # 1265.000 (formato de la API de la CNE)
+        if t.count(".") == 1 and len(t.split(".")[1]) == 3:
+            candidatos.append(t.replace(".", ""))  # 1.265 con punto de miles
+    for c in candidatos:
+        try:
+            x = float(c)
+        except ValueError:
+            continue
+        if 300 <= x <= 5000:
+            return round(x)
+    return None
 
 def tipo_combustible(nombre):
     n = norm(nombre)
@@ -162,37 +186,57 @@ def tipo_combustible(nombre):
     return None
 
 def precios_de(est):
-    """Devuelve {'93':..., '95':..., '97':..., 'diesel':...}. Prefiere atención asistida."""
-    out, auto = {}, {}
-    p = buscar(est, "precios", "combustibles", "precio")
+    """Devuelve ({'93':..., '95':..., '97':..., 'diesel':...}, fecha_del_93). Prefiere atención asistida."""
+    out, auto, fechas = {}, {}, {}
+    p = est.get("precios") if isinstance(est, dict) else None
+    if p is None:
+        p = buscar(est, "precios", "combustibles", "precio")
     items = []
     if isinstance(p, dict):
         for k, v in p.items():
             if isinstance(v, dict):
-                items.append((k, buscar(v, "precio", "valor", "precio_asistido", "asistido"), "asistido"))
-                items.append((k, buscar(v, "precio_autoservicio", "autoservicio"), "auto"))
+                aten = norm(v.get("tipo_atencion") or v.get("atencion") or "asistido")
+                fecha = f"{v.get('fecha_actualizacion') or ''} {v.get('hora_actualizacion') or ''}".strip()
+                items.append((k, v.get("precio", v.get("valor")), "auto" if "auto" in aten else "asistido", fecha))
             else:
-                items.append((k, v, "autoservicio" if "auto" in norm(k) else "asistido"))
+                items.append((k, v, "auto" if "auto" in norm(k) else "asistido", ""))
     elif isinstance(p, list):
         for v in p:
             if isinstance(v, dict):
                 nom = buscar(v, "combustible", "nombre", "tipo", "nombre_largo", "nombre_corto")
                 aten = norm(buscar(v, "tipo_atencion", "atencion") or "asistido")
-                items.append((nom, buscar(v, "precio", "valor"), "auto" if "auto" in aten else "asistido"))
-    for nom, val, aten in items:
+                fecha = str(buscar(v, "fecha_actualizacion", "fecha") or "")
+                items.append((nom, buscar(v, "precio", "valor"), "auto" if "auto" in aten else "asistido", fecha))
+    for nom, val, aten, fecha in items:
         t, x = tipo_combustible(nom), numero(val)
         if t and x:
-            (auto if aten.startswith("auto") else out).setdefault(t, x)
+            es_auto = aten.startswith("auto")
+            destino = auto if es_auto else out
+            if t not in destino:
+                destino[t] = x
+                fechas[(t, es_auto)] = fecha
     for t, x in auto.items():
-        out.setdefault(t, x)
-    return out
+        if t not in out:
+            out[t] = x
+            fechas[(t, False)] = fechas.get((t, True), "")
+    return out, fechas.get(("93", False), "")
 
 def cadena(est):
-    m = norm(buscar(est, "marca", "distribuidor", "nombre_distribuidor", "razon_social", "bandera") or "")
+    d = est.get("distribuidor") if isinstance(est, dict) else None
+    m = d.get("marca") if isinstance(d, dict) else (d if isinstance(d, str) else None)
+    m = norm(m or buscar(est, "marca", "bandera") or "")
     if "copec" in m: return "Copec"
     if "shell" in m or "enex" in m: return "Shell"
     if "aramco" in m or "petrobras" in m: return "Aramco"
     return m.title() if m else "Sin bandera"
+
+def antiguedad_dias(fecha):
+    try:
+        f = datetime.strptime(str(fecha)[:10], "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return None
+    hoy = datetime.now(CHILE).replace(tzinfo=None) if CHILE else datetime.now()
+    return (hoy - f).days
 
 def lista_estaciones(r):
     if isinstance(r, list):
@@ -203,34 +247,46 @@ def lista_estaciones(r):
                 return r[k]
     return []
 
+MAX_DIAS = 45   # precios del 93 más viejos que esto se descartan (estación que no reporta)
+
 def normalizar(raw, toda_region=False):
-    salida, sin_precio = [], 0
+    salida, sin_precio, viejos, mantencion = [], 0, 0, 0
     for e in lista_estaciones(raw):
         e = e.get("data", e) if isinstance(e, dict) else e
+        if not isinstance(e, dict):
+            continue
         com = buscar(e, "nombre_comuna", "comuna")
         com = com.get("nombre") if isinstance(com, dict) else com
         reg = norm(buscar(e, "nombre_region", "region") or "")
-        idreg = str(buscar(e, "id_region", "codigo_region") or "")
+        idreg = str(buscar(e, "codigo_region", "id_region") or "")
         es_rm = "metropolitana" in reg or idreg in ("13", "RM")
         nombre = COMUNAS.get(norm(com))
-        if not nombre:
+        if not nombre or (reg and not es_rm):
             if not (toda_region and es_rm):
                 continue
             nombre = str(com).strip().title()
-        pr = precios_de(e)
+        if str(e.get("en_mantenimiento") or "0") not in ("0", "False", "false"):
+            mantencion += 1
+            continue
+        pr, fecha93 = precios_de(e)
         if "93" not in pr:
             sin_precio += 1
+            continue
+        dias = antiguedad_dias(fecha93)
+        if dias is not None and dias > MAX_DIAS:
+            viejos += 1
             continue
         calle = buscar(e, "direccion_calle", "direccion", "calle") or ""
         num = buscar(e, "direccion_numero", "numero") or ""
         salida.append({
-            "id": str(buscar(e, "id", "codigo", "id_estacion") or ""),
+            "id": str(buscar(e, "codigo", "id", "id_estacion") or ""),
             "co": nombre, "ca": cadena(e),
             "di": f"{calle} {num}".strip() or "Sin dirección",
             "p": pr["93"], "p95": pr.get("95"), "p97": pr.get("97"), "diesel": pr.get("diesel"),
             "lat": buscar(e, "latitud", "lat"), "lon": buscar(e, "longitud", "lng", "lon"),
-            "fecha": str(buscar(e, "fecha_hora_actualizacion", "fecha_actualizacion", "fecha") or ""),
+            "fecha": fecha93,
         })
+    print(f"Gran Santiago: {len(salida)} con precio 93; {sin_precio} sin 93; {viejos} con precio de más de {MAX_DIAS} días; {mantencion} en mantención.")
     return salida, sin_precio
 
 def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
