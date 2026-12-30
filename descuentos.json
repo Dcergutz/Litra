@@ -1,0 +1,459 @@
+{
+ "mes": "diciembre 2026",
+ "revisado": "29/12/2026",
+ "lista": [
+  {
+   "c": "Aramco",
+   "d": [
+    1
+   ],
+   "t": "Consorcio crédito",
+   "v": 150,
+   "p": null,
+   "tope": "$10.000/mes por titular",
+   "cond": "Pago en app Aramco",
+   "f": "BioBioChile 2 dic 2026",
+   "topeMes": 10000
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    2
+   ],
+   "t": "Hites Visa crédito",
+   "v": 200,
+   "p": null,
+   "tope": "$10.000/mes por titular",
+   "cond": "Tarjeta o app Aramco con tarjeta enrolada",
+   "f": "BioBioChile 2 dic 2026",
+   "topeMes": 10000
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    3
+   ],
+   "t": "Ripley Plus",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Crédito o débito; estaciones adheridas",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    3
+   ],
+   "t": "Ripley Silver",
+   "v": 125,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Crédito o débito; estaciones adheridas",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    3
+   ],
+   "t": "Ripley Gold",
+   "v": 150,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Crédito o débito; estaciones adheridas",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    4
+   ],
+   "t": "ABC Visa / La Polar crédito",
+   "v": 150,
+   "p": null,
+   "tope": "$10.000/mes por titular",
+   "cond": "Tarjeta o app Aramco; estaciones adheridas",
+   "f": "BioBioChile 2 dic 2026",
+   "topeMes": 10000
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    5
+   ],
+   "t": "Tenpo",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Desde $50 hasta $300; requiere misión en app Tenpo",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "el monto puede variar"
+   ]
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    6
+   ],
+   "t": "SBpay crédito",
+   "v": 150,
+   "p": null,
+   "tope": "$10.000/mes por titular",
+   "cond": "$150 con app Aramco, $100 con tarjeta física; SBpay Prime vie a dom",
+   "f": "BioBioChile 2 dic 2026",
+   "topeMes": 10000
+  },
+  {
+   "c": "Aramco",
+   "d": [
+    0
+   ],
+   "t": "SPIN crédito",
+   "v": 150,
+   "p": null,
+   "tope": "$10.000/mes por titular",
+   "cond": "Tarjeta física o app Aramco",
+   "f": "BioBioChile 2 dic 2026",
+   "topeMes": 10000
+  },
+  {
+   "c": "Shell",
+   "d": [
+    1
+   ],
+   "t": "Mercado Pago",
+   "v": 50,
+   "p": null,
+   "tope": "80 L, 1 carga al mes",
+   "cond": "Pago con Mercado Pago en app Shell",
+   "f": "BioBioChile 2 dic 2026",
+   "topeLitros": 80,
+   "cargasMes": 1
+  },
+  {
+   "c": "Shell",
+   "d": [
+    3
+   ],
+   "t": "Falabella crédito (CMR)",
+   "v": 100,
+   "p": null,
+   "tope": "$7.000 por carga, 2 cargas al mes (Neatpagos)",
+   "cond": "Solo crédito Banco Falabella",
+   "f": "BioBioChile 2 dic 2026",
+   "topeCarga": 7000,
+   "cargasMes": 2
+  },
+  {
+   "c": "Shell",
+   "d": [
+    4
+   ],
+   "t": "Scotiabank débito Visa",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Shell",
+   "d": [
+    4
+   ],
+   "t": "Scotiabank crédito Platinum o Gold",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Shell",
+   "d": [
+    4
+   ],
+   "t": "Scotiabank Mastercard Black",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Shell",
+   "d": [
+    4
+   ],
+   "t": "Scotiabank Signature o Infinite",
+   "v": 150,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Shell",
+   "d": [
+    4
+   ],
+   "t": "Scotiabank Wealth o Singular",
+   "v": 200,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Shell",
+   "d": [
+    5
+   ],
+   "t": "Tenpo",
+   "v": 50,
+   "p": null,
+   "tope": "$4.000 por carga (Neatpagos)",
+   "cond": "Cashback desde $50 hasta $300; app Shell o Micopiloto",
+   "f": "BioBioChile 2 dic 2026",
+   "topeCarga": 4000,
+   "est": [
+    "el monto puede variar",
+    "se devuelve después de cargar"
+   ]
+  },
+  {
+   "c": "Shell",
+   "d": [
+    6
+   ],
+   "t": "Los Héroes prepago",
+   "v": 300,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "App Shell; no aparece en BioBio",
+   "f": "Meganoticias 10 dic 2026 y Chócale dic 2026",
+   "est": [
+    "no confirmado en todas las fuentes"
+   ]
+  },
+  {
+   "c": "Shell",
+   "d": [
+    0
+   ],
+   "t": "BICE crédito",
+   "v": 100,
+   "p": null,
+   "tope": "$5.000, 1 carga al mes",
+   "cond": "App Shell",
+   "f": "BioBioChile 2 dic 2026",
+   "topeCarga": 5000,
+   "cargasMes": 1
+  },
+  {
+   "c": "Shell",
+   "d": [
+    0
+   ],
+   "t": "Security crédito",
+   "v": 100,
+   "p": null,
+   "tope": "$5.000, 1 carga al mes",
+   "cond": "Tarjeta de crédito Security",
+   "f": "BioBioChile 2 dic 2026",
+   "topeCarga": 5000,
+   "cargasMes": 1
+  },
+  {
+   "c": "Copec",
+   "d": [
+    1
+   ],
+   "t": "Cencosud Scotiabank Mastercard",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Tarjeta asociada a app Copec",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    1
+   ],
+   "t": "Jumbo Prime",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Código enviado por Jumbo Prime",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "requiere un código del banco"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    2
+   ],
+   "t": "Itaú Legend crédito",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Código enviado por Itaú",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "requiere un código del banco"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    2
+   ],
+   "t": "Líder Bci",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Tarjeta en app Copec",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    2
+   ],
+   "t": "Banco Internacional Mastercard",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Clásica, Gold o Black en app Copec",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    2
+   ],
+   "t": "BancoEstado RUTpay",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "QR desde app RUTpay",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    3
+   ],
+   "t": "Scotiabank crédito Visa",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Hasta $50; tarjeta en app Copec",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "el monto puede variar"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    4
+   ],
+   "t": "Bci crédito",
+   "v": null,
+   "p": 0.07,
+   "tope": "No indicado",
+   "cond": "7% de devolución desde Bci; app Copec",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "se devuelve después de cargar"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    5,
+    6,
+    0
+   ],
+   "t": "Santander Consumer",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Clientes con crédito automotriz al día; código",
+   "f": "BioBioChile 2 dic 2026 y Meganoticias 10 dic 2026",
+   "est": [
+    "requiere un código del banco",
+    "solo con crédito automotriz al día"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    5
+   ],
+   "t": "Tenpo",
+   "v": 50,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Desde $50; Tenpo Mastercard",
+   "f": "BioBioChile 2 dic 2026",
+   "est": [
+    "el monto puede variar"
+   ]
+  },
+  {
+   "c": "Copec",
+   "d": [
+    5
+   ],
+   "t": "Coopeuch débito o Dale",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Débito o prepago Dale",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    5
+   ],
+   "t": "Coopeuch crédito",
+   "v": 200,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Crédito Coopeuch",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    6
+   ],
+   "t": "MACHBANK crédito",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Tarjeta en app Copec",
+   "f": "BioBioChile 2 dic 2026"
+  },
+  {
+   "c": "Copec",
+   "d": [
+    0
+   ],
+   "t": "BICE Limitless crédito",
+   "v": 100,
+   "p": null,
+   "tope": "No indicado",
+   "cond": "Tarjeta en app Copec",
+   "f": "BioBioChile 2 dic 2026"
+  }
+ ]
+}
