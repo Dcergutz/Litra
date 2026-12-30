@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Litra</title>
+<meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en el Gran Santiago con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; arriba aparece el mejor precio real con botón para llegar y abajo un ranking en tarjetas. Diseño limpio tipo app móvil, verde, con modo claro y oscuro. También llamado comparador de bencina o calculadora de descuentos de combustible.">
+<meta name="theme-color" content="#377a45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Litra">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f5,#0c110e);--card:light-dark(#fff,#151c18);--ink:light-dark(#0f1a14,#edf3ef);--mut:light-dark(#617068,#93a29a);
+--line:light-dark(#e4ebe7,#243029);--g:light-dark(#377a45,#4fd08a);--gk:light-dark(#fff,#062814);--soft:light-dark(#e8f2ea,#12301f);--deep:light-dark(#1f5a2e,#7ee6ad);
+--warn:light-dark(#8a5a00,#f3c35b);--warnbg:light-dark(#fdf3dc,#33270b);--shadow:light-dark(0 1px 2px rgba(15,40,25,.06),0 0 0 transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:#377a45;display:grid;place-items:center;flex:none}
+.logo svg{width:26px;height:26px}
+.top h1{font-size:22px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.06em;color:var(--deep)}
+.top p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.ico{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8}
+.loc{margin-top:16px;width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:17px;text-align:left;box-shadow:var(--shadow)}
+.loc svg{width:20px;height:20px;flex:none}
+.loc .pin{fill:var(--g)}.loc .chev{margin-left:auto;fill:none;stroke:var(--mut);stroke-width:2}
+.filters{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.seg button{border:0;background:none;min-width:44px;min-height:38px;padding:0 10px;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--g);color:var(--gk)}
+.pill{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
+.pill svg{width:14px;height:14px;fill:none;stroke:var(--mut);stroke-width:2.2}
+.hero{margin-top:18px;background:var(--soft);border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:var(--gk);font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
+.badge svg{width:13px;height:13px;fill:currentColor}
+.price{font-size:clamp(52px,16vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:14px;color:var(--deep)}
+.price small{font-size:20px;font-weight:600;letter-spacing:0;color:var(--mut);margin-left:4px}
+.sta{font-weight:700;font-size:18px;margin-top:8px;line-height:1.25}
+.how{margin-top:4px;color:var(--mut);font-size:15px}
+.how b{color:var(--g);font-weight:700}
+.how s{opacity:.8}
+.verd{margin-top:14px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:15px;background:var(--card)}
+.verd.no{background:var(--warnbg);color:var(--warn)}
+.verd span{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:2px}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
+.sim div{background:var(--card);border-radius:14px;padding:10px 12px}
+.sim span{display:block;font-size:13px;color:var(--mut)}
+.sim b{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--deep)}
+.tiny{font-size:12px;color:var(--mut);margin:8px 0 0}
+.est{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+details.cond{margin-top:10px;font-size:14px}
+details.cond summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:36px;display:flex;align-items:center}
+details.cond ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}
+.upd{font-size:12px;color:var(--mut);margin:10px 2px 0}
+.mens{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
+.mens b{display:block;font-size:26px;font-weight:800;color:var(--deep)}
+.mens span{font-size:13px;color:var(--mut)}
+.go{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:var(--g);color:var(--gk);font-weight:700;text-decoration:none}
+.go svg{width:18px;height:18px;fill:currentColor}
+.deco{position:absolute;right:-14px;top:-10px;width:120px;height:120px;opacity:.12;fill:var(--g);pointer-events:none}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:26px 2px 10px}
+.sec h2{font-size:17px;margin:0;font-weight:800}
+.sec span{color:var(--mut);font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
+.brand{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none}
+.nm{font-weight:700;font-size:15px;line-height:1.25}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.sub .up{color:var(--g);font-weight:700}.sub .dn{color:var(--warn);font-weight:600}
+.pr{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pr span{display:block;font-weight:500;font-size:12px;color:var(--mut);text-decoration:line-through}
+li.first{border-color:var(--g)}
+.cards{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.cards .t{font-weight:700}
+.cards .s{color:var(--mut);font-size:14px}
+.btn{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--g);background:none;color:var(--g);font-weight:700;cursor:pointer}
+.foot{color:var(--mut);font-size:13px;margin-top:22px;line-height:1.5}
+.foot p{margin:0 0 6px}
+.msg{margin-top:10px;font-size:14px;color:var(--mut)}
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:86vh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(5,15,10,.45)}
+.sh{padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;max-height:86vh}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shh h3{margin:0;font-size:19px;font-weight:800}
+.x{border:0;background:var(--bg);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:20px}
+.opts{margin-top:12px;overflow-y:auto;min-height:0;display:grid;gap:6px;align-content:start}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:none;text-align:left;font-weight:600;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--g);background:var(--soft);color:var(--deep)}
+.opt svg{width:18px;height:18px;fill:var(--g);flex:none}
+.grid7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.grid7 .opt{justify-content:center;padding:0}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.field input{width:6.5em;font:700 16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
+.search{font:16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;margin-top:12px}
+.row{display:flex;gap:6px;margin-top:8px}
+.lnk{border:0;background:none;color:var(--g);font-weight:700;min-height:40px;padding:0 6px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--g);flex:none}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+@media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="8" height="15" rx="1.6"/><rect x="7.5" y="6.3" width="4" height="4" rx=".6"/><path d="M3.5 19.8h12M13.5 11.5h1.6a.9.9 0 0 1 .9.9v3.4a1.1 1.1 0 0 0 2.2 0V8.2l-1.6-1.8"/></svg></div>
+    <div><h1>LITRA</h1><p class="tag">Carga mejor. Paga menos.</p><p id="hsub" hidden></p></div>
+    <button class="ico" id="ajustes" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+
+  <button class="loc" id="locbtn" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+    <span id="locname">Comuna</span>
+    <svg viewBox="0 0 24 24" class="chev"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <p class="msg" id="geo" hidden></p>
+
+  <div class="filters">
+    <div class="seg" id="fuels" role="group" aria-label="Combustible"></div>
+    <button class="pill" id="diabtn" type="button" aria-haspopup="dialog"><span id="dianame">Hoy</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="pill" id="kmbtn" type="button" aria-haspopup="dialog" hidden><span id="kmname">5 km</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+
+  <section class="hero" id="hero" aria-live="polite"></section>
+  <p class="upd" id="upd"></p>
+
+  <div class="sec"><h2 id="rtitle">Ranking</h2><span id="rcount"></span></div>
+  <ol id="lista"></ol>
+
+  <div class="cards">
+    <div><div class="t">Mis tarjetas</div><div class="s" id="cardsum"></div></div>
+    <button class="btn" id="cardsbtn" type="button" aria-haspopup="dialog">Administrar</button>
+  </div>
+
+  <footer class="foot">
+    <p id="fuente"></p>
+    <p>Confirma el descuento en la app de la estación o del banco antes de cargar.</p>
+  </footer>
+</div>
+
+<dialog class="sheet" id="sh-loc"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h3>¿Dónde buscas?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="opts" id="locopts"></div></div></dialog>
+
+<dialog class="sheet" id="sh-dia"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h3>¿Qué día cargas?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="grid7" id="diaopts"></div>
+  <p class="note">Cada banco da su descuento un día distinto.</p></div></dialog>
+
+<dialog class="sheet" id="sh-km"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h3>¿Qué tan lejos?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="opts" id="kmopts"></div></div></dialog>
+
+<dialog class="sheet" id="sh-cards"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h3>Mis tarjetas</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <input class="search" id="buscar" type="search" placeholder="Buscar banco o tarjeta" aria-label="Buscar banco o tarjeta">
+  <div class="row"><button class="lnk" id="todas" type="button">Marcar todas</button><button class="lnk" id="ninguna" type="button">Ninguna</button></div>
+  <div class="opts" id="cardlist" style="gap:0"></div></div></dialog>
+
+<dialog class="sheet" id="sh-aj"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h3>Ajustes</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <label class="field" for="kml"><span>Mi auto rinde (km/L)</span><input id="kml" type="number" inputmode="decimal" min="3" max="40" step="0.5" value="10"></label>
+  <label class="field" for="lit"><span>Litros que cargo</span><input id="lit" type="number" inputmode="numeric" min="5" max="120" step="5" value="40"></label>
+  <label class="field" for="nmes"><span>Cargas al mes</span><input id="nmes" type="number" inputmode="numeric" min="1" max="31" step="1" value="4"></label>
+  <div class="mens"><span>Mi ahorro mensual estimado</span><b id="mensual">$0</b><span id="mensdet"></span></div>
+  <p class="note">Con tu ubicación, la app suma el viaje de ida y vuelta (1,3 veces la distancia en línea recta) para decirte si conviene ir más lejos.</p>
+  <p class="note">Los topes de cada descuento se aplican a tu carga. Tenpo se cuenta con su mínimo de $50 y el 7% de Bci sobre el precio de cada bencinera. Los descuentos se aplican igual a 93, 95, 97 y diésel.</p>
+</div></dialog>
+
+<script>
+{
+const DATA={"desc": [{"c": "Aramco", "d": [1], "t": "Consorcio crédito", "v": 150, "p": null, "tope": "$10.000/mes por titular", "cond": "Pago en app Aramco", "f": "BioBioChile 2 dic 2026", "topeMes": 10000}, {"c": "Aramco", "d": [2], "t": "Hites Visa crédito", "v": 200, "p": null, "tope": "$10.000/mes por titular", "cond": "Tarjeta o app Aramco con tarjeta enrolada", "f": "BioBioChile 2 dic 2026", "topeMes": 10000}, {"c": "Aramco", "d": [3], "t": "Ripley Plus", "v": 100, "p": null, "tope": "No indicado", "cond": "Crédito o débito; estaciones adheridas", "f": "BioBioChile 2 dic 2026"}, {"c": "Aramco", "d": [3], "t": "Ripley Silver", "v": 125, "p": null, "tope": "No indicado", "cond": "Crédito o débito; estaciones adheridas", "f": "BioBioChile 2 dic 2026"}, {"c": "Aramco", "d": [3], "t": "Ripley Gold", "v": 150, "p": null, "tope": "No indicado", "cond": "Crédito o débito; estaciones adheridas", "f": "BioBioChile 2 dic 2026"}, {"c": "Aramco", "d": [4], "t": "ABC Visa / La Polar crédito", "v": 150, "p": null, "tope": "$10.000/mes por titular", "cond": "Tarjeta o app Aramco; estaciones adheridas", "f": "BioBioChile 2 dic 2026", "topeMes": 10000}, {"c": "Aramco", "d": [5], "t": "Tenpo", "v": 50, "p": null, "tope": "No indicado", "cond": "Desde $50 hasta $300; requiere misión en app Tenpo", "f": "BioBioChile 2 dic 2026", "est": ["el monto puede variar"]}, {"c": "Aramco", "d": [6], "t": "SBpay crédito", "v": 150, "p": null, "tope": "$10.000/mes por titular", "cond": "$150 con app Aramco, $100 con tarjeta física; SBpay Prime vie a dom", "f": "BioBioChile 2 dic 2026", "topeMes": 10000}, {"c": "Aramco", "d": [0], "t": "SPIN crédito", "v": 150, "p": null, "tope": "$10.000/mes por titular", "cond": "Tarjeta física o app Aramco", "f": "BioBioChile 2 dic 2026", "topeMes": 10000}, {"c": "Shell", "d": [1], "t": "Mercado Pago", "v": 50, "p": null, "tope": "80 L, 1 carga al mes", "cond": "Pago con Mercado Pago en app Shell", "f": "BioBioChile 2 dic 2026", "topeLitros": 80, "cargasMes": 1}, {"c": "Shell", "d": [3], "t": "Falabella crédito (CMR)", "v": 100, "p": null, "tope": "$7.000 por carga, 2 cargas al mes (Neatpagos)", "cond": "Solo crédito Banco Falabella", "f": "BioBioChile 2 dic 2026", "topeCarga": 7000, "cargasMes": 2}, {"c": "Shell", "d": [4], "t": "Scotiabank débito Visa", "v": 50, "p": null, "tope": "No indicado", "cond": "App Shell", "f": "BioBioChile 2 dic 2026"}, {"c": "Shell", "d": [4], "t": "Scotiabank crédito Platinum o Gold", "v": 50, "p": null, "tope": "No indicado", "cond": "App Shell", "f": "BioBioChile 2 dic 2026"}, {"c": "Shell", "d": [4], "t": "Scotiabank Mastercard Black", "v": 100, "p": null, "tope": "No indicado", "cond": "App Shell", "f": "BioBioChile 2 dic 2026"}, {"c": "Shell", "d": [4], "t": "Scotiabank Signature o Infinite", "v": 150, "p": null, "tope": "No indicado", "cond": "App Shell", "f": "BioBioChile 2 dic 2026"}, {"c": "Shell", "d": [4], "t": "Scotiabank Wealth o Singular", "v": 200, "p": null, "tope": "No indicado", "cond": "App Shell", "f": "BioBioChile 2 dic 2026"}, {"c": "Shell", "d": [5], "t": "Tenpo", "v": 50, "p": null, "tope": "$4.000 por carga (Neatpagos)", "cond": "Cashback desde $50 hasta $300; app Shell o Micopiloto", "f": "BioBioChile 2 dic 2026", "topeCarga": 4000, "est": ["el monto puede variar", "se devuelve después de cargar"]}, {"c": "Shell", "d": [6], "t": "Los Héroes prepago", "v": 300, "p": null, "tope": "No indicado", "cond": "App Shell; no aparece en BioBio", "f": "Meganoticias 10 dic 2026 y Chócale dic 2026", "est": ["no confirmado en todas las fuentes"]}, {"c": "Shell", "d": [0], "t": "BICE crédito", "v": 100, "p": null, "tope": "$5.000, 1 carga al mes", "cond": "App Shell", "f": "BioBioChile 2 dic 2026", "topeCarga": 5000, "cargasMes": 1}, {"c": "Shell", "d": [0], "t": "Security crédito", "v": 100, "p": null, "tope": "$5.000, 1 carga al mes", "cond": "Tarjeta de crédito Security", "f": "BioBioChile 2 dic 2026", "topeCarga": 5000, "cargasMes": 1}, {"c": "Copec", "d": [1], "t": "Cencosud Scotiabank Mastercard", "v": 100, "p": null, "tope": "No indicado", "cond": "Tarjeta asociada a app Copec", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [1], "t": "Jumbo Prime", "v": 100, "p": null, "tope": "No indicado", "cond": "Código enviado por Jumbo Prime", "f": "BioBioChile 2 dic 2026", "est": ["requiere un código del banco"]}, {"c": "Copec", "d": [2], "t": "Itaú Legend crédito", "v": 100, "p": null, "tope": "No indicado", "cond": "Código enviado por Itaú", "f": "BioBioChile 2 dic 2026", "est": ["requiere un código del banco"]}, {"c": "Copec", "d": [2], "t": "Líder Bci", "v": 100, "p": null, "tope": "No indicado", "cond": "Tarjeta en app Copec", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [2], "t": "Banco Internacional Mastercard", "v": 100, "p": null, "tope": "No indicado", "cond": "Clásica, Gold o Black en app Copec", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [2], "t": "BancoEstado RUTpay", "v": 50, "p": null, "tope": "No indicado", "cond": "QR desde app RUTpay", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [3], "t": "Scotiabank crédito Visa", "v": 50, "p": null, "tope": "No indicado", "cond": "Hasta $50; tarjeta en app Copec", "f": "BioBioChile 2 dic 2026", "est": ["el monto puede variar"]}, {"c": "Copec", "d": [4], "t": "Bci crédito", "v": null, "p": 0.07, "tope": "No indicado", "cond": "7% de devolución desde Bci; app Copec", "f": "BioBioChile 2 dic 2026", "est": ["se devuelve después de cargar"]}, {"c": "Copec", "d": [5, 6, 0], "t": "Santander Consumer", "v": 100, "p": null, "tope": "No indicado", "cond": "Clientes con crédito automotriz al día; código", "f": "BioBioChile 2 dic 2026 y Meganoticias 10 dic 2026", "est": ["requiere un código del banco", "solo con crédito automotriz al día"]}, {"c": "Copec", "d": [5], "t": "Tenpo", "v": 50, "p": null, "tope": "No indicado", "cond": "Desde $50; Tenpo Mastercard", "f": "BioBioChile 2 dic 2026", "est": ["el monto puede variar"]}, {"c": "Copec", "d": [5], "t": "Coopeuch débito o Dale", "v": 100, "p": null, "tope": "No indicado", "cond": "Débito o prepago Dale", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [5], "t": "Coopeuch crédito", "v": 200, "p": null, "tope": "No indicado", "cond": "Crédito Coopeuch", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [6], "t": "MACHBANK crédito", "v": 100, "p": null, "tope": "No indicado", "cond": "Tarjeta en app Copec", "f": "BioBioChile 2 dic 2026"}, {"c": "Copec", "d": [0], "t": "BICE Limitless crédito", "v": 100, "p": null, "tope": "No indicado", "cond": "Tarjeta en app Copec", "f": "BioBioChile 2 dic 2026"}], "st": [{"co": "Maipú", "ca": "Copec", "di": "Av. Pajaritos 5200", "p": 1447, "p95": 1502, "p97": 1555, "diesel": 1381}, {"co": "Maipú", "ca": "Shell", "di": "5 de Abril 1290", "p": 1457, "p95": 1525, "p97": 1563, "diesel": 1394}, {"co": "Maipú", "ca": "Sin bandera", "di": "Alto Jahuel 35", "p": 1468, "p95": 1514, "p97": null, "diesel": 1407}, {"co": "Maipú", "ca": "Aramco", "di": "Av. Pajaritos 3439", "p": 1481, "p95": 1528, "p97": 1573, "diesel": 1385}, {"co": "Ñuñoa", "ca": "Okey", "di": "Av. República de Israel 1203", "p": 1475, "p95": 1525, "p97": 1574, "diesel": 1448}, {"co": "Ñuñoa", "ca": "Copec", "di": "Pedro de Valdivia 4298", "p": 1480, "p95": 1545, "p97": 1608, "diesel": 1411}, {"co": "Ñuñoa", "ca": "Shell", "di": "Av. José Pedro Alessandri 1135", "p": 1480, "p95": 1545, "p97": 1608, "diesel": 1411}, {"co": "Ñuñoa", "ca": "Aramco", "di": "José Pedro Alessandri 475", "p": 1488, "p95": 1538, "p97": 1601, "diesel": 1404}, {"co": "La Florida", "ca": "Shell", "di": "Av. Diego Portales 786", "p": 1477, "p95": 1535, "p97": 1633, "diesel": 1351}, {"co": "La Florida", "ca": "Copec", "di": "Av. La Florida 11215", "p": 1483, "p95": 1523, "p97": 1650, "diesel": 1368}, {"co": "La Florida", "ca": "Aramco", "di": "Vicuña Mackenna 9815", "p": 1493, "p95": 1545, "p97": 1601, "diesel": 1450}], "mes": "diciembre 2026", "revisado": "29/12/2026", "fecha": "29/12/2026 (ejemplo)", "fuente": "Datos de ejemplo: 11 bencineras con precios informados a la CNE al 29/12/2026, leídos en mibencina.cl. Descuentos según BioBioChile, Meganoticias y Chócale."};
+const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const CORTO=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const FUELS=[["93","93"],["95","95"],["97","97"],["diesel","Diésel"]];
+const BR={Copec:["#e30613","#fff"],Shell:["#fbce07","#c8102e"],Aramco:["#00843d","#fff"]};
+const CERCA="Cerca de mí";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-CL");
+const tarjetas=[...new Set(DATA.desc.map(d=>d.t))].sort((a,b)=>a.localeCompare(b,"es"));
+const comunas=[...new Set(DATA.st.map(s=>s.co))].sort((a,b)=>a.localeCompare(b,"es"));
+const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s.lon)));
+const puedeGPS=conXY.length>0&&("geolocation" in navigator);
+const KEY="bencina.tarjetas.v1";
+let st={co:comunas[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",kml:10,lit:40,nmes:4};
+try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
+const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||comunas[0]):st.co,fuel:st.fuel,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
+
+const precio=s=>{const v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel];const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const rad=x=>x*Math.PI/180;
+function dist(s){if(!st.geo||!isFinite(parseFloat(s.lat)))return null;const la=parseFloat(s.lat),lo=parseFloat(s.lon),a=rad(la-st.geo.lat),b=rad(lo-st.geo.lon);const h=Math.sin(a/2)**2+Math.cos(rad(st.geo.lat))*Math.cos(rad(la))*Math.sin(b/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+const km=d=>d==null?"":(d<1?Math.round(d*1000)+" m":d.toFixed(1).replace(".",",")+" km");
+const viaje=r=>r.d==null?0:2*1.3*r.d/st.kml*r.real;
+const total=r=>r.real*st.lit+viaje(r);
+const mapa=s=>isFinite(parseFloat(s.lat))?`https://www.google.com/maps/dir/?api=1&destination=${parseFloat(s.lat)},${parseFloat(s.lon)}`:"";
+const fuelName=()=>FUELS.find(f=>f[0]===st.fuel)[1];
+function mejor(s,dia,pr){
+  let best=null;
+  for(const d of DATA.desc){
+    if(d.c!==s.ca||!d.d.includes(dia)||!st.mis.includes(d.t))continue;
+    const base=d.v!=null?d.v:Math.round(d.p*pr),L=st.lit;
+    let tot=base*Math.min(L,d.topeLitros||L);
+    tot=Math.min(tot,d.topeCarga||Infinity,d.topeMes||Infinity);
+    const v=tot/L;
+    if(!best||v>best.v)best={v,base,tot,t:d.t,d,tope:tot<base*L-0.5};
+  }
+  return best;
+}
+const dl=b=>b.tope?`${esc(b.t)} −${fmt(b.v)}/L con tope`:`${esc(b.t)} −${fmt(b.base)}`;
+const estTag=b=>b&&b.d.est?'<span class="est">estimado</span>':"";
+function condHTML(b){const d=b.d,li=[];li.push(esc(d.cond));li.push(/no indicado/i.test(d.tope)?"Tope no informado por la fuente":"Tope: "+esc(d.tope));if(b.tope)li.push(`Con ${st.lit} L, el tope deja ${fmt(b.tot)} de descuento en total`);if(d.est)li.push("Estimado: "+esc(d.est.join(", ")));li.push("Fuente: "+esc(d.f));return `<details class="cond"><summary>Condiciones del descuento</summary><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+function brand(ca){const c=BR[ca]||["#8a968f","#fff"];return `<div class="brand" style="background:${c[0]};color:${c[1]}" aria-hidden="true">${esc((ca||"?").charAt(0).toUpperCase())}</div>`}
+
+function pedirGPS(){
+  if(!puedeGPS)return;
+  const g=$("geo");g.hidden=false;g.textContent="Buscando tu ubicación…";
+  try{navigator.geolocation.getCurrentPosition(p=>{st.geo={lat:p.coords.latitude,lon:p.coords.longitude};st.co=CERCA;g.hidden=true;render()},
+    ()=>{g.textContent="No pude usar tu ubicación. Elige una comuna.";},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
+  catch(e){g.textContent="Este navegador no deja usar la ubicación aquí. Elige una comuna."}
+}
+
+function calc(){
+  const cerca=st.co===CERCA&&!!st.geo;
+  const todos=DATA.st.filter(s=>precio(s)).map(s=>{const pr=precio(s),b=mejor(s,st.dia,pr);return{s,b,pr,real:pr-(b?b.v:0),d:dist(s)}});
+  let rows=cerca?todos.filter(r=>r.d!=null&&r.d<=st.km):todos.filter(r=>r.s.co===st.co),aviso="";
+  if(cerca&&!rows.length){rows=todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d).slice(0,5);aviso=`No hay bencineras a menos de ${st.km} km; te muestro las 5 más cercanas.`}
+  const prox=cerca?todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d)[0]:null;
+  if(cerca){rows.sort((a,b)=>total(a)-total(b));for(const r of rows)r.neto=Math.round(total(prox)-total(r))}
+  else rows.sort((a,b)=>a.real-b.real||a.pr-b.pr);
+  return {cerca,rows,prox,aviso};
+}
+
+function render(){
+  const hoy=new Date().getDay();
+  $("locname").textContent=st.co;
+  $("upd").textContent=`Precios CNE: ${DATA.fecha||"sin fecha"} · Descuentos de ${DATA.mes||"este mes"}, revisados el ${DATA.revisado||"—"}`;
+  $("fuente").textContent=DATA.fuente||"";
+  $("fuels").innerHTML=FUELS.map(([k,n])=>`<button type="button" data-fuel="${k}" aria-pressed="${k===st.fuel}">${n}</button>`).join("");
+  $("dianame").textContent=st.dia===hoy?"Hoy":DIAS[st.dia];
+  $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
+  $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"}`;
+  const {cerca,rows,prox,aviso}=calc();
+  if(!rows.length){$("hero").innerHTML=`<div class="sta">No hay precio de ${esc(fuelName())} aquí.</div><div class="how">Prueba otro combustible o comuna.</div>`;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  const w=rows[0];
+  let verd="";
+  if(cerca&&prox){
+    if(w.s===prox.s)verd=`<div class="verd">La más cercana es también la que más te conviene.</div>`;
+    else if(w.neto>0)verd=`<div class="verd">Conviene ir: ahorras ${fmt(w.neto)} frente a la más cercana<span>En ${st.lit} L, ya descontado el viaje. La más cercana: ${esc(prox.s.ca)} a ${km(prox.d)}, ${fmt(prox.real)}/L.</span></div>`;
+    else verd=`<div class="verd no">No conviene ir más lejos<span>Carga en ${esc(prox.s.ca)} · ${esc(prox.s.di)}, a ${km(prox.d)}.</span></div>`;
+  }
+  $("hero").innerHTML=`<svg class="deco" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8a1 1 0 0 1 1 1v7h1.5a2 2 0 0 1 2 2v3.5a1 1 0 0 0 2 0V9.4l-2.3-2.3 1.4-1.4 2.6 2.6c.2.2.3.4.3.7v7.5a3 3 0 0 1-6 0V13H14v7h1v2H3v-2h1V4a1 1 0 0 1 1-1Zm1 2v5h6V5H6Z"/></svg>
+    <span class="badge"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>${cerca?"Lo que más te conviene":"Mejor precio"}</span>
+    <div class="price">${fmt(w.real)}<small>/L</small></div>
+    <div class="sta">${esc(w.s.ca)} · ${esc(w.s.di)}</div>
+    <div class="how">${w.b?`<b>${dl(w.b)}</b>${estTag(w.b)} · <s>${fmt(w.pr)}</s>`:"Sin descuento con tus tarjetas ese día"}${cerca&&w.d!=null?` · a ${km(w.d)}`:""}</div>
+    ${verd}${aviso?`<div class="verd no">${esc(aviso)}</div>`:""}
+    ${w.b?`<div class="sim"><div><span>Ahorro vs lista</span><b>${fmt(w.b.tot)}</b></div>${cerca&&w.d!=null?`<div><span>Después del viaje</span><b>${fmt(Math.max(0,w.b.tot-viaje(w)))}</b></div>`:""}</div>
+    <p class="tiny">Estimado para ${st.lit} L${cerca&&w.d!=null?`, con un viaje de unos ${fmt(viaje(w))}`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
+    ${mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 2.9L13.4 21Z"/></svg>Cómo llegar</a>`:""}`;
+  $("rtitle").textContent=cerca?`Cerca de ti (${st.km} km)`:`En ${st.co}`;
+  $("rcount").textContent=`${rows.length} bencinera${rows.length===1?"":"s"}`;
+  $("lista").innerHTML=rows.map((r,i)=>{
+    const ex=[];
+    if(cerca&&r.d!=null)ex.push(km(r.d));
+    ex.push(r.b?dl(r.b)+estTag(r.b):"Sin descuento");
+    let nt="";
+    if(cerca&&prox&&r.s!==prox.s)nt=r.neto>0?` · <span class="up">ahorras ${fmt(r.neto)}</span>`:` · <span class="dn">pierdes ${fmt(-r.neto)}</span>`;
+    return `<li class="${i===0?"first":""}">${brand(r.s.ca)}
+      <div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div></div>
+      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join("");
+  mensual(w);cardsum();save();
+}
+function mensual(w){
+  let m=0,det="Marca tus tarjetas para estimarlo.";
+  if(w&&w.b){const d=w.b.d,n=st.nmes;m=d.cargasMes?Math.min(n,d.cargasMes)*w.b.tot:w.b.tot*n;if(d.topeMes)m=Math.min(m,d.topeMes);
+    det=`${n} cargas de ${st.lit} L en ${w.s.ca} · ${w.s.di} con ${w.b.t}, ${st.dia===new Date().getDay()?"hoy":"el "+DIAS[st.dia].toLowerCase()}.${d.topeMes||d.cargasMes?" Ya considera el tope del mes.":""}`}
+  else if(w)det="Con tus tarjetas no hay descuento en la mejor opción de este día.";
+  $("mensual").textContent=fmt(m);$("mensdet").textContent=det;
+}
+function cardsum(){
+  const n=st.mis.length;
+  $("cardsum").textContent=n===tarjetas.length?"Todas marcadas · elige las tuyas":n===0?"Ninguna marcada":n===1?st.mis[0]:`${n} tarjetas · ${st.mis.slice(0,2).join(", ")}${n>2?"…":""}`;
+}
+function cardlist(){
+  const q=st.q.trim().toLowerCase();
+  $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}</span></label>`}).join("");
+}
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+function locopts(){
+  const top=puedeGPS?`<button class="opt" type="button" data-loc="${CERCA}" aria-pressed="${st.co===CERCA}">${PIN}${st.geo?CERCA:"Usar mi ubicación"}</button>`:"";
+  $("locopts").innerHTML=top+comunas.map(c=>`<button class="opt" type="button" data-loc="${esc(c)}" aria-pressed="${c===st.co}">${esc(c)}</button>`).join("");
+}
+function diaopts(){const hoy=new Date().getDay();$("diaopts").innerHTML=[1,2,3,4,5,6,0].map(i=>`<button class="opt" type="button" data-dia="${i}" aria-pressed="${i===st.dia}">${CORTO[i]}${i===hoy?" · hoy":""}</button>`).join("")}
+function kmopts(){$("kmopts").innerHTML=[2,5,10].map(k=>`<button class="opt" type="button" data-km="${k}" aria-pressed="${k===st.km}">A ${k} km o menos</button>`).join("")}
+function abrir(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute("open","")}}
+function cerrar(el){const d=el.closest?el.closest("dialog"):null;if(d){try{d.close()}catch(e){d.removeAttribute("open")}}}
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.tagName==="DIALOG"){cerrar(t);return}
+  const c=t.closest("[data-close]");if(c){cerrar(c);return}
+  const f=t.closest("[data-fuel]");if(f){st.fuel=f.dataset.fuel;render();return}
+  const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;render()}cerrar(l);return}
+  const d=t.closest("[data-dia]");if(d){st.dia=+d.dataset.dia;render();cerrar(d);return}
+  const k=t.closest("[data-km]");if(k){st.km=+k.dataset.km;render();cerrar(k);return}
+});
+$("locbtn").addEventListener("click",()=>{locopts();abrir("sh-loc")});
+$("diabtn").addEventListener("click",()=>{diaopts();abrir("sh-dia")});
+$("kmbtn").addEventListener("click",()=>{kmopts();abrir("sh-km")});
+$("cardsbtn").addEventListener("click",()=>{cardlist();abrir("sh-cards")});
+$("ajustes").addEventListener("click",()=>abrir("sh-aj"));
+$("cardlist").addEventListener("change",e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;st.mis=e.target.checked?[...new Set([...st.mis,t])]:st.mis.filter(x=>x!==t);render()});
+$("buscar").addEventListener("input",e=>{st.q=e.target.value;cardlist()});
+$("todas").addEventListener("click",()=>{st.mis=tarjetas.slice();cardlist();render()});
+$("ninguna").addEventListener("click",()=>{st.mis=[];cardlist();render()});
+for(const id of ["kml","lit","nmes"])$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>0){st[id]=n;render()}});
+const h=window.claude&&window.claude.hot;
+if(h&&h.snapshot)h.snapshot(()=>({co:st.co===CERCA?null:st.co,dia:st.dia,mis:st.mis,q:st.q,fuel:st.fuel,kml:st.kml,lit:st.lit,nmes:st.nmes}));
+const start=d=>{
+  if(d&&Array.isArray(d.mis)){st.mis=d.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(d.co))st.co=d.co;if(d.dia>=0&&d.dia<7)st.dia=d.dia;st.q=d.q||"";if(FUELS.some(f=>f[0]===d.fuel))st.fuel=d.fuel;if(d.kml>0)st.kml=d.kml;if(d.lit>0)st.lit=d.lit;if(d.nmes>0)st.nmes=d.nmes}
+  $("buscar").value=st.q;$("kml").value=st.kml;$("lit").value=st.lit;$("nmes").value=st.nmes;render();
+};
+if(h&&h.ready)h.ready(start);else start(null);
+pedirGPS();
+}
+</script>
+</body>
+</html>
