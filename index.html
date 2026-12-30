@@ -76,6 +76,20 @@ details.cond ul{margin:2px 0 0;padding-left:18px;color:var(--mut)}
 .go svg{width:18px;height:18px;fill:currentColor}
 .go.alt{flex:0 0 auto;padding:0 22px;background:none;color:var(--on);border:1.5px solid #bfe3c6}
 .upd{font-size:12px;color:var(--onm);margin:12px 4px 0}
+.week{margin-top:22px;background:var(--bg2);border-radius:18px;padding:14px 12px 10px}
+.week h3{margin:0 4px;font-size:16px;font-weight:700}
+.week p{margin:2px 4px 0;font-size:13px;color:var(--onm)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:12px}
+.days button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-height:96px;padding:8px 0 7px;border:0;border-radius:12px;background:none;color:var(--onm);cursor:pointer}
+.days .bar{width:10px;border-radius:5px;background:var(--chipb)}
+.days .best .bar{background:var(--y)}
+.days .pv{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--on)}
+.days .dd{font-size:12px;font-weight:600}
+.days .best .dd{color:var(--y)}
+.days button[aria-pressed=true]{background:var(--paper);color:var(--mut)}
+.days button[aria-pressed=true] .pv{color:var(--ink)}
+.days button[aria-pressed=true].best .dd{color:var(--g)}
+.days button[aria-pressed=true].best .bar{background:var(--g)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:28px 4px 4px}
 .sec h3{font-size:16px;margin:0;font-weight:700}
 .sec span{color:var(--onm);font-size:14px}
@@ -148,6 +162,7 @@ dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
 
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="acc" id="acc"></div>
+  <section class="week" id="week" aria-label="Tu precio real cada día" hidden></section>
   <p class="upd" id="upd"></p>
 
   <div class="sec"><h3 id="rtitle">Otras opciones</h3><span id="rcount"></span></div>
@@ -254,9 +269,9 @@ function pedirGPS(){
   catch(e){g.textContent="Este navegador no deja usar la ubicación aquí. Elige una comuna."}
 }
 
-function calc(){
+function calc(dia=st.dia){
   const cerca=st.co===CERCA&&!!st.geo;
-  const todos=DATA.st.filter(s=>precio(s)).map(s=>{const pr=precio(s),b=mejor(s,st.dia,pr);return{s,b,pr,real:pr-(b?b.v:0),d:dist(s)}});
+  const todos=DATA.st.filter(s=>precio(s)).map(s=>{const pr=precio(s),b=mejor(s,dia,pr);return{s,b,pr,real:pr-(b?b.v:0),d:dist(s)}});
   let rows=cerca?todos.filter(r=>r.d!=null&&r.d<=st.km):todos.filter(r=>r.s.co===st.co),aviso="";
   if(cerca&&!rows.length){rows=todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d).slice(0,5);aviso=`No hay bencineras a menos de ${st.km} km; te muestro las 5 más cercanas.`}
   const prox=cerca?todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d)[0]:null;
@@ -275,7 +290,7 @@ function render(){
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
   $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"}`;
   const {cerca,rows,prox,aviso}=calc();
-  if(!rows.length){$("titulo").textContent=`No hay precio de ${fuelName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">Prueba otro combustible o comuna.</div></div>${ZZ}`;$("acc").innerHTML="";$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  if(!rows.length){$("titulo").textContent=`No hay precio de ${fuelName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">Prueba otro combustible o comuna.</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
   const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
   $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
@@ -313,7 +328,23 @@ function render(){
     const vj=viejo(r.s);
     return `<li><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
       <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join(""):`<li class="empty">No hay más bencineras aquí.</li>`;
-  mensual(w);cardsum();save();
+  semana();mensual(w);cardsum();save();
+}
+function semana(){
+  const hoy=new Date().getDay(),orden=[1,2,3,4,5,6,0];
+  const v=orden.map(d=>{const r=calc(d).rows[0];return {d,p:r?r.real:null}});
+  const ok=v.filter(x=>x.p!=null);
+  if(ok.length<2){$("week").hidden=true;return}
+  const min=Math.min(...ok.map(x=>x.p)),max=Math.max(...ok.map(x=>x.p));
+  const desde=[0,1,2,3,4,5,6].map(i=>(hoy+i)%7);
+  const best=desde.find(d=>{const x=v.find(y=>y.d===d);return x&&x.p!=null&&Math.round(x.p)===Math.round(min)});
+  const sel=v.find(x=>x.d===st.dia),dif=sel&&sel.p!=null?Math.round(sel.p-min):0;
+  const nom=d=>d===hoy?"hoy":"el "+DIAS[d].toLowerCase();
+  const txt=max-min<1?"Con tus tarjetas, el precio es el mismo toda la semana.":dif<1?`${nom(st.dia).charAt(0).toUpperCase()+nom(st.dia).slice(1)} es el día más barato con tus tarjetas.`:`${nom(best).charAt(0).toUpperCase()+nom(best).slice(1)} pagas ${fmt(dif)} menos por litro que ${nom(st.dia)}.`;
+  $("week").hidden=false;
+  $("week").innerHTML=`<h3>Tu precio real cada día</h3><p>${esc(txt)}</p><div class="days">${v.map(x=>{
+    const h=x.p==null?6:Math.round(10+44*(max-min<1?1:(max-x.p)/(max-min)));
+    return `<button type="button" data-dia="${x.d}" aria-pressed="${x.d===st.dia}" class="${x.d===best&&max-min>=1?"best":""}" aria-label="${DIAS[x.d]}: ${x.p==null?"sin precio":fmt(x.p)+" por litro"}"><span class="pv">${x.p==null?"—":Math.round(x.p).toLocaleString("es-CL")}</span><span class="bar" style="height:${h}px"></span><span class="dd">${x.d===hoy?"Hoy":CORTO[x.d]}</span></button>`}).join("")}</div>`;
 }
 function mensual(w){
   let m=0,det="Marca tus tarjetas para estimarlo.";
