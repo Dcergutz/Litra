@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Litra</title>
-<meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en el Gran Santiago con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; arriba aparece el mejor precio real con botón para llegar y abajo un ranking en tarjetas. Diseño limpio tipo app móvil, verde, con modo claro y oscuro. También llamado comparador de bencina o calculadora de descuentos de combustible.">
-<meta name="theme-color" content="#377a45">
+<meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en el Gran Santiago con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; el resultado aparece como una boleta: precio del surtidor, menos el descuento de tu tarjeta, igual a tu precio real, con botones para llegar y abajo otras opciones. Diseño verde con boleta color papel y botón amarillo. También llamado comparador de bencina o calculadora de descuentos de combustible.">
+<meta name="theme-color" content="#2f6b3c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Litra">
@@ -13,133 +13,143 @@
 <link rel="icon" type="image/png" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Funnel+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f7f5,#0c110e);--card:light-dark(#fff,#151c18);--ink:light-dark(#0f1a14,#edf3ef);--mut:light-dark(#617068,#93a29a);
---line:light-dark(#e4ebe7,#243029);--g:light-dark(#377a45,#4fd08a);--gk:light-dark(#fff,#062814);--soft:light-dark(#e8f2ea,#12301f);--deep:light-dark(#1f5a2e,#7ee6ad);
---warn:light-dark(#8a5a00,#f3c35b);--warnbg:light-dark(#fdf3dc,#33270b);--shadow:light-dark(0 1px 2px rgba(15,40,25,.06),0 0 0 transparent)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#2f6b3c;--bg2:#245530;--line:#4a8357;--on:#fff;--onm:#dcefe0;--chipb:#5e9a6b;
+--paper:#fffdf6;--ink:#1b2e1f;--mut:#5b6b5f;--dash:#cfcaba;--g:#2b6338;--soft:#eaf4ec;
+--y:#f4e36b;--warn:#8a5a00;--warnbg:#fdf3dc;--old:#f4e36b}
+@media (prefers-color-scheme:dark){:root{--bg:#173d22;--bg2:#12301b;--line:#2f5a3a;--paper:#f1eee3;--soft:#dfeedf}}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--on);font:16px/1.45 "Funnel Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .app{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 button{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.top{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;background:#377a45;display:grid;place-items:center;flex:none}
-.logo svg{width:26px;height:26px}
-.top h1{font-size:22px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.06em;color:var(--deep)}
-.top p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.ico{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
-.ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8}
-.loc{margin-top:16px;width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:17px;text-align:left;box-shadow:var(--shadow)}
-.loc svg{width:20px;height:20px;flex:none}
-.loc .pin{fill:var(--g)}.loc .chev{margin-left:auto;fill:none;stroke:var(--mut);stroke-width:2}
-.filters{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.filters::-webkit-scrollbar{display:none}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
-.seg button{border:0;background:none;min-width:44px;min-height:38px;padding:0 10px;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--g);color:var(--gk)}
-.pill{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer}
-.pill svg{width:14px;height:14px;fill:none;stroke:var(--mut);stroke-width:2.2}
-.hero{margin-top:18px;background:var(--soft);border-radius:24px;padding:20px;position:relative;overflow:hidden}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:var(--gk);font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
-.badge svg{width:13px;height:13px;fill:currentColor}
-.price{font-size:clamp(52px,16vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:14px;color:var(--deep)}
-.price small{font-size:20px;font-weight:600;letter-spacing:0;color:var(--mut);margin-left:4px}
-.sta{font-weight:700;font-size:18px;margin-top:8px;line-height:1.25}
-.how{margin-top:4px;color:var(--mut);font-size:15px}
-.how b{color:var(--g);font-weight:700}
-.how s{opacity:.8}
-.verd{margin-top:14px;padding:10px 12px;border-radius:12px;font-weight:700;font-size:15px;background:var(--card)}
-.verd.no{background:var(--warnbg);color:var(--warn)}
-.verd span{display:block;font-weight:500;color:var(--mut);font-size:14px;margin-top:2px}
-.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:14px}
-.sim div{background:var(--card);border-radius:14px;padding:10px 12px}
-.sim span{display:block;font-size:13px;color:var(--mut)}
-.sim b{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--deep)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;padding:0 4px}
+.word{display:flex;align-items:center;gap:8px;margin:0;font:800 26px/1 "Funnel Display",sans-serif;letter-spacing:-.02em;color:var(--on)}
+.word svg{width:26px;height:26px;flex:none}
+.tag{margin:0;font-size:12px;color:var(--onm)}
+.loc{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;max-width:52%;padding:0 14px;border:0;border-radius:999px;background:var(--bg2);cursor:pointer;font-weight:600;font-size:14px}
+.loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc svg{width:16px;height:16px;flex:none;fill:#bfe3c6}
+.ico{width:44px;height:44px;border-radius:999px;border:0;background:var(--bg2);display:grid;place-items:center;cursor:pointer;flex:none}
+.ico svg{width:20px;height:20px;fill:none;stroke:var(--on);stroke-width:1.8}
+.msg{margin:10px 4px 0;font-size:14px;color:var(--onm)}
+h2.title{margin:18px 4px 0;font:700 clamp(26px,7.6vw,32px)/1.12 "Funnel Display",sans-serif;letter-spacing:-.015em;color:var(--on)}
+.fuels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.fuels button{min-height:44px;border-radius:999px;border:1px solid var(--chipb);background:none;color:var(--onm);font-weight:600;font-size:15px;cursor:pointer}
+.fuels button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--ink);font-weight:700}
+.opts2{display:flex;gap:8px;margin-top:8px}
+.pill{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:var(--bg2);font-weight:600;font-size:14px;cursor:pointer;color:var(--onm)}
+.pill b{color:var(--on);font-weight:700}
+.pill svg{width:13px;height:13px;fill:none;stroke:var(--onm);stroke-width:2.4}
+.hero{margin-top:18px;color:var(--ink)}
+.paper{background:var(--paper);border-radius:18px 18px 0 0;padding:20px 20px 18px}
+.zz{display:block;width:100%;height:12px;fill:var(--paper)}
+.rhead{display:flex;align-items:baseline;gap:10px}
+.rname{font-weight:700;font-size:16px;line-height:1.3;flex:1}
+.rkm{color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.rsub{color:var(--mut);font-size:13px;margin-top:2px}
+.lines{margin-top:14px;border-top:1.5px dashed var(--dash);padding-top:10px;display:grid;gap:6px;font:400 14px/1.4 "DM Mono",ui-monospace,monospace}
+.ln{display:flex;justify-content:space-between;gap:12px}
+.ln span:last-child{white-space:nowrap}
+.ln.dsc{color:var(--g)}.ln.dsc span:last-child{font-weight:500}
+.ln.mut{color:var(--mut)}
+.tot{margin-top:12px;border-top:1.5px dashed var(--dash);padding-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tot span{font-weight:700;font-size:15px;padding-bottom:10px}
+.tot b{font:800 clamp(52px,16vw,64px)/1 "Funnel Display",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.pl{text-align:right;color:var(--mut);font-size:13px;font-weight:500;margin-top:2px}
+.est{display:inline-block;font:700 11px "Funnel Sans",sans-serif;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.stale{margin-top:10px;font-size:13px;font-weight:600;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:7px 10px}
+.verd{margin-top:14px;display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.verd svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:var(--g);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.verd.no{background:var(--warnbg);color:var(--warn)}.verd.no svg{stroke:var(--warn)}
+.verd small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
 .tiny{font-size:12px;color:var(--mut);margin:8px 0 0}
-.est{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
-details.cond{margin-top:10px;font-size:14px}
-details.cond summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:36px;display:flex;align-items:center}
-details.cond ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}
-.upd{font-size:12px;color:var(--mut);margin:10px 2px 0}
-.mens{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
-.mens b{display:block;font-size:26px;font-weight:800;color:var(--deep)}
-.mens span{font-size:13px;color:var(--mut)}
-.go{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:var(--g);color:var(--gk);font-weight:700;text-decoration:none}
+details.cond{margin-top:6px;font-size:14px}
+details.cond summary{cursor:pointer;color:var(--g);font-weight:600;min-height:40px;display:flex;align-items:center}
+details.cond ul{margin:2px 0 0;padding-left:18px;color:var(--mut)}
+.acc{display:flex;gap:8px;margin-top:16px}
+.go{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:var(--y);color:var(--ink);font-weight:700;text-decoration:none}
 .go svg{width:18px;height:18px;fill:currentColor}
-.gos{display:flex;gap:8px;margin-top:14px}.gos .go{margin-top:0;flex:1}.gos .go.alt{flex:0 0 auto;padding:0 18px;background:transparent;color:var(--g);border:1.5px solid var(--g)}
-.deco{position:absolute;right:-14px;top:-10px;width:120px;height:120px;opacity:.12;fill:var(--g);pointer-events:none}
-.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:26px 2px 10px}
-.sec h2{font-size:17px;margin:0;font-weight:800}
-.sec span{color:var(--mut);font-size:14px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
-.brand{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none}
-.nm{font-weight:700;font-size:15px;line-height:1.25}
-.sub{color:var(--mut);font-size:13px;margin-top:2px}
-.sub .up{color:var(--g);font-weight:700}.sub .dn{color:var(--warn);font-weight:600}
-.pr{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.pr span{display:block;font-weight:500;font-size:12px;color:var(--mut);text-decoration:line-through}
-li.first{border-color:var(--g)}
-.cards{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.go.alt{flex:0 0 auto;padding:0 22px;background:none;color:var(--on);border:1.5px solid #bfe3c6}
+.upd{font-size:12px;color:var(--onm);margin:12px 4px 0}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:28px 4px 4px}
+.sec h3{font-size:16px;margin:0;font-weight:700}
+.sec span{color:var(--onm);font-size:14px}
+ol{list-style:none;margin:0 4px;padding:0}
+li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 0}
+li:last-child{border-bottom:0}
+li>div:first-child{flex:1}
+.nm{font-weight:600;font-size:15px;line-height:1.3;color:var(--on)}
+.sub{color:var(--onm);font-size:13px;margin-top:2px}
+.sub .up{color:#bff0c9;font-weight:700}.sub .dn{color:var(--old);font-weight:600}
+.old{color:var(--old);font-size:12px;font-weight:600;margin-top:2px}
+.pr{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr span{display:block;font-weight:500;font-size:12px;color:var(--onm);text-decoration:line-through}
+.empty{color:var(--onm);font-size:14px}
+.cards{margin-top:24px;background:var(--bg2);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .cards .t{font-weight:700}
-.cards .s{color:var(--mut);font-size:14px}
-.btn{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--g);background:none;color:var(--g);font-weight:700;cursor:pointer}
-.foot{color:var(--mut);font-size:13px;margin-top:22px;line-height:1.5}
+.cards .s{color:var(--onm);font-size:14px}
+.btn{margin-left:auto;flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #bfe3c6;background:none;color:var(--on);font-weight:700;cursor:pointer}
+.foot{color:var(--onm);font-size:13px;margin:22px 4px 0;line-height:1.5}
 .foot p{margin:0 0 6px}
-.msg{margin-top:10px;font-size:14px;color:var(--mut)}
-dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:86vh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
-dialog.sheet::backdrop{background:rgba(5,15,10,.45)}
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:86vh;border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(5,20,10,.5)}
 .sh{padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;max-height:86vh}
-.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--dash);margin:0 auto 12px}
 .shh{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.shh h3{margin:0;font-size:19px;font-weight:800}
-.x{border:0;background:var(--bg);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:20px}
+.shh h4{margin:0;font:700 20px "Funnel Display",sans-serif}
+.x{border:0;background:#efebdf;width:40px;height:40px;border-radius:999px;cursor:pointer;font-size:20px;color:var(--ink)}
 .opts{margin-top:12px;overflow-y:auto;min-height:0;display:grid;gap:6px;align-content:start}
-.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:none;text-align:left;font-weight:600;cursor:pointer}
-.opt[aria-pressed=true]{border-color:var(--g);background:var(--soft);color:var(--deep)}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--dash);background:none;text-align:left;font-weight:600;cursor:pointer;color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--g);background:var(--soft);color:var(--g)}
 .opt svg{width:18px;height:18px;fill:var(--g);flex:none}
 .grid7{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .grid7 .opt{justify-content:center;padding:0}
-.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.field input{width:6.5em;font:700 16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
-.search{font:16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;margin-top:12px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--dash)}
+.field input{width:6.5em;font:700 16px "Funnel Sans",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--dash);border-radius:12px;background:#fff;color:var(--ink);text-align:right}
+.search{font:16px "Funnel Sans",sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--dash);border-radius:12px;background:#fff;color:var(--ink);width:100%;margin-top:12px}
 .row{display:flex;gap:6px;margin-top:8px}
 .lnk{border:0;background:none;color:var(--g);font-weight:700;min-height:40px;padding:0 6px;cursor:pointer}
-.chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;border-bottom:1px dashed var(--dash);cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--g);flex:none}
 .note{color:var(--mut);font-size:14px;margin:12px 0 0}
+.mens{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
+.mens b{display:block;font:800 28px "Funnel Display",sans-serif;color:var(--g)}
+.mens span{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="8" height="15" rx="1.6"/><rect x="7.5" y="6.3" width="4" height="4" rx=".6"/><path d="M3.5 19.8h12M13.5 11.5h1.6a.9.9 0 0 1 .9.9v3.4a1.1 1.1 0 0 0 2.2 0V8.2l-1.6-1.8"/></svg></div>
-    <div><h1>LITRA</h1><p class="tag">Carga mejor. Paga menos.</p><p id="hsub" hidden></p></div>
+    <div>
+      <h1 class="word"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="8" height="15" rx="1.6"/><rect x="7.5" y="6.3" width="4" height="4" rx=".6"/><path d="M3.5 19.8h12M13.5 11.5h1.6a.9.9 0 0 1 .9.9v3.4a1.1 1.1 0 0 0 2.2 0V8.2l-1.6-1.8"/></svg>litra</h1>
+      <p class="tag">Carga mejor. Paga menos.</p><p id="hsub" hidden></p>
+    </div>
+    <button class="loc" id="locbtn" type="button" aria-haspopup="dialog" aria-label="Elegir dónde buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      <span id="locname">Comuna</span>
+    </button>
     <button class="ico" id="ajustes" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
-
-  <button class="loc" id="locbtn" type="button" aria-haspopup="dialog">
-    <svg viewBox="0 0 24 24" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-    <span id="locname">Comuna</span>
-    <svg viewBox="0 0 24 24" class="chev"><path d="m6 9 6 6 6-6"/></svg>
-  </button>
   <p class="msg" id="geo" hidden></p>
 
-  <div class="filters">
-    <div class="seg" id="fuels" role="group" aria-label="Combustible"></div>
-    <button class="pill" id="diabtn" type="button" aria-haspopup="dialog"><span id="dianame">Hoy</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-    <button class="pill" id="kmbtn" type="button" aria-haspopup="dialog" hidden><span id="kmname">5 km</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <h2 class="title" id="titulo" aria-live="polite"></h2>
+
+  <div class="fuels" id="fuels" role="group" aria-label="Combustible"></div>
+  <div class="opts2">
+    <button class="pill" id="diabtn" type="button" aria-haspopup="dialog">Día: <b id="dianame">Hoy</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="pill" id="kmbtn" type="button" aria-haspopup="dialog" hidden>Radio: <b id="kmname">5 km</b><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
 
   <section class="hero" id="hero" aria-live="polite"></section>
+  <div class="acc" id="acc"></div>
   <p class="upd" id="upd"></p>
 
-  <div class="sec"><h2 id="rtitle">Ranking</h2><span id="rcount"></span></div>
+  <div class="sec"><h3 id="rtitle">Otras opciones</h3><span id="rcount"></span></div>
   <ol id="lista"></ol>
 
   <div class="cards">
@@ -154,32 +164,33 @@ dialog.sheet::backdrop{background:rgba(5,15,10,.45)}
 </div>
 
 <dialog class="sheet" id="sh-loc"><div class="sh"><div class="grab"></div>
-  <div class="shh"><h3>¿Dónde buscas?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="shh"><h4>¿Dónde buscas?</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="opts" id="locopts"></div></div></dialog>
 
 <dialog class="sheet" id="sh-dia"><div class="sh"><div class="grab"></div>
-  <div class="shh"><h3>¿Qué día cargas?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="shh"><h4>¿Qué día cargas?</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="grid7" id="diaopts"></div>
   <p class="note">Cada banco da su descuento un día distinto.</p></div></dialog>
 
 <dialog class="sheet" id="sh-km"><div class="sh"><div class="grab"></div>
-  <div class="shh"><h3>¿Qué tan lejos?</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="shh"><h4>¿Qué tan lejos?</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="opts" id="kmopts"></div></div></dialog>
 
 <dialog class="sheet" id="sh-cards"><div class="sh"><div class="grab"></div>
-  <div class="shh"><h3>Mis tarjetas</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="shh"><h4>Mis tarjetas</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <input class="search" id="buscar" type="search" placeholder="Buscar banco o tarjeta" aria-label="Buscar banco o tarjeta">
   <div class="row"><button class="lnk" id="todas" type="button">Marcar todas</button><button class="lnk" id="ninguna" type="button">Ninguna</button></div>
   <div class="opts" id="cardlist" style="gap:0"></div></div></dialog>
 
 <dialog class="sheet" id="sh-aj"><div class="sh"><div class="grab"></div>
-  <div class="shh"><h3>Ajustes</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="shh"><h4>Ajustes</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <label class="field" for="kml"><span>Mi auto rinde (km/L)</span><input id="kml" type="number" inputmode="decimal" min="3" max="40" step="0.5" value="10"></label>
   <label class="field" for="lit"><span>Litros que cargo</span><input id="lit" type="number" inputmode="numeric" min="5" max="120" step="5" value="40"></label>
   <label class="field" for="nmes"><span>Cargas al mes</span><input id="nmes" type="number" inputmode="numeric" min="1" max="31" step="1" value="4"></label>
   <div class="mens"><span>Mi ahorro mensual estimado</span><b id="mensual">$0</b><span id="mensdet"></span></div>
   <p class="note">Con tu ubicación, la app suma el viaje de ida y vuelta (1,3 veces la distancia en línea recta) para decirte si conviene ir más lejos.</p>
   <p class="note">Los topes de cada descuento se aplican a tu carga. Tenpo se cuenta con su mínimo de $50 y el 7% de Bci sobre el precio de cada bencinera. Los descuentos se aplican igual a 93, 95, 97 y diésel.</p>
+  <p class="note">Si una bencinera no informa a la CNE el cambio de precio de esta semana, Litra muestra la fecha del último precio que informó.</p>
 </div></dialog>
 
 <script>
@@ -226,7 +237,13 @@ function mejor(s,dia,pr){
 const dl=b=>b.tope?`${esc(b.t)} −${fmt(b.v)}/L con tope`:`${esc(b.t)} −${fmt(b.base)}`;
 const estTag=b=>b&&b.d.est?'<span class="est">estimado</span>':"";
 function condHTML(b){const d=b.d,li=[];li.push(esc(d.cond));li.push(/no indicado/i.test(d.tope)?"Tope no informado por la fuente":"Tope: "+esc(d.tope));if(b.tope)li.push(`Con ${st.lit} L, el tope deja ${fmt(b.tot)} de descuento en total`);if(d.est)li.push("Estimado: "+esc(d.est.join(", ")));li.push("Fuente: "+esc(d.f));return `<details class="cond"><summary>Condiciones del descuento</summary><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
-function brand(ca){const c=BR[ca]||["#8a968f","#fff"];return `<div class="brand" style="background:${c[0]};color:${c[1]}" aria-hidden="true">${esc((ca||"?").charAt(0).toUpperCase())}</div>`}
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+// Los precios cambian los jueves: si el último precio informado es anterior al jueves pasado, la bencinera no actualizó.
+const corte=(()=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(DATA.fecha||"");const d=m?new Date(+m[3],+m[2]-1,+m[1]):new Date();d.setDate(d.getDate()-((d.getDay()+3)%7||7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+const viejo=s=>{const f=String(s.fecha||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(f)&&f<corte?`La bencinera no actualiza su precio desde el ${+f.slice(8,10)} ${MESES[+f.slice(5,7)-1]}`:""};
+const ZZ='<svg class="zz" viewBox="0 0 343 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h343v2l-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10-8-10-8 10L7 2l-7 8Z"/></svg>';
+const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ALR='<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5M12 3 2 20h20Z"/></svg>';
 
 function pedirGPS(){
   if(!puedeGPS)return;
@@ -257,34 +274,44 @@ function render(){
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
   $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"}`;
   const {cerca,rows,prox,aviso}=calc();
-  if(!rows.length){$("hero").innerHTML=`<div class="sta">No hay precio de ${esc(fuelName())} aquí.</div><div class="how">Prueba otro combustible o comuna.</div>`;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  if(!rows.length){$("titulo").textContent=`No hay precio de ${fuelName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">Prueba otro combustible o comuna.</div></div>${ZZ}`;$("acc").innerHTML="";$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
+  const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
+  $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
   let verd="";
   if(cerca&&prox){
-    if(w.s===prox.s)verd=`<div class="verd">La más cercana es también la que más te conviene.</div>`;
-    else if(w.neto>0)verd=`<div class="verd">Conviene ir: ahorras ${fmt(w.neto)} frente a la más cercana<span>En ${st.lit} L, ya descontado el viaje. La más cercana: ${esc(prox.s.ca)} a ${km(prox.d)}, ${fmt(prox.real)}/L.</span></div>`;
-    else verd=`<div class="verd no">No conviene ir más lejos<span>Carga en ${esc(prox.s.ca)} · ${esc(prox.s.di)}, a ${km(prox.d)}.</span></div>`;
+    if(w.s===prox.s)verd=`<div class="verd">${CHK}<div>La más cercana es también la que más te conviene.</div></div>`;
+    else if(w.neto>0)verd=`<div class="verd">${CHK}<div>Conviene ir: ahorras ${fmt(w.neto)} frente a la más cercana<small>En ${st.lit} L, ya descontado el viaje. La más cercana: ${esc(prox.s.ca)} a ${km(prox.d)}, ${fmt(prox.real)}/L.</small></div></div>`;
+    else verd=`<div class="verd no">${ALR}<div>No conviene ir más lejos<small>Carga en ${esc(prox.s.ca)} · ${esc(prox.s.di)}, a ${km(prox.d)}.</small></div></div>`;
   }
-  $("hero").innerHTML=`<svg class="deco" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8a1 1 0 0 1 1 1v7h1.5a2 2 0 0 1 2 2v3.5a1 1 0 0 0 2 0V9.4l-2.3-2.3 1.4-1.4 2.6 2.6c.2.2.3.4.3.7v7.5a3 3 0 0 1-6 0V13H14v7h1v2H3v-2h1V4a1 1 0 0 1 1-1Zm1 2v5h6V5H6Z"/></svg>
-    <span class="badge"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9Z"/></svg>${cerca?"Lo que más te conviene":"Mejor precio"}</span>
-    <div class="price">${fmt(w.real)}<small>/L</small></div>
-    <div class="sta">${esc(w.s.ca)} · ${esc(w.s.di)}</div>
-    <div class="how">${w.b?`<b>${dl(w.b)}</b>${estTag(w.b)} · <s>${fmt(w.pr)}</s>`:"Sin descuento con tus tarjetas ese día"}${cerca&&w.d!=null?` · a ${km(w.d)}`:""}</div>
-    ${verd}${aviso?`<div class="verd no">${esc(aviso)}</div>`:""}
-    ${w.b?`<div class="sim"><div><span>Ahorro vs lista</span><b>${fmt(w.b.tot)}</b></div>${cerca&&w.d!=null?`<div><span>Después del viaje</span><b>${fmt(Math.max(0,w.b.tot-viaje(w)))}</b></div>`:""}</div>
-    <p class="tiny">Estimado para ${st.lit} L${cerca&&w.d!=null?`, con un viaje de unos ${fmt(viaje(w))}`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
-    ${mapa(w.s)?`<div class="gos"><a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 2.9L13.4 21Z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a></div>`:""}`;
-  $("rtitle").textContent=cerca?`Cerca de ti (${st.km} km)`:`En ${st.co}`;
-  $("rcount").textContent=`${rows.length} bencinera${rows.length===1?"":"s"}`;
-  $("lista").innerHTML=rows.map((r,i)=>{
+  const vj=viejo(w.s);
+  const ahorro=w.b?`<div class="verd">${CHK}<div>Con ${st.lit} L ahorras ${fmt(w.b.tot)}${cerca&&w.d!=null?`, ${fmt(Math.max(0,w.b.tot-viaje(w)))} después del viaje`:""}</div></div>`:"";
+  $("hero").innerHTML=`<div class="paper">
+    <div class="rhead"><div class="rname">${esc(w.s.ca)} · ${esc(w.s.di)}</div>${cerca&&w.d!=null?`<div class="rkm">${km(w.d)}</div>`:""}</div>
+    <div class="rsub">${esc(w.s.co)} · ${st.dia===hoy?"hoy":DIAS[st.dia].toLowerCase()} · ${esc(fuelName())}</div>
+    ${vj?`<div class="stale">${esc(vj)}</div>`:""}
+    <div class="lines">
+      <div class="ln"><span>Precio surtidor</span><span>${fmt(w.pr)}</span></div>
+      ${w.b?`<div class="ln dsc"><span>${esc(w.b.t)}${w.b.tope?" (con tope)":""}${estTag(w.b)}</span><span>−${fmt(w.b.v)}</span></div>`:`<div class="ln mut"><span>Sin descuento con tus tarjetas</span><span>$0</span></div>`}
+    </div>
+    <div class="tot"><span>Tu precio real</span><b>${fmt(w.real)}</b></div>
+    <div class="pl">por litro</div>
+    ${verd}${aviso?`<div class="verd no">${ALR}<div>${esc(aviso)}</div></div>`:""}${ahorro}
+    ${w.b?`<p class="tiny">Estimado para ${st.lit} L${cerca&&w.d!=null?`, con un viaje de unos ${fmt(viaje(w))}`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
+  </div>${ZZ}`;
+  $("acc").innerHTML=mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:"";
+  const otras=rows.slice(1);
+  $("rtitle").textContent=cerca?`Otras cerca de ti (${st.km} km)`:`Otras en ${st.co}`;
+  $("rcount").textContent=otras.length?`${otras.length} bencinera${otras.length===1?"":"s"}`:"";
+  $("lista").innerHTML=otras.length?otras.map(r=>{
     const ex=[];
     if(cerca&&r.d!=null)ex.push(km(r.d));
     ex.push(r.b?dl(r.b)+estTag(r.b):"Sin descuento");
     let nt="";
     if(cerca&&prox&&r.s!==prox.s)nt=r.neto>0?` · <span class="up">ahorras ${fmt(r.neto)}</span>`:` · <span class="dn">pierdes ${fmt(-r.neto)}</span>`;
-    return `<li class="${i===0?"first":""}">${brand(r.s.ca)}
-      <div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div></div>
-      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join("");
+    const vj=viejo(r.s);
+    return `<li><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
+      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join(""):`<li class="empty">No hay más bencineras aquí.</li>`;
   mensual(w);cardsum();save();
 }
 function mensual(w){

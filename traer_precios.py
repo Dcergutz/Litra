@@ -305,7 +305,7 @@ def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
         "name": "Litra", "short_name": "Litra",
         "description": "Carga mejor. Paga menos.",
         "start_url": salida, "scope": "./", "display": "standalone",
-        "background_color": "#f4f7f5", "theme_color": "#377a45", "lang": "es-CL",
+        "background_color": "#2f6b3c", "theme_color": "#2f6b3c", "lang": "es-CL",
         "icons": [{"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }
