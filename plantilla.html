@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Litra</title>
-<meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en el Gran Santiago con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; el resultado aparece como una boleta: precio del surtidor, menos el descuento de tu tarjeta, igual a tu precio real, con botones para llegar y abajo otras opciones. Diseño verde con boleta color papel y botón amarillo. También llamado comparador de bencina o calculadora de descuentos de combustible.">
+<meta name="claude:search" content="Litra («Carga mejor. Paga menos.»), app para encontrar la bencinera más barata en Chile con el descuento bancario del día. Eliges combustible (93, 95, 97 o diésel), día, comuna o tu ubicación, y tus tarjetas; el resultado aparece como una boleta: precio del surtidor, menos el descuento de tu tarjeta, igual a tu precio real, con botones para llegar y abajo otras opciones. Diseño verde con boleta color papel y botón amarillo. También llamado comparador de bencina o calculadora de descuentos de combustible.">
 <meta name="theme-color" content="#34716a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -207,6 +207,7 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
 
 <dialog class="sheet" id="sh-loc"><div class="sh"><div class="grab"></div>
   <div class="shh"><h4>¿Dónde buscas?</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <select class="search" id="regsel" aria-label="Región" hidden></select>
   <div class="opts" id="locopts"></div></div></dialog>
 
 <dialog class="sheet" id="sh-dia"><div class="sh"><div class="grab"></div>
@@ -227,12 +228,12 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
 <dialog class="sheet" id="sh-about"><div class="sh"><div class="grab"></div>
   <div class="shh"><h4>Acerca de Litra</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="about" style="overflow:auto">
-    <p>Litra te dice dónde te conviene cargar en el Gran Santiago, sumando el precio del surtidor y el descuento de tus tarjetas para el día que elijas.</p>
+    <p>Litra te dice dónde te conviene cargar en todo Chile, sumando el precio del surtidor y el descuento de tus tarjetas para el día que elijas.</p>
     <h5>De dónde salen los precios</h5>
     <p>Los precios del surtidor son los que cada bencinera informa a la Comisión Nacional de Energía (CNE), los mismos que se ven en Bencina en Línea. Litra los trae una vez al día.</p>
     <span class="src" id="aboutupd"></span>
     <h5>Los descuentos</h5>
-    <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes. Pueden tener topes, días fijos o condiciones que cambian sin aviso.</p>
+    <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes. Pueden tener topes, días fijos o condiciones que cambian sin aviso. Las promociones son de cada cadena, pero no todas las estaciones participan, sobre todo fuera de la Región Metropolitana.</p>
     <h5>Antes de cargar</h5>
     <p>Todos los precios y descuentos de Litra son referenciales. Confirma en el surtidor y en la app de tu banco antes de pagar. Litra no responde por errores en los datos que informan las bencineras, la CNE o los bancos, ni por lo que decidas con ellos.</p>
     <p>Litra es un proyecto independiente: no pertenece a ninguna bencinera, banco ni a la CNE.</p>
@@ -262,11 +263,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-CL");
 const tarjetas=[...new Set(DATA.desc.map(d=>d.t))].sort((a,b)=>a.localeCompare(b,"es"));
+const ORDEN_RE=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
+const reDe=s=>s.re||"Metropolitana";
+const regiones=[...new Set(DATA.st.map(reDe))].sort((a,b)=>{const i=ORDEN_RE.indexOf(a),j=ORDEN_RE.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,"es")});
+const comunasDe=r=>[...new Set(DATA.st.filter(s=>reDe(s)===r).map(s=>s.co))].sort((a,b)=>a.localeCompare(b,"es"));
 const comunas=[...new Set(DATA.st.map(s=>s.co))].sort((a,b)=>a.localeCompare(b,"es"));
+const reDeCo=c=>{const s=DATA.st.find(x=>x.co===c);return s?reDe(s):regiones[0]};
+const RE0=regiones.includes("Metropolitana")?"Metropolitana":regiones[0];
 const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s.lon)));
 const puedeGPS=conXY.length>0&&("geolocation" in navigator);
 const KEY="bencina.tarjetas.v1";
-let st={co:comunas[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
+let st={co:comunasDe(RE0)[0],dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
 try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
 const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||comunas[0]):st.co,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
 
@@ -358,6 +365,7 @@ function render(){
     <div class="tot"><span>Tu precio real</span><b>${fmt(w.real)}</b></div>
     <div class="pl">por litro</div>
     ${verd}${aviso?`<div class="verd no">${ALR}<div>${esc(aviso)}</div></div>`:""}${ahorro}
+    ${w.b&&reDe(w.s)!=="Metropolitana"?`<p class="tiny">Fuera de la Región Metropolitana, confirma en la estación que participa de la promoción.</p>`:""}
     ${w.b?`<p class="tiny">Estimado para ${st.lit} L${cerca&&w.d!=null?`, con un viaje de unos ${fmt(viaje(w))}`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
   </div>${ZZ}`;
   $("acc").innerHTML=mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:"";
@@ -428,9 +436,13 @@ function cardlist(){
   $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}</span></label>`}).join("");
 }
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
+let selRe=null;
 function locopts(){
+  if(!selRe)selRe=st.co===CERCA?RE0:reDeCo(st.co);
+  const rs=$("regsel");rs.hidden=regiones.length<2;
+  rs.innerHTML=regiones.map(r=>`<option value="${esc(r)}"${r===selRe?" selected":""}>${r==="Metropolitana"?"Región Metropolitana":esc(r)}</option>`).join("");
   const top=puedeGPS?`<button class="opt" type="button" data-loc="${CERCA}" aria-pressed="${st.co===CERCA}">${PIN}${st.geo?CERCA:"Usar mi ubicación"}</button>`:"";
-  $("locopts").innerHTML=top+comunas.map(c=>`<button class="opt" type="button" data-loc="${esc(c)}" aria-pressed="${c===st.co}">${esc(c)}</button>`).join("");
+  $("locopts").innerHTML=top+comunasDe(selRe).map(c=>`<button class="opt" type="button" data-loc="${esc(c)}" aria-pressed="${c===st.co}">${esc(c)}</button>`).join("");
 }
 function diaopts(){const hoy=new Date().getDay();$("diaopts").innerHTML=[1,2,3,4,5,6,0].map(i=>`<button class="opt" type="button" data-dia="${i}" aria-pressed="${i===st.dia}">${CORTO[i]}${i===hoy?" · hoy":""}</button>`).join("")}
 function kmopts(){$("kmopts").innerHTML=[2,5,10].map(k=>`<button class="opt" type="button" data-km="${k}" aria-pressed="${k===st.km}">A ${k} km o menos</button>`).join("")}
@@ -449,7 +461,8 @@ document.addEventListener("click",e=>{
   if(t.closest("[data-cards]")){cardlist();abrir("sh-cards");return}
   const k=t.closest("[data-km]");if(k){st.km=+k.dataset.km;render();cerrar(k);return}
 });
-$("locbtn").addEventListener("click",()=>{locopts();abrir("sh-loc")});
+$("locbtn").addEventListener("click",()=>{selRe=null;locopts();abrir("sh-loc")});
+$("regsel").addEventListener("change",e=>{selRe=e.target.value;locopts();$("locopts").scrollTop=0});
 $("diabtn").addEventListener("click",()=>{diaopts();abrir("sh-dia")});
 $("kmbtn").addEventListener("click",()=>{kmopts();abrir("sh-km")});
 $("cardsbtn").addEventListener("click",()=>{cardlist();abrir("sh-cards")});

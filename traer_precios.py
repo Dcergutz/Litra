@@ -1,9 +1,10 @@
-"""Trae los precios de bencina del Gran Santiago desde la API de la CNE
+"""Trae los precios de bencina de todo Chile desde la API de la CNE
 y arma la página «Bencina con tus tarjetas» con esos precios.
 
 Uso:  python traer_precios.py            (pide correo y contraseña si no están en variables de entorno)
       python traer_precios.py --salida index.html   (nombre de la página que se crea; para GitHub Pages)
       python traer_precios.py --crudo    (además guarda la respuesta original de la API, para revisar campos)
+      python traer_precios.py --solo-santiago   (solo el Gran Santiago, como la primera versión)
 
 Credenciales: variables de entorno CNE_EMAIL y CNE_PASSWORD, o se piden al correr.
 No se guardan en ningún archivo.
@@ -34,6 +35,37 @@ def norm(s):
 
 COMUNAS = {norm(c): c.strip() for c in GRAN_SANTIAGO.replace("\n", " ").split(",")}
 COMUNAS[norm("Santiago Centro")] = "Santiago"
+
+# Regiones de norte a sur: (palabra clave en el nombre que da la CNE, nombre corto para la app, código)
+REGIONES = [("arica", "Arica y Parinacota", "15"), ("tarapac", "Tarapacá", "1"), ("antofagasta", "Antofagasta", "2"),
+            ("atacama", "Atacama", "3"), ("coquimbo", "Coquimbo", "4"), ("valpara", "Valparaíso", "5"),
+            ("metropolitana", "Metropolitana", "13"), ("higgins", "O'Higgins", "6"), ("libertador", "O'Higgins", "6"),
+            ("maule", "Maule", "7"), ("nuble", "Ñuble", "16"), ("biobio", "Biobío", "8"), ("bio bio", "Biobío", "8"),
+            ("araucan", "La Araucanía", "9"), ("los rios", "Los Ríos", "14"), ("los lagos", "Los Lagos", "10"),
+            ("aysen", "Aysén", "11"), ("aisen", "Aysén", "11"), ("magallanes", "Magallanes", "12")]
+POR_CODIGO = {c: n for _, n, c in REGIONES}
+
+def region(nombre, codigo):
+    n = norm(nombre)
+    for clave, corto, _ in REGIONES:
+        if clave in n:
+            return corto
+    c = str(codigo or "").strip().upper().lstrip("0")
+    c = {"RM": "13", "XIII": "13", "XV": "15", "XVI": "16"}.get(c, c)
+    return POR_CODIGO.get(c) or (str(nombre).strip().title() if nombre else "")
+
+MINUS = {"de", "del", "la", "las", "los", "el", "y"}
+def titulo(s):
+    """VIÑA DEL MAR -> Viña del Mar"""
+    pal = str(s).strip().lower().split()
+    return " ".join(w if (i and w in MINUS) else w[:1].upper() + w[1:] for i, w in enumerate(pal))
+
+def coord(x):
+    try:
+        v = round(float(x), 5)
+        return v if v else None
+    except (TypeError, ValueError):
+        return None
 
 def pedir(url, data=None, token=None, como_json=False):
     headers = {"Accept": "application/json", "User-Agent": "litra/1.0"}
@@ -250,7 +282,8 @@ def lista_estaciones(r):
 
 MAX_DIAS = 45   # precios del 93 más viejos que esto se descartan (estación que no reporta)
 
-def normalizar(raw, toda_region=False):
+def normalizar(raw, solo_santiago=False):
+    """Todo Chile. Con solo_santiago=True deja solo el Gran Santiago, como antes."""
     salida, sin_precio, viejos, mantencion = [], 0, 0, 0
     for e in lista_estaciones(raw):
         e = e.get("data", e) if isinstance(e, dict) else e
@@ -258,14 +291,18 @@ def normalizar(raw, toda_region=False):
             continue
         com = buscar(e, "nombre_comuna", "comuna")
         com = com.get("nombre") if isinstance(com, dict) else com
-        reg = norm(buscar(e, "nombre_region", "region") or "")
-        idreg = str(buscar(e, "codigo_region", "id_region") or "")
-        es_rm = "metropolitana" in reg or idreg in ("13", "RM")
-        nombre = COMUNAS.get(norm(com))
-        if not nombre or (reg and not es_rm):
-            if not (toda_region and es_rm):
+        rnom = buscar(e, "nombre_region", "region")
+        rnom = rnom.get("nombre") if isinstance(rnom, dict) else rnom
+        re_ = region(rnom or "", buscar(e, "codigo_region", "id_region"))
+        nombre = COMUNAS.get(norm(com)) if re_ in ("Metropolitana", "") else None
+        if nombre and not re_:
+            re_ = "Metropolitana"
+        if solo_santiago and not nombre:
+            continue
+        if not nombre:
+            if not com:
                 continue
-            nombre = str(com).strip().title()
+            nombre = titulo(com)
         if str(e.get("en_mantenimiento") or "0") not in ("0", "False", "false"):
             mantencion += 1
             continue
@@ -286,10 +323,10 @@ def normalizar(raw, toda_region=False):
         num = buscar(e, "direccion_numero", "numero") or ""
         salida.append({
             "id": str(buscar(e, "codigo", "id", "id_estacion") or ""),
-            "co": nombre, "ca": cadena(e),
+            "re": re_ or "Sin región", "co": nombre, "ca": cadena(e),
             "di": f"{calle} {num}".strip() or "Sin dirección",
             "p": pr["93"], "p95": pr.get("95"), "p97": pr.get("97"), "diesel": pr.get("diesel"),
-            "lat": buscar(e, "latitud", "lat"), "lon": buscar(e, "longitud", "lng", "lon"),
+            "lat": coord(buscar(e, "latitud", "lat")), "lon": coord(buscar(e, "longitud", "lng", "lon")),
             "fecha": fecha93,
         })
         if aut:   # precios de autoservicio por separado, para el selector asistido / autoservicio
@@ -298,7 +335,10 @@ def normalizar(raw, toda_region=False):
                          "fa": fechas.get(("93", True), "")})
             if respaldo:
                 fila["fb"] = respaldo
-    print(f"Gran Santiago: {len(salida)} con precio 93; {sin_precio} sin 93; {viejos} con precio de más de {MAX_DIAS} días; {mantencion} en mantención.")
+    for fila in salida:   # sin campos vacíos, para que la página pese menos
+        for k in [k for k, v in fila.items() if v is None]:
+            del fila[k]
+    print(f"Chile: {len(salida)} con precio 93 en {len({f['re'] for f in salida})} regiones; {sin_precio} sin 93; {viejos} con precio de más de {MAX_DIAS} días; {mantencion} en mantención.")
     return salida, sin_precio
 
 def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
@@ -309,7 +349,7 @@ def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
     datos = json.dumps({"desc": desc, "st": estaciones, "fecha": fecha,
                         "mes": meta.get("mes", ""), "revisado": meta.get("revisado", ""),
                         "fuente": "Precios de lista de la API de la CNE. Descuentos según BioBioChile, Meganoticias y Chócale."},
-                       ensure_ascii=False).replace("</", "<\\/")
+                       ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = tpl.replace("__DATA__", datos)
     ruta = os.path.join(AQUI, salida)
     open(ruta, "w", encoding="utf-8").write(html)
@@ -326,20 +366,21 @@ def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
 
 def main():
     crudo_flag = "--crudo" in sys.argv
-    toda = "--toda-la-region" in sys.argv
+    solo_stgo = "--solo-santiago" in sys.argv
     salida = sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else "pagina_bencina.html"
     tok = login()
     lista, raw = traer_estaciones(tok)
     if crudo_flag:
         json.dump(raw, open(os.path.join(AQUI, "respuesta_cne_cruda.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    est, sin = normalizar(lista, toda)
+    est, sin = normalizar(lista, solo_stgo)
     if not est:
         diagnostico(raw, lista)
-        sys.exit("No encontré estaciones del Gran Santiago con precio 93. Revisa el diagnóstico de arriba.")
+        sys.exit("No encontré estaciones con precio 93. Revisa el diagnóstico de arriba.")
     if "--diagnostico" in sys.argv:
         diagnostico(raw, lista)
     ahora = datetime.now(CHILE) if CHILE else datetime.now()
     fecha = ahora.strftime("%d/%m/%Y %H:%M")
+    # El archivo conserva su nombre porque el robot de GitHub lo guarda con ese nombre; ahora trae todo Chile.
     json.dump({"fecha": fecha, "estaciones": est}, open(os.path.join(AQUI, "precios_gran_santiago.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ruta = armar_pagina(est, fecha, salida)
     con_xy = sum(1 for e in est if e.get("lat") and e.get("lon"))
