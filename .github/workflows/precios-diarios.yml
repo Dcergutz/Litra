@@ -1,0 +1,34 @@
+# Actualiza Litra cada mañana con los precios de la CNE.
+# Usa los secretos CNE_EMAIL y CNE_PASSWORD del repositorio.
+name: Precios diarios
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 07:00 en Chile (horario de verano)
+  workflow_dispatch: {}      # botón para correrlo a mano
+permissions:
+  contents: write
+concurrency:
+  group: precios-diarios
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traer precios y armar la página
+        env:
+          CNE_EMAIL: ${{ secrets.CNE_EMAIL }}
+          CNE_PASSWORD: ${{ secrets.CNE_PASSWORD }}
+        run: python traer_precios.py --salida index.html --diagnostico
+      - name: Guardar cambios
+        run: |
+          git config user.name "litra-bot"
+          git config user.email "litra-bot@users.noreply.github.com"
+          git add index.html manifest.webmanifest precios_gran_santiago.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Precios del día"
+          git pull --rebase origin main
+          git push
