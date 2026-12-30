@@ -83,6 +83,16 @@ details.cond ul{margin:2px 0 0;padding-left:18px;color:var(--mut)}
 .go svg{width:18px;height:18px;fill:currentColor}
 .go.alt{flex:0 0 auto;padding:0 22px;background:none;color:var(--on);border:1.5px solid #bfe8e2}
 .upd{font-size:12px;color:var(--onm);margin:12px 4px 0}
+.mejor{margin-top:12px;border-radius:18px;padding:14px 16px;background:var(--y);color:var(--ink)}
+.mejor .k{font-size:13px;font-weight:600;opacity:.8}
+.mejor .d{font:800 26px/1.15 "Funnel Display",sans-serif;margin:2px 0 4px}
+.mejor .s{font-size:14px;line-height:1.4}
+.mejor .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mejor .b2{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 14px "Funnel Sans",sans-serif;cursor:pointer}
+.mejor.inv{background:var(--bg2);color:var(--on);border:1.5px dashed var(--y)}
+.mejor.inv .b2{border-color:var(--y);background:var(--y);color:var(--ink)}
+.days .tj{font-size:10px;line-height:1.1;max-width:100%;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--onm);opacity:.9}
+.days button[aria-pressed=true] .tj{color:var(--mut)}
 .week{margin-top:22px;background:var(--bg2);border-radius:18px;padding:14px 12px 10px}
 .week h3{margin:0 4px;font-size:16px;font-weight:700}
 .week p{margin:2px 4px 0;font-size:13px;color:var(--onm)}
@@ -178,6 +188,7 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
     <span class="btn">Cambiar</span>
   </button>
 
+  <section class="mejor" id="mejor" aria-live="polite" hidden></section>
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="acc" id="acc"></div>
   <section class="week" id="week" aria-label="Tu precio real cada día" hidden></section>
@@ -324,7 +335,7 @@ function render(){
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
   $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"} · ${atenName()}`;
   const {cerca,rows,prox,aviso}=calc();
-  if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("mejor").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
   const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
   $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
@@ -362,11 +373,31 @@ function render(){
     const vj=viejo(r.s);
     return `<li><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
       <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join(""):`<li class="empty">No hay más bencineras aquí.</li>`;
-  semana();mensual(w);cardsum();save();
+  semana();mejorDia();mensual(w);cardsum();save();
+}
+const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));return w[0]||t};
+function mejorDia(){
+  const el=$("mejor"),hoy=new Date().getDay(),n=st.mis.length;
+  if(n===0||n===tarjetas.length){el.className="mejor inv";el.hidden=false;
+    el.innerHTML=`<div class="k">Tu mejor día para cargar</div><div class="s">${n===0?"No tienes tarjetas marcadas.":"Tienes todas las tarjetas marcadas."} Marca solo las tuyas y te digo qué día de la semana te conviene cargar.</div><div class="row"><button type="button" class="b2" data-cards>Elegir mis tarjetas</button></div>`;return}
+  const orden=[0,1,2,3,4,5,6].map(i=>(hoy+i)%7);
+  const v=orden.map(d=>{const r=calc(d).rows[0];return r?{d,r}:null}).filter(Boolean);
+  if(!v.length){el.hidden=true;return}
+  const min=Math.min(...v.map(x=>x.r.real));
+  const b=v.find(x=>Math.round(x.r.real)===Math.round(min));
+  const h=v.find(x=>x.d===hoy);
+  const donde=st.co===CERCA?"cerca de ti":"en "+st.co;
+  const dia=b.d===hoy?"Hoy":DIAS[b.d];
+  el.className="mejor";el.hidden=false;
+  if(!v.some(x=>x.r.b)){el.innerHTML=`<div class="k">Tu mejor día para cargar</div><div class="d">Cualquier día</div><div class="s">Esta semana tus tarjetas no tienen descuento para ${esc(fuelName())} ${donde}. El precio del surtidor es el mismo todos los días.</div><div class="row"><button type="button" class="b2" data-cards>Revisar mis tarjetas</button></div>`;return}
+  const ahorro=h&&b.d!==hoy?Math.round(h.r.real-b.r.real):0;
+  const con=b.r.b?`Con <b>${esc(b.r.b.t)}</b> pagas ${fmt(b.r.real)} por litro en ${esc(b.r.s.ca)}`:`Pagas ${fmt(b.r.real)} por litro en ${esc(b.r.s.ca)}`;
+  const extra=b.d===hoy?" Hoy es el día más barato de tu semana.":ahorro>=1?`, ${fmt(ahorro)} menos que hoy. En ${st.lit} L ahorras ${fmt(ahorro*st.lit)}.`:".";
+  el.innerHTML=`<div class="k">Tu mejor día para cargar ${donde}</div><div class="d">${dia}</div><div class="s">${con}${extra}</div>${b.d!==st.dia?`<div class="row"><button type="button" class="b2" data-dia="${b.d}">${b.d===hoy?"Ver hoy":"Ver el "+DIAS[b.d].toLowerCase()}</button></div>`:""}`;
 }
 function semana(){
   const hoy=new Date().getDay(),orden=[1,2,3,4,5,6,0];
-  const v=orden.map(d=>{const r=calc(d).rows[0];return {d,p:r?r.real:null}});
+  const v=orden.map(d=>{const r=calc(d).rows[0];return {d,p:r?r.real:null,t:r&&r.b?r.b.t:""}});
   const ok=v.filter(x=>x.p!=null);
   if(ok.length<2){$("week").hidden=true;return}
   const min=Math.min(...ok.map(x=>x.p)),max=Math.max(...ok.map(x=>x.p));
@@ -378,7 +409,7 @@ function semana(){
   $("week").hidden=false;
   $("week").innerHTML=`<h3>Tu precio real cada día</h3><p>${esc(txt)}</p><div class="days">${v.map(x=>{
     const h=x.p==null?6:Math.round(10+44*(max-min<1?1:(max-x.p)/(max-min)));
-    return `<button type="button" data-dia="${x.d}" aria-pressed="${x.d===st.dia}" class="${x.d===best&&max-min>=1?"best":""}" aria-label="${DIAS[x.d]}: ${x.p==null?"sin precio":fmt(x.p)+" por litro"}"><span class="pv">${x.p==null?"—":Math.round(x.p).toLocaleString("es-CL")}</span><span class="bar" style="height:${h}px"></span><span class="dd">${x.d===hoy?"Hoy":CORTO[x.d]}</span></button>`}).join("")}</div>`;
+    return `<button type="button" data-dia="${x.d}" aria-pressed="${x.d===st.dia}" class="${x.d===best&&max-min>=1?"best":""}" aria-label="${DIAS[x.d]}: ${x.p==null?"sin precio":fmt(x.p)+" por litro"}${x.t?", con "+esc(x.t):", sin descuento"}"><span class="pv">${x.p==null?"—":Math.round(x.p).toLocaleString("es-CL")}</span><span class="bar" style="height:${h}px"></span><span class="dd">${x.d===hoy?"Hoy":CORTO[x.d]}</span><span class="tj">${x.t?esc(corta(x.t)):"—"}</span></button>`}).join("")}</div>`;
 }
 function mensual(w){
   let m=0,det="Marca tus tarjetas para estimarlo.";
