@@ -375,7 +375,7 @@ function render(){
       <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join(""):`<li class="empty">No hay más bencineras aquí.</li>`;
   semana();mejorDia();mensual(w);cardsum();save();
 }
-const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));return w[0]||t};
+const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));if(!w.length)return t;return /^(los|las|el)$/i.test(w[0])&&w[1]?w[0]+" "+w[1]:w[0]};
 function mejorDia(){
   const el=$("mejor"),hoy=new Date().getDay(),n=st.mis.length;
   if(n===0||n===tarjetas.length){el.className="mejor inv";el.hidden=false;
