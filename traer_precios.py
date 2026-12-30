@@ -178,7 +178,7 @@ def numero(v):
 
 def tipo_combustible(nombre):
     n = norm(nombre)
-    if "diesel" in n or n in ("di", "pd"):
+    if "diesel" in n or n in ("di", "adi", "pd"):   # ADI = diésel autoservicio
         return "diesel"
     for g in ("93", "95", "97"):
         if g in n:
