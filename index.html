@@ -37,6 +37,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .ico{width:44px;height:44px;border-radius:999px;border:0;background:var(--bg2);display:grid;place-items:center;cursor:pointer;flex:none}
 .ico svg{width:20px;height:20px;fill:none;stroke:var(--on);stroke-width:1.8}
 .msg{margin:10px 4px 0;font-size:14px;color:var(--onm)}
+.msg.card{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--bg2);color:var(--on);line-height:1.45}
+.msg.card b{display:block;margin-bottom:2px}
+.msg .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg .b3{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--y);background:var(--y);color:var(--ink);font:700 14px "Funnel Sans",sans-serif;cursor:pointer}
+.msg .b3.alt{background:none;color:var(--on);border-color:var(--chipb)}
 h2.title{margin:18px 4px 0;font:700 clamp(26px,7.6vw,32px)/1.12 "Funnel Display",sans-serif;letter-spacing:-.015em;color:var(--on)}
 .fuels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .fuels button{min-height:44px;border-radius:999px;border:1px solid var(--chipb);background:none;color:var(--onm);font-weight:600;font-size:15px;cursor:pointer}
@@ -121,7 +126,17 @@ li>div:first-child{flex:1}
 .pr{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr span{display:block;font-weight:500;font-size:12px;color:var(--onm);text-decoration:line-through}
 .empty{color:var(--onm);font-size:14px}
-li.st{display:block;padding:0}
+li.st{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0}
+li.st .rowacc{grid-column:1/-1}
+li.st .vermas{grid-column:1/-1}
+.star{width:40px;height:44px;flex:none;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.star svg{width:20px;height:20px;fill:none;stroke:var(--onm);stroke-width:1.8;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:var(--y);stroke:var(--y)}
+.paper .star{width:34px;height:34px;margin:-6px -8px -6px 0;align-self:flex-start}
+.paper .star svg{stroke:var(--mut)}
+.paper .star[aria-pressed=true] svg{fill:var(--g);stroke:var(--g)}
+.favs{margin-top:22px}
+.favs .sec{margin-top:0}
 .rowb{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .rowb>div:first-child{flex:1;min-width:0}
 .rowb .chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--onm);stroke-width:2;transition:transform .15s}
@@ -181,7 +196,7 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
     </button>
     <button class="ico" id="ajustes" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
-  <p class="msg" id="geo" hidden></p>
+  <div class="msg" id="geo" hidden role="status"></div>
 
   <h2 class="title" id="titulo" aria-live="polite"></h2>
 
@@ -203,6 +218,7 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
   <section class="week" id="week" aria-label="Tu precio real cada día" hidden></section>
   <p class="upd" id="upd"></p>
 
+  <section class="favs" id="favs" hidden><div class="sec"><h3>Tus favoritas</h3><span id="fcount"></span></div><ol id="flista"></ol></section>
   <div class="sec"><h3 id="rtitle">Otras opciones</h3><span id="rcount"></span></div>
   <ol id="lista"></ol>
 
@@ -245,6 +261,8 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
     <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes. Pueden tener topes, días fijos o condiciones que cambian sin aviso. Las promociones son de cada cadena, pero no todas las estaciones participan, sobre todo fuera de la Región Metropolitana.</p>
     <h5>Antes de cargar</h5>
     <p>Todos los precios y descuentos de Litra son referenciales. Confirma en el surtidor y en la app de tu banco antes de pagar. Litra no responde por errores en los datos que informan las bencineras, la CNE o los bancos, ni por lo que decidas con ellos.</p>
+    <h5>Tu privacidad</h5>
+    <p>Tus tarjetas, favoritas y ajustes se guardan solo en tu celular.<span id="aboutgc" hidden> Para saber cuántas personas usan Litra, contamos visitas de forma anónima con GoatCounter, sin cookies y sin guardar datos tuyos.</span></p>
     <p>Litra es un proyecto independiente: no pertenece a ninguna bencinera, banco ni a la CNE.</p>
   </div></div></dialog>
 
@@ -283,9 +301,9 @@ const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s
 const puedeGPS=conXY.length>0&&("geolocation" in navigator);
 const KEY="bencina.tarjetas.v1";
 const CO0=(()=>{const cs=comunasDe(RE0);if(cs.includes("Santiago"))return "Santiago";const n={};DATA.st.forEach(x=>{if(reDe(x)===RE0)n[x.co]=(n[x.co]||0)+1});return cs.slice().sort((a,b)=>n[b]-n[a])[0]||comunas[0]})();
-let st={co:CO0,dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4};
-try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
-const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(g.co||CO0):st.co,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
+let st={co:CO0,dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,nmes:4,favs:[],gps:false,coGeo:null,nuevo:true};
+try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){st.nuevo=false;st.gps=!!g.gps;if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(Array.isArray(g.favs))st.favs=g.favs.filter(id=>DATA.st.some(x=>x.id===id));if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
+const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(st.coGeo||g.co||CO0):st.co,gps:st.gps,fuel:st.fuel,aten:st.aten,favs:st.favs,kml:st.kml,lit:st.lit,nmes:st.nmes}))}catch(e){}};
 
 const HAY_AUTO=DATA.st.some(s=>["a93","a95","a97","adiesel"].some(k=>s[k]!=null));
 const precio=s=>{let v;if(st.aten==="auto")v=s["a"+st.fuel];else{if(Array.isArray(s.fb)&&s.fb.includes(st.fuel))return null;v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel]}const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
@@ -321,12 +339,40 @@ const ZZ='<svg class="zz" viewBox="0 0 343 12" preserveAspectRatio="none" aria-h
 const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ALR='<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5M12 3 2 20h20Z"/></svg>';
 
-function pedirGPS(){
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function geoMsg(html){const g=$("geo");g.className="msg card";g.hidden=false;g.innerHTML=html}
+function geoOff(){const g=$("geo");g.hidden=true;g.innerHTML=""}
+const BTN_REINTENTAR='<button type="button" class="b3" data-gps>Intentar de nuevo</button>';
+const BTN_COMUNA='<button type="button" class="b3 alt" data-elegir>Elegir comuna</button>';
+function invitarGPS(){geoMsg(`<b>¿No estás en ${esc(st.co)}?</b>Litra puede buscar las bencineras más cercanas a ti, en cualquier parte de Chile.<div class="row2"><button type="button" class="b3" data-gps>Usar mi ubicación</button>${BTN_COMUNA}</div>`)}
+function errorGPS(e){
+  const code=e&&e.code;
+  if(code===1){
+    const como=IOS?"En el iPhone: Ajustes › Privacidad y seguridad › Localización. Revisa que esté activada y que tu navegador (Safari o Chrome) tenga «Al usar la app». Después recarga Litra.":"En Android: toca el candado junto a la dirección › Permisos › Ubicación › Permitir. Revisa también que la ubicación del teléfono esté activada.";
+    geoMsg(`<b>Litra no tiene permiso para ver tu ubicación.</b>${como}<div class="row2">${BTN_REINTENTAR}${BTN_COMUNA}</div>`);
+  }else if(code===3){
+    geoMsg(`<b>Tu ubicación tardó demasiado.</b>Revisa que el GPS del teléfono esté activado y vuelve a intentar.<div class="row2">${BTN_REINTENTAR}${BTN_COMUNA}</div>`);
+  }else{
+    geoMsg(`<b>Tu teléfono no pudo encontrar tu ubicación.</b>Revisa que la ubicación esté activada. Si abriste Litra desde otra app, como WhatsApp o Instagram, prueba abrirla en Safari o Chrome.<div class="row2">${BTN_REINTENTAR}${BTN_COMUNA}</div>`);
+  }
+}
+function pedirGPS(callado){
+  if(!("geolocation" in navigator)){if(!callado)geoMsg(`<b>Este navegador no deja usar la ubicación.</b>Prueba abrir Litra en Safari o Chrome, o elige tu comuna.<div class="row2">${BTN_COMUNA}</div>`);return}
+  if(!conXY.length)return;
+  if(!callado)geoMsg("Buscando tu ubicación…");
+  try{navigator.geolocation.getCurrentPosition(p=>{
+      st.geo={lat:p.coords.latitude,lon:p.coords.longitude};st.co=CERCA;st.gps=true;
+      const n=conXY.reduce((m,x)=>{const d=dist(x);return d!=null&&(!m||d<m.d)?{s:x,d}:m},null);
+      st.coGeo=n?n.s.co:null;geoOff();render();save()},
+    e=>{if(!callado)errorGPS(e)},{enableHighAccuracy:false,timeout:15000,maximumAge:600000})}
+  catch(e){if(!callado)errorGPS(null)}
+}
+function iniciarGPS(){
   if(!puedeGPS)return;
-  const g=$("geo");g.hidden=false;g.textContent="Buscando tu ubicación…";
-  try{navigator.geolocation.getCurrentPosition(p=>{st.geo={lat:p.coords.latitude,lon:p.coords.longitude};st.co=CERCA;g.hidden=true;render()},
-    ()=>{g.textContent="No pude usar tu ubicación. Elige una comuna.";},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
-  catch(e){g.textContent="Este navegador no deja usar la ubicación aquí. Elige una comuna."}
+  const pide=()=>{if(st.gps)pedirGPS(true);else if(st.nuevo)invitarGPS()};
+  if(navigator.permissions&&navigator.permissions.query){
+    navigator.permissions.query({name:"geolocation"}).then(r=>{if(r.state==="granted")pedirGPS(true);else if(r.state==="prompt")pide();else if(st.nuevo)invitarGPS()}).catch(pide);
+  }else pide();
 }
 
 function calc(dia=st.dia){
@@ -341,9 +387,35 @@ function calc(dia=st.dia){
 }
 
 let verN=5,verClave="",abierta=null;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const kSt=s=>s.id||(s.ca+"|"+s.di);
+const esFav=s=>st.favs.includes(kSt(s));
+const starBtn=s=>`<button type="button" class="star" data-fav="${esc(kSt(s))}" aria-pressed="${esFav(s)}" aria-label="${esFav(s)?"Quitar de favoritas":"Guardar como favorita"}">${STAR}</button>`;
+function fila(r,extra){
+  const vj=viejo(r.s),k="L"+kSt(r.s),ab=k===abierta;
+  const acc=mapa(r.s)?`<a class="go" href="${mapa(r.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(r.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:`<span class="nogo">Esta bencinera no informa su ubicación a la CNE.</span>`;
+  return `<li class="st"><button type="button" class="rowb" data-st="${esc(k)}" aria-expanded="${ab}"><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${extra}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
+      <div class="pr">${r.real==null?"—":fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${starBtn(r.s)}${ab?`<div class="rowacc">${acc}</div>`:""}</li>`;
+}
+function favoritas(){
+  const fs=st.favs.map(id=>DATA.st.find(x=>kSt(x)===id)).filter(Boolean);
+  $("favs").hidden=!fs.length;if(!fs.length)return;
+  const rs=fs.map(s=>{const pr=precio(s),b=pr?mejor(s,st.dia,pr):null;return{s,pr,b,real:pr?pr-(b?b.v:0):null,d:dist(s)}}).sort((a,b)=>(a.real??1e9)-(b.real??1e9));
+  $("fcount").textContent=`${fs.length}`;
+  $("flista").innerHTML=rs.map(r=>{const ex=[esc(r.s.co)];if(r.d!=null&&st.geo)ex.push(km(r.d));ex.push(r.pr?(r.b?dl(r.b)+estTag(r.b):"Sin descuento"):`Sin precio de ${esc(fuelName())} ${atenName()}`);return fila(r,ex.join(" · "))}).join("");
+}
+const GOAT=""; // código de GoatCounter de David, por ejemplo "litra" para litra.goatcounter.com
+if(GOAT){
+  $("aboutgc").hidden=false;
+  if(/github\.io$/.test(location.hostname)){
+    const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.appendChild(sc);
+    let vuelve=false;try{vuelve=!!localStorage.getItem("litra.visto");localStorage.setItem("litra.visto","1")}catch(e){}
+    if(vuelve){const t=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(t);window.goatcounter.count({path:"vuelve",title:"Visita de alguien que ya había entrado",event:true})}},500);setTimeout(()=>clearInterval(t),20000)}
+  }
+}
 function render(){
   const hoy=new Date().getDay();
-  $("locname").textContent=st.co;
+  $("locname").textContent=st.co===CERCA&&st.coGeo?`Cerca · ${st.coGeo}`:st.co;
   $("upd").textContent=`Precios CNE: ${DATA.fecha||"sin fecha"} · Descuentos de ${DATA.mes||"este mes"}, revisados el ${DATA.revisado||"—"}`;
   $("fuente").textContent=DATA.fuente||"";
   $("aten").innerHTML=[["asi","Asistido"],["auto","Autoservicio"]].map(([k,n])=>`<button type="button" data-aten="${k}" aria-pressed="${k===st.aten}">${n}</button>`).join("");
@@ -353,7 +425,7 @@ function render(){
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
   $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"} · ${atenName()}`;
   const {cerca,rows,prox,aviso}=calc();
-  if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("mejor").hidden=true;$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
+  if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("mejor").hidden=true;favoritas();$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
   const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
   $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
@@ -366,7 +438,7 @@ function render(){
   const vj=viejo(w.s);
   const ahorro=w.b?`<div class="verd">${CHK}<div>Con ${st.lit} L ahorras ${fmt(w.b.tot)}${cerca&&w.d!=null?`, ${fmt(Math.max(0,w.b.tot-viaje(w)))} después del viaje`:""}</div></div>`:"";
   $("hero").innerHTML=`<div class="paper">
-    <div class="rhead"><div class="rname">${esc(w.s.ca)} · ${esc(w.s.di)}</div>${cerca&&w.d!=null?`<div class="rkm">${km(w.d)}</div>`:""}</div>
+    <div class="rhead"><div class="rname">${esc(w.s.ca)} · ${esc(w.s.di)}</div>${cerca&&w.d!=null?`<div class="rkm">${km(w.d)}</div>`:""}${starBtn(w.s)}</div>
     <div class="rsub">${esc(w.s.co)} · ${st.dia===hoy?"hoy":DIAS[st.dia].toLowerCase()} · ${esc(fuelName())} ${atenName()}</div>
     ${vj?`<div class="stale">${esc(vj)}</div>`:""}
     <div class="lines">
@@ -392,11 +464,8 @@ function render(){
     ex.push(r.b?dl(r.b)+estTag(r.b):"Sin descuento");
     let nt="";
     if(cerca&&prox&&r.s!==prox.s)nt=r.neto>0?` · <span class="up">ahorras ${fmt(r.neto)}</span>`:` · <span class="dn">pierdes ${fmt(-r.neto)}</span>`;
-    const vj=viejo(r.s);
-    const k=r.s.id||(r.s.ca+"|"+r.s.di),ab=k===abierta;
-    const acc=mapa(r.s)?`<a class="go" href="${mapa(r.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(r.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:`<span class="nogo">Esta bencinera no informa su ubicación a la CNE.</span>`;
-    return `<li class="st"><button type="button" class="rowb" data-st="${esc(k)}" aria-expanded="${ab}"><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
-      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${ab?`<div class="rowacc">${acc}</div>`:""}</li>`}).join("")+(otras.length>verN?`<li class="st"><button type="button" class="vermas" data-mas>Ver ${Math.min(10,otras.length-verN)} más · quedan ${otras.length-verN}</button></li>`:""):`<li class="empty">No hay más bencineras aquí.</li>`;
+    return fila(r,ex.join(" · ")+nt)}).join("")+(otras.length>verN?`<li class="st"><button type="button" class="vermas" data-mas>Ver ${Math.min(10,otras.length-verN)} más · quedan ${otras.length-verN}</button></li>`:""):`<li class="empty">No hay más bencineras aquí.</li>`;
+  favoritas();
   semana();mejorDia();mensual(w);cardsum();save();
 }
 const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));if(!w.length)return t;return /^(los|las|el)$/i.test(w[0])&&w[1]?w[0]+" "+w[1]:w[0]};
@@ -454,7 +523,7 @@ function cardlist(){
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 let selRe=null;
 function locopts(){
-  if(!selRe)selRe=st.co===CERCA?RE0:reDeCo(st.co);
+  if(!selRe)selRe=st.co===CERCA?(st.coGeo?reDeCo(st.coGeo):RE0):reDeCo(st.co);
   const rs=$("regsel");rs.hidden=regiones.length<2;
   rs.innerHTML=regiones.map(r=>`<option value="${esc(r)}"${r===selRe?" selected":""}>${r==="Metropolitana"?"Región Metropolitana":esc(r)}</option>`).join("");
   const top=puedeGPS?`<button class="opt" type="button" data-loc="${CERCA}" aria-pressed="${st.co===CERCA}">${PIN}${st.geo?CERCA:"Usar mi ubicación"}</button>`:"";
@@ -473,8 +542,11 @@ document.addEventListener("click",e=>{
   const at=t.closest("[data-aten]");if(at){st.aten=at.dataset.aten;render();return}
   const rb=t.closest("[data-st]");if(rb){const k=rb.dataset.st;abierta=abierta===k?null:k;const y=rb.getBoundingClientRect().top;render();const nb=[...document.querySelectorAll("[data-st]")].find(x=>x.dataset.st===k);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
   const vm=t.closest("[data-mas]");if(vm){verN+=10;render();return}
+  const fv=t.closest("[data-fav]");if(fv){const k=fv.dataset.fav;st.favs=st.favs.includes(k)?st.favs.filter(x=>x!==k):[...st.favs,k];render();save();return}
   const ab=t.closest("[data-about]");if(ab){cerrar(ab);abrir("sh-about");return}
-  const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;render()}cerrar(l);return}
+  const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;if(v!==CERCA)geoOff();render()}cerrar(l);return}
+  if(t.closest("[data-gps]")){pedirGPS();return}
+  if(t.closest("[data-elegir]")){geoOff();selRe=null;locopts();abrir("sh-loc");return}
   const d=t.closest("[data-dia]");if(d){st.dia=+d.dataset.dia;render();cerrar(d);return}
   if(t.closest("[data-cards]")){cardlist();abrir("sh-cards");return}
   const k=t.closest("[data-km]");if(k){st.km=+k.dataset.km;render();cerrar(k);return}
@@ -497,7 +569,7 @@ const start=d=>{
   $("buscar").value=st.q;$("kml").value=st.kml;$("lit").value=st.lit;$("nmes").value=st.nmes;render();
 };
 if(h&&h.ready)h.ready(start);else start(null);
-pedirGPS();
+iniciarGPS();
 }
 </script>
 </body>
