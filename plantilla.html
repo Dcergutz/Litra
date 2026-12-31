@@ -121,6 +121,15 @@ li>div:first-child{flex:1}
 .pr{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr span{display:block;font-weight:500;font-size:12px;color:var(--onm);text-decoration:line-through}
 .empty{color:var(--onm);font-size:14px}
+li.st{display:block;padding:0}
+.rowb{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rowb>div:first-child{flex:1;min-width:0}
+.rowb .chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--onm);stroke-width:2;transition:transform .15s}
+.rowb[aria-expanded=true] .chev{transform:rotate(180deg)}
+.rowacc{display:flex;gap:8px;padding:0 0 12px}
+.rowacc .go{min-height:44px;font-size:15px}
+.rowacc .nogo{font-size:13px;color:var(--onm)}
+.vermas{display:block;width:calc(100% - 8px);margin:10px 4px 0;min-height:46px;border-radius:999px;border:1.5px solid var(--chipb);background:none;color:var(--on);font:700 15px "Funnel Sans",sans-serif;cursor:pointer}
 .cards{margin-top:10px;width:100%;min-height:56px;background:var(--bg2);border:1.5px solid transparent;border-radius:16px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer}
 .cards.nudge{border-color:var(--y)}
 .cards>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linejoin:round}
@@ -331,6 +340,7 @@ function calc(dia=st.dia){
   return {cerca,rows,prox,aviso};
 }
 
+let verN=5,verClave="",abierta=null;
 function render(){
   const hoy=new Date().getDay();
   $("locname").textContent=st.co;
@@ -371,17 +381,22 @@ function render(){
   </div>${ZZ}`;
   $("acc").innerHTML=mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:"";
   const otras=rows.slice(1);
+  const clave=[st.co,st.fuel,st.aten,st.dia,st.km].join("|");
+  if(clave!==verClave){verClave=clave;verN=5;abierta=null}
+  const vis=otras.slice(0,verN);
   $("rtitle").textContent=cerca?`Otras cerca de ti (${st.km} km)`:`Otras en ${st.co}`;
   $("rcount").textContent=otras.length?`${otras.length} bencinera${otras.length===1?"":"s"}`:"";
-  $("lista").innerHTML=otras.length?otras.map(r=>{
+  $("lista").innerHTML=otras.length?vis.map(r=>{
     const ex=[];
     if(cerca&&r.d!=null)ex.push(km(r.d));
     ex.push(r.b?dl(r.b)+estTag(r.b):"Sin descuento");
     let nt="";
     if(cerca&&prox&&r.s!==prox.s)nt=r.neto>0?` · <span class="up">ahorras ${fmt(r.neto)}</span>`:` · <span class="dn">pierdes ${fmt(-r.neto)}</span>`;
     const vj=viejo(r.s);
-    return `<li><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
-      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div></li>`}).join(""):`<li class="empty">No hay más bencineras aquí.</li>`;
+    const k=r.s.id||(r.s.ca+"|"+r.s.di),ab=k===abierta;
+    const acc=mapa(r.s)?`<a class="go" href="${mapa(r.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(r.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:`<span class="nogo">Esta bencinera no informa su ubicación a la CNE.</span>`;
+    return `<li class="st"><button type="button" class="rowb" data-st="${esc(k)}" aria-expanded="${ab}"><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${ex.join(" · ")}${nt}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
+      <div class="pr">${fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${ab?`<div class="rowacc">${acc}</div>`:""}</li>`}).join("")+(otras.length>verN?`<li class="st"><button type="button" class="vermas" data-mas>Ver ${Math.min(10,otras.length-verN)} más · quedan ${otras.length-verN}</button></li>`:""):`<li class="empty">No hay más bencineras aquí.</li>`;
   semana();mejorDia();mensual(w);cardsum();save();
 }
 const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));if(!w.length)return t;return /^(los|las|el)$/i.test(w[0])&&w[1]?w[0]+" "+w[1]:w[0]};
@@ -456,6 +471,8 @@ document.addEventListener("click",e=>{
   const c=t.closest("[data-close]");if(c){cerrar(c);return}
   const f=t.closest("[data-fuel]");if(f){st.fuel=f.dataset.fuel;render();return}
   const at=t.closest("[data-aten]");if(at){st.aten=at.dataset.aten;render();return}
+  const rb=t.closest("[data-st]");if(rb){const k=rb.dataset.st;abierta=abierta===k?null:k;const y=rb.getBoundingClientRect().top;render();const nb=[...document.querySelectorAll("[data-st]")].find(x=>x.dataset.st===k);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
+  const vm=t.closest("[data-mas]");if(vm){verN+=10;render();return}
   const ab=t.closest("[data-about]");if(ab){cerrar(ab);abrir("sh-about");return}
   const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;render()}cerrar(l);return}
   const d=t.closest("[data-dia]");if(d){st.dia=+d.dataset.dia;render();cerrar(d);return}
