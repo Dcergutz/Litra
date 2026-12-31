@@ -455,5 +455,17 @@
    "cond": "Tarjeta en app Copec",
    "f": "BioBioChile 2 dic 2026"
   }
+ ],
+ "sin": [
+  {
+   "t": "Banco de Chile o Edwards",
+   "nota": "Sin descuento en bencina en diciembre 2026",
+   "f": "BioBioChile 2 dic 2026, Meganoticias 10 dic 2026, Chócale dic 2026 y Neatpagos dic 2026: ninguno lo incluye"
+  },
+  {
+   "t": "Santander (tarjetas del banco)",
+   "nota": "Sin descuento en bencina en diciembre 2026. Santander Consumer sí tiene, solo con crédito automotriz",
+   "f": "BioBioChile 2 dic 2026, Meganoticias 10 dic 2026, Chócale dic 2026 y Neatpagos dic 2026"
+  }
  ]
 }

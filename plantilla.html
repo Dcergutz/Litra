@@ -178,6 +178,7 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
 .row{display:flex;gap:6px;margin-top:8px}
 .lnk{border:0;background:none;color:var(--g);font-weight:700;min-height:40px;padding:0 6px;cursor:pointer}
 .chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;border-bottom:1px dashed var(--dash);cursor:pointer}
+.chk span small.sin{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:2px}
 .chk input{width:22px;height:22px;accent-color:var(--g);flex:none}
 .note{color:var(--mut);font-size:14px;margin:12px 0 0}
 .mens{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
@@ -294,7 +295,11 @@ const CERCA="Cerca de mí";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-CL");
-const tarjetas=[...new Set(DATA.desc.map(d=>d.t))].sort((a,b)=>a.localeCompare(b,"es"));
+const TD=[...new Set(DATA.desc.map(d=>d.t))];
+const SIN=(DATA.sin||[]).filter(x=>x&&x.t&&!TD.includes(x.t));
+const tarjetas=[...TD,...SIN.map(x=>x.t)].sort((a,b)=>a.localeCompare(b,"es"));
+const sinDe=t=>SIN.find(x=>x.t===t);
+const todas=()=>TD.every(t=>st.mis.includes(t));
 const ORDEN_RE=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
 const reDe=s=>s.re||"Metropolitana";
 const regiones=[...new Set(DATA.st.map(reDe))].sort((a,b)=>{const i=ORDEN_RE.indexOf(a),j=ORDEN_RE.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,"es")});
@@ -478,8 +483,9 @@ function render(){
 }
 const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));if(!w.length)return t;return /^(los|las|el)$/i.test(w[0])&&w[1]?w[0]+" "+w[1]:w[0]};
 function mejorDia(){
-  const el=$("mejor"),hoy=new Date().getDay(),n=st.mis.length;
-  if(n===0||n===tarjetas.length){el.className="mejor inv";el.hidden=false;
+  const el=$("mejor"),hoy=new Date().getDay(),n=st.mis.filter(t=>TD.includes(t)).length;
+  if(n===0&&st.mis.some(sinDe)){el.className="mejor";el.hidden=false;el.innerHTML=`<div class="k">Tu mejor día para cargar</div><div class="d">Cualquier día</div><div class="s">Tus tarjetas no tienen descuento en bencina este mes. Carga donde el surtidor esté más barato.</div><div class="row"><button type="button" class="b2" data-cards>Revisar mis tarjetas</button></div>`;return}
+  if(n===0||todas()){el.className="mejor inv";el.hidden=false;
     el.innerHTML=`<div class="k">Tu mejor día para cargar</div><div class="s">${n===0?"No tienes tarjetas marcadas.":"Tienes todas las tarjetas marcadas."} Marca solo las tuyas y te digo qué día de la semana te conviene cargar.</div><div class="row"><button type="button" class="b2" data-cards>Elegir mis tarjetas</button></div>`;return}
   const orden=[0,1,2,3,4,5,6].map(i=>(hoy+i)%7);
   const v=orden.map(d=>{const r=calc(d).rows[0];return r?{d,r}:null}).filter(Boolean);
@@ -522,12 +528,12 @@ function mensual(w){
 }
 function cardsum(){
   const n=st.mis.length;
-  $("cardsbtn").classList.toggle("nudge",n===tarjetas.length||n===0);
-  $("cardsum").textContent=n===tarjetas.length?"Todas marcadas · elige las tuyas":n===0?"Ninguna marcada":n===1?st.mis[0]:`${n} tarjetas · ${st.mis.slice(0,2).join(", ")}${n>2?"…":""}`;
+  $("cardsbtn").classList.toggle("nudge",todas()||n===0);
+  $("cardsum").textContent=todas()?"Todas marcadas · elige las tuyas":n===0?"Ninguna marcada":n===1?st.mis[0]:`${n} tarjetas · ${st.mis.slice(0,2).join(", ")}${n>2?"…":""}`;
 }
 function cardlist(){
   const q=st.q.trim().toLowerCase();
-  $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}</span></label>`}).join("");
+  $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}${sinDe(t)?`<small class="sin">${esc(sinDe(t).nota||"Sin descuento este mes")}</small>`:""}</span></label>`}).join("");
 }
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 let selRe=null;
