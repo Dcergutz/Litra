@@ -1,6 +1,7 @@
 {
- "mes": "diciembre 2026",
- "revisado": "29/12/2026",
+ "mes": "enero 2027",
+ "revisado": "01/01/2027",
+ "fuente": "Descuentos según los sitios de Copec y Aramco, bases de Enex (Shell), Retail Al Día y Chócale.",
  "lista": [
   {
    "c": "Aramco",
@@ -12,7 +13,7 @@
    "p": null,
    "tope": "$10.000/mes por titular",
    "cond": "Pago en app Aramco",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
    "topeMes": 10000
   },
   {
@@ -25,7 +26,7 @@
    "p": null,
    "tope": "$10.000/mes por titular",
    "cond": "Tarjeta o app Aramco con tarjeta enrolada",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
    "topeMes": 10000
   },
   {
@@ -38,7 +39,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
   },
   {
    "c": "Aramco",
@@ -50,7 +51,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
   },
   {
    "c": "Aramco",
@@ -62,7 +63,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
   },
   {
    "c": "Aramco",
@@ -73,8 +74,8 @@
    "v": 150,
    "p": null,
    "tope": "$10.000/mes por titular",
-   "cond": "Tarjeta o app Aramco; estaciones adheridas",
-   "f": "BioBioChile 2 dic 2026",
+   "cond": "Tarjeta de crédito ABC física o app Aramco; estaciones adheridas",
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases ABC (desde 1 ene 2027)",
    "topeMes": 10000
   },
   {
@@ -85,25 +86,14 @@
    "t": "Tenpo",
    "v": 50,
    "p": null,
-   "tope": "No indicado",
-   "cond": "Desde $50 hasta $300; requiere misión en app Tenpo",
-   "f": "BioBioChile 2 dic 2026",
+   "tope": "$4.000 por viernes, 2 compras al mes",
+   "cond": "Desde $50 hasta $300; compra mínima $5.000; requiere misión en app Tenpo",
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Tenpo (desde 1 ene 2027)",
    "est": [
     "el monto puede variar"
-   ]
-  },
-  {
-   "c": "Aramco",
-   "d": [
-    6
    ],
-   "t": "SBpay crédito",
-   "v": 150,
-   "p": null,
-   "tope": "$10.000/mes por titular",
-   "cond": "$150 con app Aramco, $100 con tarjeta física; SBpay Prime vie a dom",
-   "f": "BioBioChile 2 dic 2026",
-   "topeMes": 10000
+   "topeCarga": 4000,
+   "cargasMes": 2
   },
   {
    "c": "Aramco",
@@ -115,7 +105,7 @@
    "p": null,
    "tope": "$10.000/mes por titular",
    "cond": "Tarjeta física o app Aramco",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
    "topeMes": 10000
   },
   {
@@ -126,25 +116,56 @@
    "t": "Mercado Pago",
    "v": 50,
    "p": null,
-   "tope": "80 L, 1 carga al mes",
-   "cond": "Pago con Mercado Pago en app Shell",
-   "f": "BioBioChile 2 dic 2026",
-   "topeLitros": 80,
+   "tope": "$4.000 por carga, 1 carga al mes",
+   "cond": "Dinero en cuenta o prepago Mercado Pago en app Shell",
+   "f": "Retail Al Día, enero 2027",
+   "cargasMes": 1,
+   "topeCarga": 4000
+  },
+  {
+   "c": "Shell",
+   "d": [
+    1
+   ],
+   "t": "Mercado Pago crédito",
+   "v": 150,
+   "p": null,
+   "tope": "$8.000 por carga, 1 carga al mes",
+   "cond": "Tarjeta de crédito Mercado Pago en app Shell",
+   "f": "Retail Al Día, enero 2027 y Chócale 1 ene 2027",
+   "topeCarga": 8000,
    "cargasMes": 1
+  },
+  {
+   "c": "Shell",
+   "d": [
+    2
+   ],
+   "t": "MACHBANK crédito",
+   "v": 100,
+   "p": null,
+   "tope": "$3.500 por carga (35 L), 2 cargas al mes",
+   "cond": "Código MACH100 en app Shell y pago con MACHBANK",
+   "f": "Bases Enex MACH (martes, 29 dic 2026 al 23 feb 2027)",
+   "topeCarga": 3500,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
    "d": [
     3
    ],
-   "t": "Falabella crédito (CMR)",
+   "t": "Banco de Chile o Edwards",
    "v": 100,
    "p": null,
-   "tope": "$7.000 por carga, 2 cargas al mes (Neatpagos)",
-   "cond": "Solo crédito Banco Falabella",
-   "f": "BioBioChile 2 dic 2026",
+   "tope": "$7.000 por carga (70 L), 1 carga al mes",
+   "cond": "Tarjetas de crédito Banco de Chile, todos los niveles",
+   "f": "Retail Al Día, enero 2027",
    "topeCarga": 7000,
-   "cargasMes": 2
+   "cargasMes": 1,
+   "est": [
+    "no confirmado en todas las fuentes"
+   ]
   },
   {
    "c": "Shell",
@@ -154,9 +175,11 @@
    "t": "Scotiabank débito Visa",
    "v": 50,
    "p": null,
-   "tope": "No indicado",
+   "tope": "40 L por carga, 2 cargas al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Retail Al Día, enero 2027",
+   "topeLitros": 40,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -166,9 +189,11 @@
    "t": "Scotiabank crédito Platinum o Gold",
    "v": 50,
    "p": null,
-   "tope": "No indicado",
+   "tope": "40 L por carga, 2 cargas al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Retail Al Día, enero 2027",
+   "topeLitros": 40,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -178,9 +203,11 @@
    "t": "Scotiabank Mastercard Black",
    "v": 100,
    "p": null,
-   "tope": "No indicado",
+   "tope": "40 L por carga, 2 cargas al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Retail Al Día, enero 2027",
+   "topeLitros": 40,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -190,9 +217,11 @@
    "t": "Scotiabank Signature o Infinite",
    "v": 150,
    "p": null,
-   "tope": "No indicado",
+   "tope": "40 L por carga, 2 cargas al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Retail Al Día, enero 2027",
+   "topeLitros": 40,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -202,9 +231,11 @@
    "t": "Scotiabank Wealth o Singular",
    "v": 200,
    "p": null,
-   "tope": "No indicado",
+   "tope": "40 L por carga, 2 cargas al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Retail Al Día, enero 2027",
+   "topeLitros": 40,
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -214,29 +245,15 @@
    "t": "Tenpo",
    "v": 50,
    "p": null,
-   "tope": "$4.000 por carga (Neatpagos)",
+   "tope": "$4.000 por carga, 2 cargas al mes",
    "cond": "Cashback desde $50 hasta $300; app Shell o Micopiloto",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Retail Al Día, enero 2027 y Chócale 1 ene 2027",
    "topeCarga": 4000,
    "est": [
     "el monto puede variar",
     "se devuelve después de cargar"
-   ]
-  },
-  {
-   "c": "Shell",
-   "d": [
-    6
    ],
-   "t": "Los Héroes prepago",
-   "v": 300,
-   "p": null,
-   "tope": "No indicado",
-   "cond": "App Shell; no aparece en BioBio",
-   "f": "Meganoticias 10 dic 2026 y Chócale dic 2026",
-   "est": [
-    "no confirmado en todas las fuentes"
-   ]
+   "cargasMes": 2
   },
   {
    "c": "Shell",
@@ -248,7 +265,7 @@
    "p": null,
    "tope": "$5.000, 1 carga al mes",
    "cond": "App Shell",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Retail Al Día, enero 2027",
    "topeCarga": 5000,
    "cargasMes": 1
   },
@@ -262,7 +279,7 @@
    "p": null,
    "tope": "$5.000, 1 carga al mes",
    "cond": "Tarjeta de crédito Security",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Retail Al Día, enero 2027",
    "topeCarga": 5000,
    "cargasMes": 1
   },
@@ -276,7 +293,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta asociada a app Copec",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -288,7 +305,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Código enviado por Jumbo Prime",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "requiere un código del banco"
    ]
@@ -303,7 +320,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Código enviado por Itaú",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "requiere un código del banco"
    ]
@@ -318,7 +335,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -330,7 +347,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Clásica, Gold o Black en app Copec",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -342,7 +359,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "QR desde app RUTpay",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -354,7 +371,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Hasta $50; tarjeta en app Copec",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "el monto puede variar"
    ]
@@ -367,12 +384,13 @@
    "t": "Bci crédito",
    "v": null,
    "p": 0.07,
-   "tope": "No indicado",
+   "tope": "$7.000 de devolución al día",
    "cond": "7% de devolución desde Bci; app Copec",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "se devuelve después de cargar"
-   ]
+   ],
+   "topeCarga": 7000
   },
   {
    "c": "Copec",
@@ -386,7 +404,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Clientes con crédito automotriz al día; código",
-   "f": "BioBioChile 2 dic 2026 y Meganoticias 10 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "requiere un código del banco",
     "solo con crédito automotriz al día"
@@ -402,7 +420,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Desde $50; Tenpo Mastercard",
-   "f": "BioBioChile 2 dic 2026",
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "el monto puede variar"
    ]
@@ -417,7 +435,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Débito o prepago Dale",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -429,7 +447,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito Coopeuch",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -441,7 +459,7 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   },
   {
    "c": "Copec",
@@ -453,19 +471,29 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "BioBioChile 2 dic 2026"
+   "f": "Copec.cl promociones, revisado 1 ene 2027"
   }
  ],
  "sin": [
   {
-   "t": "Banco de Chile o Edwards",
-   "nota": "Sin descuento en bencina en diciembre 2026",
-   "f": "BioBioChile 2 dic 2026, Meganoticias 10 dic 2026, Chócale dic 2026 y Neatpagos dic 2026: ninguno lo incluye"
+   "t": "Santander (tarjetas del banco)",
+   "nota": "Sin descuento en bencina en enero 2027. Santander Consumer sí tiene, solo con crédito automotriz",
+   "f": "Copec.cl, aramcoestaciones.cl, Retail Al Día y Chócale (enero 2027): ninguno lo incluye"
   },
   {
-   "t": "Santander (tarjetas del banco)",
-   "nota": "Sin descuento en bencina en diciembre 2026. Santander Consumer sí tiene, solo con crédito automotriz",
-   "f": "BioBioChile 2 dic 2026, Meganoticias 10 dic 2026, Chócale dic 2026 y Neatpagos dic 2026"
+   "t": "Falabella crédito (CMR)",
+   "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Shell los miércoles)",
+   "f": "Retail Al Día, enero 2027: no aparece en Shell"
+  },
+  {
+   "t": "Los Héroes prepago",
+   "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Shell los sábados)",
+   "f": "Retail Al Día, enero 2027: no aparece en Shell"
+  },
+  {
+   "t": "SBpay crédito",
+   "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Aramco los sábados)",
+   "f": "aramcoestaciones.cl alianzas, 1 ene 2027: no aparece"
   }
  ]
 }

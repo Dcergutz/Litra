@@ -349,7 +349,7 @@ def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
     sin = dj.get("sin", []) if isinstance(dj, dict) else []
     datos = json.dumps({"desc": desc, "sin": sin, "st": estaciones, "fecha": fecha,
                         "mes": meta.get("mes", ""), "revisado": meta.get("revisado", ""),
-                        "fuente": "Precios de lista de la API de la CNE. Descuentos según BioBioChile, Meganoticias y Chócale."},
+                        "fuente": "Precios de lista de la API de la CNE. " + meta.get("fuente", "Descuentos según BioBioChile, Meganoticias y Chócale.")},
                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = tpl.replace("__DATA__", datos)
     ruta = os.path.join(AQUI, salida)
