@@ -49,8 +49,6 @@ h2.title{margin:18px 4px 0;font:700 clamp(26px,7.6vw,32px)/1.12 "Funnel Display"
 .aten{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding:3px;border-radius:999px;border:1px solid var(--chipb)}
 .aten button{min-height:38px;border:0;border-radius:999px;background:none;color:var(--onm);font:600 14px "Funnel Sans",sans-serif;cursor:pointer}
 .aten button[aria-pressed=true]{background:var(--on);color:var(--ink);font-weight:700}
-.pri{margin:18px 0 0}.pri>span{display:block;margin:0 4px;color:var(--onm);font:600 13px "Funnel Sans",sans-serif}
-#prisel{grid-template-columns:repeat(3,1fr);margin-top:6px}
 .why{margin:12px 4px 10px;color:var(--onm);font:500 14px/1.45 "Funnel Sans",sans-serif}
 .opts2{display:flex;gap:8px;margin-top:8px}
 .lnk3{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
@@ -82,6 +80,10 @@ h2.title{margin:18px 4px 0;font:700 clamp(26px,7.6vw,32px)/1.12 "Funnel Display"
 .verd svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:var(--g);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .verd.no{background:var(--warnbg);color:var(--warn)}.verd.no svg{stroke:var(--warn)}
 .verd small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:2px}
+.near{margin-top:10px;border:1.5px solid var(--dash);border-radius:12px;padding:9px 12px;font-size:14px}
+.near .k{font:700 12px "Funnel Sans",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.near .n{font-weight:600;margin-top:2px;display:flex;justify-content:space-between;gap:10px}.near .n span{flex:none;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.near .s{color:var(--g);font-weight:600;margin-top:3px;font-size:13px}
 .tiny{font-size:12px;color:var(--mut);margin:8px 0 0}
 details.cond{margin-top:6px;font-size:14px}
 details.cond summary{cursor:pointer;color:var(--g);font-weight:600;min-height:40px;display:flex;align-items:center}
@@ -220,7 +222,6 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
   </button>
 
   <section class="mejor" id="mejor" aria-live="polite" hidden></section>
-  <div class="pri" id="pri" hidden><span id="prilbl">Priorizar</span><div class="aten" id="prisel" role="group" aria-labelledby="prilbl"></div></div>
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="acc" id="acc"></div>
   <section class="week" id="week" aria-label="Tu precio real cada día" hidden></section>
@@ -315,9 +316,9 @@ const conXY=DATA.st.filter(s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s
 const puedeGPS=conXY.length>0&&("geolocation" in navigator);
 const KEY="bencina.tarjetas.v1";
 const CO0=(()=>{const cs=comunasDe(RE0);if(cs.includes("Santiago"))return "Santiago";const n={};DATA.st.forEach(x=>{if(reDe(x)===RE0)n[x.co]=(n[x.co]||0)+1});return cs.slice().sort((a,b)=>n[b]-n[a])[0]||comunas[0]})();
-let st={co:CO0,dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,modo:"L",pesos:30000,pri:"precio",nmes:4,favs:[],gps:false,coGeo:null,nuevo:true};
-try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){st.nuevo=false;st.gps=!!g.gps;if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(Array.isArray(g.favs))st.favs=g.favs.filter(id=>DATA.st.some(x=>x.id===id));if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.modo==="$"||g.modo==="L")st.modo=g.modo;if(["precio","cerca","equil"].includes(g.pri))st.pri=g.pri;if(g.pesos>0)st.pesos=+g.pesos;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
-const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(st.coGeo||g.co||CO0):st.co,gps:st.gps,fuel:st.fuel,aten:st.aten,favs:st.favs,kml:st.kml,lit:st.lit,modo:st.modo,pesos:st.pesos,pri:st.pri,nmes:st.nmes}))}catch(e){}};
+let st={co:CO0,dia:new Date().getDay(),mis:tarjetas.slice(),q:"",geo:null,km:5,fuel:"93",aten:"asi",kml:10,lit:40,modo:"L",pesos:30000,nmes:4,favs:[],gps:false,coGeo:null,nuevo:true};
+try{const g=JSON.parse(localStorage.getItem(KEY)||"null");if(g){st.nuevo=false;st.gps=!!g.gps;if(Array.isArray(g.mis))st.mis=g.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(g.co))st.co=g.co;if(FUELS.some(f=>f[0]===g.fuel))st.fuel=g.fuel;if(g.aten==="auto"||g.aten==="asi")st.aten=g.aten;if(Array.isArray(g.favs))st.favs=g.favs.filter(id=>DATA.st.some(x=>x.id===id));if(g.kml>0)st.kml=+g.kml;if(g.lit>0)st.lit=+g.lit;if(g.modo==="$"||g.modo==="L")st.modo=g.modo;if(g.pesos>0)st.pesos=+g.pesos;if(g.nmes>0)st.nmes=+g.nmes}}catch(e){}
+const save=()=>{try{const g=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify({mis:st.mis,co:st.co===CERCA?(st.coGeo||g.co||CO0):st.co,gps:st.gps,fuel:st.fuel,aten:st.aten,favs:st.favs,kml:st.kml,lit:st.lit,modo:st.modo,pesos:st.pesos,nmes:st.nmes}))}catch(e){}};
 
 const HAY_AUTO=DATA.st.some(s=>["a93","a95","a97","adiesel"].some(k=>s[k]!=null));
 const precio=s=>{let v;if(st.aten==="auto")v=s["a"+st.fuel];else{if(Array.isArray(s.fb)&&s.fb.includes(st.fuel))return null;v=st.fuel==="93"?s.p:s[st.fuel==="diesel"?"diesel":"p"+st.fuel]}const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
@@ -396,17 +397,16 @@ function calc(dia=st.dia){
   const cerca=st.co===CERCA&&!!st.geo;
   const todos=DATA.st.filter(s=>precio(s)).map(s=>{const pr=precio(s),b=mejor(s,dia,pr);return{s,b,pr,real:pr-(b?b.v:0),d:dist(s)}});
   let rows=cerca?todos.filter(r=>r.d!=null&&r.d<=st.km):todos.filter(r=>r.s.co===st.co),aviso="";
-  if(cerca&&!rows.length){rows=todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d).slice(0,5);aviso=`No hay bencineras a menos de ${st.km} km; te muestro las 5 más cercanas.`}
+  if(cerca&&!rows.length){rows=todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d).slice(0,5);aviso="5"}
   const prox=cerca?todos.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d)[0]:null;
-  const pri=st.geo?st.pri:"precio";
   const cerq=rows.filter(r=>r.d!=null).sort((a,b)=>a.d-b.d)[0]||null;
   const Lc=prox?LT(prox.pr):cerq?LT(cerq.pr):st.lit;
   if(cerca)for(const r of rows)r.neto=prox?Math.round(total(prox,Lc)-total(r,Lc)):0;
   const D=r=>r.d==null?1e9:r.d;
-  if(pri==="cerca")rows.sort((a,b)=>D(a)-D(b)||a.real-b.real);
-  else if(pri==="equil")rows.sort((a,b)=>total(a,Lc)-total(b,Lc)||a.real-b.real);
+  // Con ubicación gana la que sale más barata en total, contando ir y volver. Sin ubicación, el precio real más bajo.
+  if(cerca)rows.sort((a,b)=>total(a,Lc)-total(b,Lc)||a.real-b.real||D(a)-D(b));
   else rows.sort((a,b)=>a.real-b.real||a.pr-b.pr||D(a)-D(b));
-  return {cerca,rows,prox,aviso,pri};
+  return {cerca,rows,prox,aviso,Lc};
 }
 
 let verN=5,verClave="",abierta=null;
@@ -447,28 +447,26 @@ function render(){
   $("dianame").textContent=st.dia===hoy?"Hoy":DIAS[st.dia];
   $("kmbtn").hidden=st.co!==CERCA;$("kmname").textContent=st.km+" km";
   $("hsub").textContent=`${st.dia===hoy?"Precios de hoy":DIAS[st.dia]} · ${st.fuel==="diesel"?"diésel":st.fuel+" octanos"} · ${atenName()}`;
-  const {cerca,rows,prox,aviso,pri}=calc();
-  $("pri").hidden=!st.geo;
-  $("prisel").innerHTML=[["precio","Precio real"],["cerca","Más cerca"],["equil","Equilibrado"]].map(([k,n])=>`<button type="button" data-pri="${k}" aria-pressed="${k===pri}">${n}</button>`).join("");
+  const {cerca,rows,prox,aviso,Lc}=calc();
   if(!rows.length){const sinAuto=st.aten==="auto"&&!HAY_AUTO;$("titulo").textContent=sinAuto?"Autoservicio: precios en camino":`No hay precio de ${fuelName()} ${atenName()} aquí`;$("hero").innerHTML=`<div class="paper"><div class="rname">${sinAuto?"Los precios de autoservicio llegan con la próxima actualización diaria de la CNE. Mientras, mira los de atención asistida.":"Prueba otro combustible, la otra atención u otra comuna."}</div></div>${ZZ}`;$("acc").innerHTML="";$("week").hidden=true;$("mejor").hidden=true;favoritas();$("lista").innerHTML="";$("rcount").textContent="";mensual(null);cardsum();return}
   const w=rows[0];
   const cuando=st.dia===hoy?"Hoy":"El "+DIAS[st.dia].toLowerCase();
-  $("titulo").textContent=pri==="cerca"?`${cuando} la más cercana es ${w.s.ca}`:`${cuando} te conviene cargar en ${w.s.ca}`;
+  $("titulo").textContent=`${cuando} te conviene cargar en ${w.s.ca}`;
+  // Debajo del precio va la más cercana, para comparar. La recomendada ya cuenta el viaje, así que nunca sale más cara que la más cercana.
   let verd="";
   if(cerca&&prox){
-    if(w.s===prox.s)verd=`<div class="verd">${CHK}<div>La más cercana es también la que más te conviene.</div></div>`;
-    else if(w.neto>0)verd=`<div class="verd">${CHK}<div>Conviene ir: ahorras ${fmt(w.neto)} frente a la más cercana<small>En ${st.modo==="$"?`los mismos ${fL(LT(prox.pr))} L que te dan ${fmt(st.pesos)} en la más cercana`:st.lit+" L"}, ya descontado el viaje. La más cercana: ${esc(prox.s.ca)} a ${km(prox.d)}, ${fmt(prox.real)}/L.</small></div></div>`;
-    else verd=`<div class="verd no">${ALR}<div>No conviene ir más lejos<small>Carga en ${esc(prox.s.ca)} · ${esc(prox.s.di)}, a ${km(prox.d)}.</small></div></div>`;
+    if(w.s===prox.s)verd=`<div class="verd">${CHK}<div>Es también la más cercana a ti.</div></div>`;
+    else verd=`<div class="near"><div class="k">La más cercana</div><div class="n">${esc(prox.s.ca)} · ${esc(prox.s.di)}<span>${km(prox.d)} · ${fmt(prox.real)}/L</span></div><div class="s">${w.neto>=1?`En la recomendada ahorras ${fmt(w.neto)} más, ya contado el viaje.`:"Te sale casi igual, contando el viaje."}</div></div>`;
   }
   const vj=viejo(w.s);
-  const nEn=rows.length,dnd=cerca?`a menos de ${st.km} km`:`en ${st.co}`;
+  const nEn=rows.length,dnd=cerca?(aviso?"entre las 5 más cercanas a ti":`entre ${nEn} bencineras a menos de ${st.km} km`):`entre ${nEn} bencineras en ${esc(st.co)}`;
   let why="";
   if(nEn>1){
-    if(pri==="cerca")why=`La recomiendo porque es la más cercana${w.d!=null?`, a ${km(w.d)}`:""}. Elige «Precio real» si prefieres pagar menos por litro.`;
-    else if(pri==="equil")why=`La recomiendo porque, contando lo que gastas en llegar${w.d!=null?` (unos ${fmt(viaje(w))} ida y vuelta)`:""}, es la que te sale más barata en total entre ${nEn} bencineras ${dnd}.`;
-    else why=`La recomiendo porque tiene el precio real más bajo entre ${nEn} bencineras ${dnd}${w.b?`, con ${esc(w.b.t)}`:""}.`;
+    if(cerca)why=`La recomiendo porque es la que te sale más barata ${dnd}, contando lo que gastas en ir y volver.`;
+    else why=`La recomiendo porque tiene el precio real más bajo ${dnd}${w.b?`, con ${esc(w.b.t)}`:""}.`;
   }
-  const ahorro=w.b?`<div class="verd">${CHK}<div>Con ${lTxt(w.pr)} ahorras ${fmt(w.b.tot)}${cerca&&w.d!=null?`, ${fmt(Math.max(0,w.b.tot-viaje(w)))} después del viaje`:""}</div></div>`:"";
+  if(aviso)why=`No hay bencineras a menos de ${st.km} km. ${why}`.trim();
+  const ahorro=w.b?`<div class="verd">${CHK}<div>Con ${esc(w.b.t)} ahorras ${fmt(w.b.tot)} en ${lTxt(w.pr)}.</div></div>`:"";
   $("hero").innerHTML=`${why?`<p class="why">${why}</p>`:""}<div class="paper">
     <div class="rhead"><div class="rname">${esc(w.s.ca)} · ${esc(w.s.di)}</div>${cerca&&w.d!=null?`<div class="rkm">${km(w.d)}</div>`:""}${starBtn(w.s)}</div>
     <div class="rsub">${esc(w.s.co)} · ${st.dia===hoy?"hoy":DIAS[st.dia].toLowerCase()} · ${esc(fuelName())} ${atenName()}</div>
@@ -479,23 +477,23 @@ function render(){
     </div>
     <div class="tot"><span>Tu precio real</span><b>${fmt(w.real)}</b></div>
     <div class="pl">por litro</div>
-    ${verd}${aviso?`<div class="verd no">${ALR}<div>${esc(aviso)}</div></div>`:""}${ahorro}
+    ${ahorro}${verd}
     ${w.b&&reDe(w.s)!=="Metropolitana"?`<p class="tiny">Fuera de la Región Metropolitana, confirma en la estación que participa de la promoción.</p>`:""}
-    ${w.b?`<p class="tiny">Estimado para ${lTxt(w.pr)}${cerca&&w.d!=null?`, con un viaje de unos ${fmt(viaje(w))}`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
+    ${w.b?`<p class="tiny">Estimado para ${lTxt(w.pr)}${cerca&&w.d!=null?`; ir y volver te cuesta unos ${fmt(viaje(w))} en bencina`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
   </div>${ZZ}`;
   $("acc").innerHTML=mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:"";
   const otras=rows.slice(1);
-  const clave=[st.co,st.fuel,st.aten,st.dia,st.km,pri].join("|");
+  const clave=[st.co,st.fuel,st.aten,st.dia,st.km].join("|");
   if(clave!==verClave){verClave=clave;verN=5;abierta=null}
   const vis=otras.slice(0,verN);
-  $("rtitle").textContent=cerca?`Otras cerca de ti (${st.km} km)`:`Otras en ${st.co}`;
+  $("rtitle").textContent=cerca?(aviso?"Otras entre las más cercanas":`Otras cerca de ti (${st.km} km)`):`Otras en ${st.co}`;
   $("rcount").textContent=otras.length?`${otras.length} bencinera${otras.length===1?"":"s"}`:"";
   $("lista").innerHTML=otras.length?vis.map(r=>{
     const ex=[];
     if(cerca&&r.d!=null)ex.push(km(r.d));
     ex.push(r.b?dl(r.b)+estTag(r.b):"Sin descuento");
     let nt="";
-    if(cerca&&prox&&r.s!==prox.s)nt=r.neto>0?` · <span class="up">ahorras ${fmt(r.neto)}</span>`:` · <span class="dn">pierdes ${fmt(-r.neto)}</span>`;
+    if(cerca){const m=Math.round(total(r,Lc)-total(w,Lc));nt=(prox&&r.s===prox.s?" · la más cercana":"")+(m>=1?` · <span class="dn">te sale ${fmt(m)} más</span>`:"")}
     return fila(r,ex.join(" · ")+nt)}).join("")+(otras.length>verN?`<li class="st"><button type="button" class="vermas" data-mas>Ver ${Math.min(10,otras.length-verN)} más · quedan ${otras.length-verN}</button></li>`:""):`<li class="empty">No hay más bencineras aquí.</li>`;
   favoritas();
   semana();mejorDia();mensual(w);cardsum();save();
@@ -573,7 +571,6 @@ document.addEventListener("click",e=>{
   if(t.tagName==="DIALOG"){cerrar(t);return}
   const c=t.closest("[data-close]");if(c){cerrar(c);return}
   const f=t.closest("[data-fuel]");if(f){st.fuel=f.dataset.fuel;render();return}
-  const pr2=t.closest("[data-pri]");if(pr2){st.pri=pr2.dataset.pri;render();return}
   const mo=t.closest("[data-modo]");if(mo){st.modo=mo.dataset.modo;modoUI();render();return}
   const at=t.closest("[data-aten]");if(at){st.aten=at.dataset.aten;render();return}
   const rb=t.closest("[data-st]");if(rb){const k=rb.dataset.st;abierta=abierta===k?null:k;const y=rb.getBoundingClientRect().top;render();const nb=[...document.querySelectorAll("[data-st]")].find(x=>x.dataset.st===k);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
@@ -599,9 +596,9 @@ $("todas").addEventListener("click",()=>{st.mis=tarjetas.slice();cardlist();rend
 $("ninguna").addEventListener("click",()=>{st.mis=[];cardlist();render()});
 for(const id of ["kml","lit","pesos","nmes"])$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);if(n>0){st[id]=n;render()}});
 const h=window.claude&&window.claude.hot;
-if(h&&h.snapshot)h.snapshot(()=>({co:st.co===CERCA?null:st.co,dia:st.dia,mis:st.mis,q:st.q,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,modo:st.modo,pesos:st.pesos,pri:st.pri,nmes:st.nmes}));
+if(h&&h.snapshot)h.snapshot(()=>({co:st.co===CERCA?null:st.co,dia:st.dia,mis:st.mis,q:st.q,fuel:st.fuel,aten:st.aten,kml:st.kml,lit:st.lit,modo:st.modo,pesos:st.pesos,nmes:st.nmes}));
 const start=d=>{
-  if(d&&Array.isArray(d.mis)){st.mis=d.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(d.co))st.co=d.co;if(d.dia>=0&&d.dia<7)st.dia=d.dia;st.q=d.q||"";if(FUELS.some(f=>f[0]===d.fuel))st.fuel=d.fuel;if(d.aten==="auto"||d.aten==="asi")st.aten=d.aten;if(d.kml>0)st.kml=d.kml;if(d.lit>0)st.lit=d.lit;if(d.modo==="$"||d.modo==="L")st.modo=d.modo;if(["precio","cerca","equil"].includes(d.pri))st.pri=d.pri;if(d.pesos>0)st.pesos=d.pesos;if(d.nmes>0)st.nmes=d.nmes}
+  if(d&&Array.isArray(d.mis)){st.mis=d.mis.filter(t=>tarjetas.includes(t));if(comunas.includes(d.co))st.co=d.co;if(d.dia>=0&&d.dia<7)st.dia=d.dia;st.q=d.q||"";if(FUELS.some(f=>f[0]===d.fuel))st.fuel=d.fuel;if(d.aten==="auto"||d.aten==="asi")st.aten=d.aten;if(d.kml>0)st.kml=d.kml;if(d.lit>0)st.lit=d.lit;if(d.modo==="$"||d.modo==="L")st.modo=d.modo;if(d.pesos>0)st.pesos=d.pesos;if(d.nmes>0)st.nmes=d.nmes}
   $("buscar").value=st.q;$("kml").value=st.kml;$("lit").value=st.lit;$("pesos").value=st.pesos;$("nmes").value=st.nmes;modoUI();render();
 };
 if(h&&h.ready)h.ready(start);else start(null);
