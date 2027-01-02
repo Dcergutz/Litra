@@ -1,12 +1,17 @@
-# Actualiza Litra cada mañana con los precios de la CNE.
+# Actualiza Litra con los precios de la CNE, tres veces al día.
 # Usa los secretos CNE_EMAIL y CNE_PASSWORD del repositorio.
+# GitHub atrasa los robots programados (a veces varias horas), por eso hay tres horarios
+# en minutos poco usados. Horas de Chile en horario de verano; en invierno corren una hora antes.
 name: Precios diarios
 on:
   schedule:
-    - cron: "0 10 * * *"   # 07:00 en Chile (horario de verano)
+    - cron: "23 9 * * *"    # 06:23
+    - cron: "23 13 * * *"   # 10:23
+    - cron: "23 20 * * *"   # 17:23
   workflow_dispatch: {}      # botón para correrlo a mano
 permissions:
   contents: write
+  issues: write              # para avisarte con un «issue» si falla
 concurrency:
   group: precios-diarios
   cancel-in-progress: false
@@ -18,11 +23,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Traer precios y armar la página
+      - name: Traer precios y armar la página (hasta 3 intentos)
         env:
           CNE_EMAIL: ${{ secrets.CNE_EMAIL }}
           CNE_PASSWORD: ${{ secrets.CNE_PASSWORD }}
-        run: python traer_precios.py --salida index.html --diagnostico
+        run: |
+          for i in 1 2 3; do
+            python traer_precios.py --salida index.html --diagnostico && exit 0
+            echo "Intento $i falló."
+            [ "$i" -lt 3 ] && sleep 180
+          done
+          exit 1
       - name: Guardar cambios
         run: |
           git config user.name "litra-bot"
@@ -32,3 +43,20 @@ jobs:
           git commit -m "Precios del día"
           git pull --rebase origin main
           git push
+      - name: Avisar si falló
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cuando=$(TZ=America/Santiago date '+%d/%m/%Y %H:%M')
+          msg="El robot no pudo actualizar los precios el $cuando (hora de Chile), después de 3 intentos. La página sigue con los precios anteriores. Detalle: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search 'in:title "Robot de precios"' --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$msg"; else gh issue create --title "Robot de precios: no pudo actualizar" --body "$msg"; fi
+      - name: Cerrar el aviso si volvió a funcionar
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search 'in:title "Robot de precios"' --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Volvió a funcionar el $(TZ=America/Santiago date '+%d/%m/%Y %H:%M')."
+          done

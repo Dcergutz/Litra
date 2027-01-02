@@ -341,6 +341,70 @@ def normalizar(raw, solo_santiago=False):
     print(f"Chile: {len(salida)} con precio 93 en {len({f['re'] for f in salida})} regiones; {sin_precio} sin 93; {viejos} con precio de más de {MAX_DIAS} días; {mantencion} en mantención.")
     return salida, sin_precio
 
+# ---------- limpieza de ubicaciones (la CNE a veces informa coordenadas malas) ----------
+
+CHILE_LAT, CHILE_LON = (-56.0, -17.0), (-110.0, -66.0)   # incluye Rapa Nui y Juan Fernández
+RUTA = ("ruta", "km", "carretera", "panamericana", "camino", "cruce", "acceso")
+
+def en_chile(la, lo):
+    return la is not None and lo is not None and CHILE_LAT[0] < la < CHILE_LAT[1] and CHILE_LON[0] < lo < CHILE_LON[1]
+
+def km_entre(a, b, c, d):
+    from math import radians, sin, cos, asin, sqrt
+    h = sin(radians(c - a) / 2) ** 2 + cos(radians(a)) * cos(radians(c)) * sin(radians(d - b) / 2) ** 2
+    return 12742 * asin(sqrt(h))
+
+def limpiar_coords(estaciones, max_km=60, min_vecinas=6):
+    """Corrige o quita coordenadas malas. Sin coordenadas, la página busca la bencinera por su dirección.
+    1) Si falta la latitud o la longitud, se quitan las dos (antes daba distancias falsas).
+    2) Fuera de Chile: prueba con lat y lon cambiadas o con el signo olvidado; si no calza, se quitan.
+    3) Muy lejos del resto de su comuna (más de max_km) y con dirección urbana, se quitan."""
+    from statistics import median
+    arregladas, quitadas = [], []
+    for e in estaciones:
+        la, lo = e.get("lat"), e.get("lon")
+        if la is None and lo is None:
+            continue
+        if la is None or lo is None:
+            quitadas.append((e, "le falta latitud o longitud"))
+        elif not en_chile(la, lo):
+            for a, b in ((lo, la), (-abs(la), -abs(lo)), (-abs(lo), -abs(la))):
+                if en_chile(a, b):
+                    e["lat"], e["lon"] = a, b
+                    arregladas.append(e)
+                    break
+            else:
+                quitadas.append((e, "fuera de Chile"))
+    for e, _ in quitadas:
+        e.pop("lat", None); e.pop("lon", None); e["ubx"] = 1
+    grupos = {}
+    for e in estaciones:
+        if e.get("lat") is not None and e.get("lon") is not None:
+            grupos.setdefault((e["re"], e["co"]), []).append(e)
+    for g in grupos.values():
+        if len(g) < min_vecinas:
+            continue
+        ml, mo = median(x["lat"] for x in g), median(x["lon"] for x in g)
+        for e in g:
+            lejos = km_entre(ml, mo, e["lat"], e["lon"])
+            if lejos > max_km and not any(p in norm(e.get("di")) for p in RUTA):
+                e.pop("lat"); e.pop("lon"); e["ubx"] = 1
+                quitadas.append((e, f"a {lejos:.0f} km del resto de {e['co']}"))
+    for e in arregladas:
+        print(f"Ubicación corregida: {e['ca']} {e['di']} ({e['co']})")
+    for e, por in quitadas:
+        print(f"Ubicación descartada: {e['ca']} {e['di']} ({e['co']}): {por}")
+    return len(arregladas), len(quitadas)
+
+def revisar_cantidad(est):
+    """Si la CNE devuelve muchas menos estaciones que la última vez, no publica (deja la página anterior)."""
+    try:
+        antes = len(json.load(open(os.path.join(AQUI, "precios_gran_santiago.json"), encoding="utf-8")).get("estaciones", []))
+    except Exception:
+        return
+    if antes and len(est) < antes * 0.6:
+        sys.exit(f"La CNE devolvió {len(est)} estaciones y la última vez fueron {antes}. No publico para no dejar la página a medias.")
+
 def armar_pagina(estaciones, fecha, salida="pagina_bencina.html"):
     dj = json.load(open(os.path.join(AQUI, "descuentos.json"), encoding="utf-8"))
     desc = dj["lista"] if isinstance(dj, dict) else dj
@@ -379,6 +443,9 @@ def main():
         sys.exit("No encontré estaciones con precio 93. Revisa el diagnóstico de arriba.")
     if "--diagnostico" in sys.argv:
         diagnostico(raw, lista)
+    if not solo_stgo:
+        revisar_cantidad(est)
+    limpiar_coords(est)
     ahora = datetime.now(CHILE) if CHILE else datetime.now()
     fecha = ahora.strftime("%d/%m/%Y %H:%M")
     # El archivo conserva su nombre porque el robot de GitHub lo guarda con ese nombre; ahora trae todo Chile.

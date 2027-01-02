@@ -14,7 +14,8 @@
    "tope": "$10.000/mes por titular",
    "cond": "Pago en app Aramco",
    "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
-   "topeMes": 10000
+   "topeMes": 10000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -27,7 +28,8 @@
    "tope": "$10.000/mes por titular",
    "cond": "Tarjeta o app Aramco con tarjeta enrolada",
    "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
-   "topeMes": 10000
+   "topeMes": 10000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -39,7 +41,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)",
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -51,7 +54,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)",
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -63,7 +67,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito o débito; estaciones adheridas",
-   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)"
+   "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases Ripley (desde 1 ene 2027)",
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -76,7 +81,8 @@
    "tope": "$10.000/mes por titular",
    "cond": "Tarjeta de crédito ABC física o app Aramco; estaciones adheridas",
    "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027 y bases ABC (desde 1 ene 2027)",
-   "topeMes": 10000
+   "topeMes": 10000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -93,7 +99,8 @@
     "el monto puede variar"
    ],
    "topeCarga": 4000,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Aramco",
@@ -106,7 +113,8 @@
    "tope": "$10.000/mes por titular",
    "cond": "Tarjeta física o app Aramco",
    "f": "aramcoestaciones.cl alianzas, revisado 1 ene 2027",
-   "topeMes": 10000
+   "topeMes": 10000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -120,7 +128,8 @@
    "cond": "Dinero en cuenta o prepago Mercado Pago en app Shell",
    "f": "Retail Al Día, enero 2027",
    "cargasMes": 1,
-   "topeCarga": 4000
+   "topeCarga": 4000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -134,7 +143,8 @@
    "cond": "Tarjeta de crédito Mercado Pago en app Shell",
    "f": "Retail Al Día, enero 2027 y Chócale 1 ene 2027",
    "topeCarga": 8000,
-   "cargasMes": 1
+   "cargasMes": 1,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -148,7 +158,8 @@
    "cond": "Código MACH100 en app Shell y pago con MACHBANK",
    "f": "Bases Enex MACH (martes, 29 dic 2026 al 23 feb 2027)",
    "topeCarga": 3500,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -165,7 +176,8 @@
    "cargasMes": 1,
    "est": [
     "no confirmado en todas las fuentes"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -179,7 +191,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeLitros": 40,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -193,7 +206,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeLitros": 40,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -207,7 +221,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeLitros": 40,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -221,7 +236,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeLitros": 40,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -235,7 +251,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeLitros": 40,
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -253,7 +270,8 @@
     "el monto puede variar",
     "se devuelve después de cargar"
    ],
-   "cargasMes": 2
+   "cargasMes": 2,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -267,7 +285,8 @@
    "cond": "App Shell",
    "f": "Retail Al Día, enero 2027",
    "topeCarga": 5000,
-   "cargasMes": 1
+   "cargasMes": 1,
+   "rev": "2027-01-01"
   },
   {
    "c": "Shell",
@@ -281,7 +300,8 @@
    "cond": "Tarjeta de crédito Security",
    "f": "Retail Al Día, enero 2027",
    "topeCarga": 5000,
-   "cargasMes": 1
+   "cargasMes": 1,
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -293,7 +313,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta asociada a app Copec",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -308,7 +329,8 @@
    "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "requiere un código del banco"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -323,7 +345,8 @@
    "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "requiere un código del banco"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -335,7 +358,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -347,7 +371,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Clásica, Gold o Black en app Copec",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -359,7 +384,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "QR desde app RUTpay",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -374,7 +400,8 @@
    "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "el monto puede variar"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -390,7 +417,8 @@
    "est": [
     "se devuelve después de cargar"
    ],
-   "topeCarga": 7000
+   "topeCarga": 7000,
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -408,7 +436,8 @@
    "est": [
     "requiere un código del banco",
     "solo con crédito automotriz al día"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -423,7 +452,8 @@
    "f": "Copec.cl promociones, revisado 1 ene 2027",
    "est": [
     "el monto puede variar"
-   ]
+   ],
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -435,7 +465,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Débito o prepago Dale",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -447,7 +478,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Crédito Coopeuch",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -459,7 +491,8 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   },
   {
    "c": "Copec",
@@ -471,29 +504,34 @@
    "p": null,
    "tope": "No indicado",
    "cond": "Tarjeta en app Copec",
-   "f": "Copec.cl promociones, revisado 1 ene 2027"
+   "f": "Copec.cl promociones, revisado 1 ene 2027",
+   "rev": "2027-01-01"
   }
  ],
  "sin": [
   {
    "t": "Santander (tarjetas del banco)",
    "nota": "Sin descuento en bencina en enero 2027. Santander Consumer sí tiene, solo con crédito automotriz",
-   "f": "Copec.cl, aramcoestaciones.cl, Retail Al Día y Chócale (enero 2027): ninguno lo incluye"
+   "f": "Copec.cl, aramcoestaciones.cl, Retail Al Día y Chócale (enero 2027): ninguno lo incluye",
+   "rev": "2027-01-01"
   },
   {
    "t": "Falabella crédito (CMR)",
    "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Shell los miércoles)",
-   "f": "Retail Al Día, enero 2027: no aparece en Shell"
+   "f": "Retail Al Día, enero 2027: no aparece en Shell",
+   "rev": "2027-01-01"
   },
   {
    "t": "Los Héroes prepago",
    "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Shell los sábados)",
-   "f": "Retail Al Día, enero 2027: no aparece en Shell"
+   "f": "Retail Al Día, enero 2027: no aparece en Shell",
+   "rev": "2027-01-01"
   },
   {
    "t": "SBpay crédito",
    "nota": "Sin descuento en bencina en enero 2027 (en diciembre tenía Aramco los sábados)",
-   "f": "aramcoestaciones.cl alianzas, 1 ene 2027: no aparece"
+   "f": "aramcoestaciones.cl alianzas, 1 ene 2027: no aparece",
+   "rev": "2027-01-01"
   }
  ]
 }

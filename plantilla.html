@@ -189,6 +189,17 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
 .mens{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
 .mens b{display:block;font:800 28px "Funnel Display",sans-serif;color:var(--g)}
 .mens span{font-size:13px;color:var(--mut)}
+.tp{margin-top:8px;font-size:13px;color:var(--mut)}
+.rev{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.rev .lnk2{margin:0;min-height:32px}
+.chk small.dsc{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:2px}
+.upd.viejo{margin:12px 0 0;padding:8px 12px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600}
+.reprow{padding:0 0 10px}.reprow .lnk3{font-size:13px;color:var(--onm)}
+.rowacc .nogo2{font-size:12px;color:var(--onm);align-self:center}
+.field select{font:700 16px "Funnel Sans",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--dash);border-radius:12px;background:#fff;color:var(--ink)}
+.sheetbtn{width:100%;border:0;cursor:pointer;font:700 16px "Funnel Sans",sans-serif}
+.go.alt2{background:none;border:1.5px solid var(--g);color:var(--g)}
+textarea.search{padding:10px 14px;min-height:84px;resize:vertical;font:16px "Funnel Sans",sans-serif}
 @media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 </style>
 </head>
@@ -257,17 +268,40 @@ dialog.sheet::backdrop{background:rgba(5,25,22,.5)}
   <div class="shh"><h4>Mis tarjetas</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <input class="search" id="buscar" type="search" placeholder="Buscar banco o tarjeta" aria-label="Buscar banco o tarjeta">
   <div class="row"><button class="lnk" id="todas" type="button">Marcar todas</button><button class="lnk" id="ninguna" type="button">Ninguna</button></div>
-  <div class="opts" id="cardlist" style="gap:0"></div></div></dialog>
+  <div class="opts" id="cardlist" style="gap:0"></div>
+  <p class="note">¿Un descuento está mal o falta uno? <button type="button" class="lnk3" data-rep="gen">Reportar error</button></p></div></dialog>
+
+<dialog class="sheet" id="sh-rep"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h4>Reportar un error</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div style="overflow:auto">
+    <p class="note" id="repque"></p>
+    <div id="repops" role="radiogroup" aria-label="Qué está mal"></div>
+    <textarea class="search" id="reptx" rows="3" maxlength="600" placeholder="Cuéntanos qué viste (opcional)" aria-label="Detalle del error"></textarea>
+    <button type="button" class="go sheetbtn" id="repenviar" style="margin-top:12px">Enviar reporte</button>
+    <p class="note" id="repnota"></p>
+  </div></div></dialog>
+
+<dialog class="sheet" id="sh-aviso"><div class="sh"><div class="grab"></div>
+  <div class="shh"><h4>Avísame mi mejor día</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div style="overflow:auto">
+    <p class="note" id="avque"></p>
+    <label class="field" for="avhora"><span>Hora del aviso</span><select id="avhora"><option value="7">07:00</option><option value="8" selected>08:00</option><option value="9">09:00</option><option value="12">12:00</option><option value="18">18:00</option><option value="20">20:00</option></select></label>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <a class="go" id="avics" href="#">Agregar a mi calendario</a>
+      <a class="go alt2" id="avgoo" href="#" target="_blank" rel="noopener">Usar Google Calendar</a>
+    </div>
+    <p class="note" id="avnota"></p>
+  </div></div></dialog>
 
 <dialog class="sheet" id="sh-about"><div class="sh"><div class="grab"></div>
   <div class="shh"><h4>Acerca de Litra</h4><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="about" style="overflow:auto">
     <p>Litra te dice dónde te conviene cargar en todo Chile, sumando el precio del surtidor y el descuento de tus tarjetas para el día que elijas.</p>
     <h5>De dónde salen los precios</h5>
-    <p>Los precios del surtidor son los que cada bencinera informa a la Comisión Nacional de Energía (CNE), los mismos que se ven en Bencina en Línea. Litra los trae una vez al día.</p>
+    <p>Los precios del surtidor son los que cada bencinera informa a la Comisión Nacional de Energía (CNE), los mismos que se ven en Bencina en Línea. Litra los trae varias veces al día.</p>
     <span class="src" id="aboutupd"></span>
     <h5>Los descuentos</h5>
-    <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes. Pueden tener topes, días fijos o condiciones que cambian sin aviso. Las promociones son de cada cadena, pero no todas las estaciones participan, sobre todo fuera de la Región Metropolitana.</p>
+    <p>Los descuentos de bancos y tiendas los reunimos de lo que publican cada mes, y cada uno muestra la fecha en que lo revisamos. Pueden tener topes, días fijos o condiciones que cambian sin aviso. Si ves uno mal, usa «Reportar error». Las promociones son de cada cadena, pero no todas las estaciones participan, sobre todo fuera de la Región Metropolitana.</p>
     <h5>Antes de cargar</h5>
     <p>Todos los precios y descuentos de Litra son referenciales. Confirma en el surtidor y en la app de tu banco antes de pagar. Litra no responde por errores en los datos que informan las bencineras, la CNE o los bancos, ni por lo que decidas con ellos.</p>
     <h5>Tu privacidad</h5>
@@ -331,8 +365,11 @@ const LT=pr=>st.modo==="$"&&pr>0?st.pesos/pr:st.lit;
 const fL=n=>(Math.round(n*10)/10).toLocaleString("es-CL");
 const lTxt=pr=>st.modo==="$"?`${fmt(st.pesos)} (unos ${fL(LT(pr))} L)`:`${st.lit} L`;
 const total=(r,L)=>r.real*(L??LT(r.pr))+viaje(r);
-const mapa=s=>isFinite(parseFloat(s.lat))?`https://www.google.com/maps/dir/?api=1&destination=${parseFloat(s.lat)},${parseFloat(s.lon)}`:"";
-const waze=s=>isFinite(parseFloat(s.lat))?`https://waze.com/ul?ll=${parseFloat(s.lat)},${parseFloat(s.lon)}&navigate=yes`:"";
+// Sin coordenadas buenas, la ruta se busca por la dirección.
+const tieneXY=s=>isFinite(parseFloat(s.lat))&&isFinite(parseFloat(s.lon));
+const qDir=s=>encodeURIComponent(`${s.ca} ${s.di}, ${s.co}, Chile`);
+const mapa=s=>tieneXY(s)?`https://www.google.com/maps/dir/?api=1&destination=${parseFloat(s.lat)},${parseFloat(s.lon)}`:`https://www.google.com/maps/search/?api=1&query=${qDir(s)}`;
+const waze=s=>tieneXY(s)?`https://waze.com/ul?ll=${parseFloat(s.lat)},${parseFloat(s.lon)}&navigate=yes`:`https://waze.com/ul?q=${qDir(s)}&navigate=yes`;
 const fuelName=()=>FUELS.find(f=>f[0]===st.fuel)[1];
 function mejor(s,dia,pr){
   let best=null;
@@ -348,8 +385,14 @@ function mejor(s,dia,pr){
 }
 const dl=b=>b.tope?`${esc(b.t)} −${fmt(b.v)}/L con tope`:`${esc(b.t)} −${fmt(b.base)}`;
 const estTag=b=>b&&b.d.est?'<span class="est">estimado</span>':"";
-function condHTML(b){const d=b.d,li=[];li.push(esc(d.cond));li.push(/no indicado/i.test(d.tope)?"Tope no informado por la fuente":"Tope: "+esc(d.tope));if(b.tope)li.push(`Con ${lTxt(b.pr)}, el tope deja ${fmt(b.tot)} de descuento en total`);if(d.est)li.push("Estimado: "+esc(d.est.join(", ")));li.push("Fuente: "+esc(d.f));return `<details class="cond"><summary>Condiciones del descuento</summary><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+function condHTML(b){const d=b.d,li=[];li.push(esc(d.cond));if(d.est)li.push("Estimado: "+esc(d.est.join(", ")));li.push("Fuente: "+esc(d.f));return `<details class="cond"><summary>Condiciones del descuento</summary><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
 const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fechaCorta=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?`${+m[3]} ${MESES[+m[2]-1]}`:""};
+const revDe=d=>{const r=fechaCorta(d&&d.rev);if(r)return r;const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(DATA.revisado||"");return m?`${+m[1]} ${MESES[+m[2]-1]}`:"este mes"};
+const topeDe=d=>!d||!d.tope||/no indicado/i.test(d.tope)?"":d.tope;
+const valorDe=d=>d.v!=null?`−${fmt(d.v)}/L`:`−${Math.round(d.p*100)}%`;
+const REPO="https://github.com/Dcergutz/Litra";
+const REPORTE_FORM=""; // si David crea un Formulario de Google, va aquí su enlace de respuesta prellenada (termina en "entry.XXXX=")
 // Los precios cambian los jueves: si el último precio informado es anterior al jueves pasado, la bencinera no actualizó.
 const corte=(()=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(DATA.fecha||"");const d=m?new Date(+m[3],+m[2]-1,+m[1]):new Date();d.setDate(d.getDate()-((d.getDay()+3)%7||7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
 const viejo=s=>{const f=String((st.aten==="auto"&&s.fa)||s.fecha||"").slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(f)&&f<corte?`La bencinera no actualiza su precio desde el ${+f.slice(8,10)} ${MESES[+f.slice(5,7)-1]}`:""};
@@ -416,9 +459,10 @@ const esFav=s=>st.favs.includes(kSt(s));
 const starBtn=s=>`<button type="button" class="star" data-fav="${esc(kSt(s))}" aria-pressed="${esFav(s)}" aria-label="${esFav(s)?"Quitar de favoritas":"Guardar como favorita"}">${STAR}</button>`;
 function fila(r,extra){
   const vj=viejo(r.s),k="L"+kSt(r.s),ab=k===abierta;
-  const acc=mapa(r.s)?`<a class="go" href="${mapa(r.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(r.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:`<span class="nogo">Esta bencinera no informa su ubicación a la CNE.</span>`;
+  const acc=`<a class="go" href="${mapa(r.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(r.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`;
+  const bajo=`<div class="reprow">${tieneXY(r.s)?"":`<span class="nogo2">La buscamos por su dirección. </span>`}<button type="button" class="lnk3" data-repst="${esc(kSt(r.s))}">¿Precio o ubicación mal? Reportar</button></div>`;
   return `<li class="st"><button type="button" class="rowb" data-st="${esc(k)}" aria-expanded="${ab}"><div><div class="nm">${esc(r.s.ca)} · ${esc(r.s.di)}</div><div class="sub">${extra}</div>${vj?`<div class="old">${esc(vj)}</div>`:""}</div>
-      <div class="pr">${r.real==null?"—":fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${starBtn(r.s)}${ab?`<div class="rowacc">${acc}</div>`:""}</li>`;
+      <div class="pr">${r.real==null?"—":fmt(r.real)}${r.b?`<span>${fmt(r.pr)}</span>`:""}</div><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${starBtn(r.s)}${ab?`<div class="rowacc">${acc}</div>${bajo}`:""}</li>`;
 }
 function favoritas(){
   const fs=st.favs.map(id=>DATA.st.find(x=>kSt(x)===id)).filter(Boolean);
@@ -439,7 +483,9 @@ if(GOAT){
 function render(){
   const hoy=new Date().getDay();
   $("locname").textContent=st.co===CERCA&&st.coGeo?`Cerca · ${st.coGeo}`:st.co;
-  $("upd").textContent=`Precios CNE: ${DATA.fecha||"sin fecha"} · Descuentos de ${DATA.mes||"este mes"}, revisados el ${DATA.revisado||"—"}`;
+  const mf=/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/.exec(DATA.fecha||""),edad=mf?(Date.now()-new Date(+mf[3],+mf[2]-1,+mf[1],+mf[4],+mf[5]))/36e5:0;
+  $("upd").className=edad>30?"upd viejo":"upd";
+  $("upd").textContent=edad>30?`Los precios de la CNE que ves son del ${+mf[1]} ${MESES[+mf[2]-1]} a las ${mf[4]}:${mf[5]}. Confirma el precio en el surtidor antes de cargar.`:`Precios CNE: ${DATA.fecha||"sin fecha"} · Descuentos de ${DATA.mes||"este mes"}, revisados el ${DATA.revisado||"—"}`;
   $("fuente").textContent=DATA.fuente||"";
   $("aten").innerHTML=[["asi","Asistido"],["auto","Autoservicio"]].map(([k,n])=>`<button type="button" data-aten="${k}" aria-pressed="${k===st.aten}">${n}</button>`).join("");
   $("aboutupd").textContent=`Última actualización de precios: ${DATA.fecha||"sin fecha"}`;
@@ -475,13 +521,15 @@ function render(){
       <div class="ln"><span>Precio surtidor</span><span>${fmt(w.pr)}</span></div>
       ${w.b?`<div class="ln dsc"><span>${esc(w.b.t)}${w.b.tope?" (con tope)":""}${estTag(w.b)}</span><span>−${fmt(w.b.v)}</span></div>`:`<div class="ln mut"><span>Sin descuento con tus tarjetas<button type="button" class="lnk2" data-cards>Elegir</button></span><span>$0</span></div>`}
     </div>
+    ${w.b?`<div class="tp">${topeDe(w.b.d)?`Tope: ${esc(topeDe(w.b.d))}${w.b.tope?`. Con ${lTxt(w.pr)} te descuentan ${fmt(w.b.tot)} en total`:""}`:"Tope: la fuente no lo informa"}</div>`:""}
     <div class="tot"><span>Tu precio real</span><b>${fmt(w.real)}</b></div>
     <div class="pl">por litro</div>
     ${ahorro}${verd}
     ${w.b&&reDe(w.s)!=="Metropolitana"?`<p class="tiny">Fuera de la Región Metropolitana, confirma en la estación que participa de la promoción.</p>`:""}
-    ${w.b?`<p class="tiny">Estimado para ${lTxt(w.pr)}${cerca&&w.d!=null?`; ir y volver te cuesta unos ${fmt(viaje(w))} en bencina`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}`:""}
+    ${w.b?`<p class="tiny">Estimado para ${lTxt(w.pr)}${cerca&&w.d!=null?`; ir y volver te cuesta unos ${fmt(viaje(w))} en bencina`:""}. Depende de la promoción, la ruta y tu auto.</p>${condHTML(w.b)}<div class="rev"><span>Descuento revisado el ${revDe(w.b.d)}</span><button type="button" class="lnk2" data-rep="${DATA.desc.indexOf(w.b.d)}">Reportar error</button></div>`:""}
+    ${tieneXY(w.s)?"":`<p class="tiny">${w.s.ubx?"La ubicación que esta bencinera informa a la CNE no calza con su dirección":"Esta bencinera no informa su ubicación a la CNE"}, así que la ruta se busca por su dirección.</p>`}
   </div>${ZZ}`;
-  $("acc").innerHTML=mapa(w.s)?`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`:"";
+  $("acc").innerHTML=`<a class="go" href="${mapa(w.s)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l8 18-8-4-8 4z"/></svg>Cómo llegar</a><a class="go alt" href="${waze(w.s)}" target="_blank" rel="noopener" aria-label="Abrir ruta en Waze">Waze</a>`;
   const otras=rows.slice(1);
   const clave=[st.co,st.fuel,st.aten,st.dia,st.km].join("|");
   if(clave!==verClave){verClave=clave;verN=5;abierta=null}
@@ -499,7 +547,9 @@ function render(){
   semana();mejorDia();mensual(w);cardsum();save();
 }
 const corta=t=>{const w=String(t).split(/\s+/).filter(x=>!/^(banco|tarjeta|de|del|la)$/i.test(x));if(!w.length)return t;return /^(los|las|el)$/i.test(w[0])&&w[1]?w[0]+" "+w[1]:w[0]};
+let ultimoMejor=null;
 function mejorDia(){
+  ultimoMejor=null;
   const el=$("mejor"),hoy=new Date().getDay(),n=st.mis.filter(t=>TD.includes(t)).length;
   if(n===0&&st.mis.some(sinDe)){el.className="mejor";el.hidden=false;el.innerHTML=`<div class="k">Tu mejor día para cargar</div><div class="d">Cualquier día</div><div class="s">Tus tarjetas no tienen descuento en bencina este mes. Carga donde el surtidor esté más barato.</div><div class="row"><button type="button" class="b2" data-cards>Revisar mis tarjetas</button></div>`;return}
   if(n===0||todas()){el.className="mejor inv";el.hidden=false;
@@ -517,7 +567,8 @@ function mejorDia(){
   const ahorro=h&&b.d!==hoy?Math.round(h.r.real-b.r.real):0;
   const con=b.r.b?`Con <b>${esc(b.r.b.t)}</b> pagas ${fmt(b.r.real)} por litro en ${esc(b.r.s.ca)}`:`Pagas ${fmt(b.r.real)} por litro en ${esc(b.r.s.ca)}`;
   const extra=b.d===hoy?" Hoy es el día más barato de tu semana.":ahorro>=1?`, ${fmt(ahorro)} menos que hoy. En ${lTxt(b.r.pr)} ahorras ${fmt(ahorro*LT(b.r.pr))}.`:".";
-  el.innerHTML=`<div class="k">Tu mejor día para cargar ${donde}</div><div class="d">${dia}</div><div class="s">${con}${extra}</div>${b.d!==st.dia?`<div class="row"><button type="button" class="b2" data-dia="${b.d}">${b.d===hoy?"Ver hoy":"Ver el "+DIAS[b.d].toLowerCase()}</button></div>`:""}`;
+  ultimoMejor={d:b.d,r:b.r,donde};
+  el.innerHTML=`<div class="k">Tu mejor día para cargar ${donde}</div><div class="d">${dia}</div><div class="s">${con}${extra}</div><div class="row">${b.d!==st.dia?`<button type="button" class="b2" data-dia="${b.d}">${b.d===hoy?"Ver hoy":"Ver el "+DIAS[b.d].toLowerCase()}</button>`:""}<button type="button" class="b2" data-aviso>Avísame ese día</button></div>`;
 }
 function semana(){
   const hoy=new Date().getDay(),orden=[1,2,3,4,5,6,0];
@@ -548,9 +599,13 @@ function cardsum(){
   $("cardsbtn").classList.toggle("nudge",todas()||n===0);
   $("cardsum").textContent=todas()?"Todas marcadas · elige las tuyas":n===0?"Ninguna marcada":n===1?st.mis[0]:`${n} tarjetas · ${st.mis.slice(0,2).join(", ")}${n>2?"…":""}`;
 }
+function descTxt(t){
+  const ds=DATA.desc.filter(d=>d.t===t);if(!ds.length)return "";
+  return ds.map(d=>`<small class="dsc">${d.d.map(i=>CORTO[i]).join(", ")} en ${esc(d.c)} ${valorDe(d)}${topeDe(d)?` · tope ${esc(topeDe(d))}`:""}</small>`).join("")+`<small class="dsc">Revisado el ${revDe(ds[0])}</small>`;
+}
 function cardlist(){
   const q=st.q.trim().toLowerCase();
-  $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}${sinDe(t)?`<small class="sin">${esc(sinDe(t).nota||"Sin descuento este mes")}</small>`:""}</span></label>`}).join("");
+  $("cardlist").innerHTML=tarjetas.filter(t=>!q||t.toLowerCase().includes(q)).map(t=>{const id="t-"+tarjetas.indexOf(t);return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-t="${esc(t)}" ${st.mis.includes(t)?"checked":""}><span>${esc(t)}${sinDe(t)?`<small class="sin">${esc(sinDe(t).nota||"Sin descuento este mes")} · revisado el ${revDe(sinDe(t))}</small>`:descTxt(t)}</span></label>`}).join("");
 }
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 let selRe=null;
@@ -566,6 +621,64 @@ function kmopts(){$("kmopts").innerHTML=[2,5,10].map(k=>`<button class="opt" typ
 function abrir(id){const d=$(id);try{d.showModal()}catch(e){d.setAttribute("open","")}}
 function cerrar(el){const d=el.closest?el.closest("dialog"):null;if(d){try{d.close()}catch(e){d.removeAttribute("open")}}}
 
+// ---------- Reportar un error ----------
+let rep=null;
+function abrirReporte(tipo,ref){
+  let que,ops;
+  if(tipo==="desc"){const d=DATA.desc[ref];if(!d)return;que=`${d.t} en ${d.c}, ${d.d.map(i=>DIAS[i].toLowerCase()).join(", ")}: ${valorDe(d)}${topeDe(d)?`, tope ${topeDe(d)}`:""} (revisado el ${revDe(d)}).`;ops=["Ya no existe","El monto es otro","El día es otro","El tope es otro","Otra cosa"];rep={tipo,d}}
+  else if(tipo==="st"){const s=DATA.st.find(x=>kSt(x)===ref);if(!s)return;const pr=precio(s);que=`${s.ca} · ${s.di}, ${s.co}. ${fuelName()} ${atenName()}: ${pr?fmt(pr):"sin precio"} en Litra.`;ops=["El precio es otro","La ubicación está mal","Está cerrada","Otra cosa"];rep={tipo,s}}
+  else{que="Cuéntanos qué descuento está mal o cuál falta.";ops=["Falta un descuento","Un descuento está mal","Otra cosa"];rep={tipo:"gen"}}
+  $("repque").textContent=que;
+  $("repops").innerHTML=ops.map((o,i)=>`<label class="chk" for="rp${i}"><input type="radio" name="repop" id="rp${i}" value="${esc(o)}"${i===0?" checked":""}><span>${esc(o)}</span></label>`).join("");
+  $("reptx").value="";
+  $("repnota").textContent=REPORTE_FORM?"No enviamos tus tarjetas ni tu ubicación.":"Se abre GitHub para enviarlo; ahí necesitas una cuenta gratis. No enviamos tus tarjetas ni tu ubicación.";
+  abrir("sh-rep");
+}
+function enviarReporte(){
+  if(!rep)return;
+  const op=(document.querySelector('input[name="repop"]:checked')||{}).value||"Otra cosa",tx=$("reptx").value.trim().slice(0,600);
+  const titulo=rep.tipo==="desc"?`Descuento: ${rep.d.t} en ${rep.d.c} · ${op}`:rep.tipo==="st"?`Bencinera: ${rep.s.ca} ${rep.s.di} (${rep.s.co}) · ${op}`:`Descuentos · ${op}`;
+  const cuerpo=[`Qué está mal: ${op}`,`Sobre: ${$("repque").textContent}`,tx?`Detalle: ${tx}`:"",`Datos de Litra: precios ${DATA.fecha||"sin fecha"}, descuentos de ${DATA.mes||"este mes"}.`].filter(Boolean).join("\n\n");
+  const url=REPORTE_FORM?REPORTE_FORM+encodeURIComponent(titulo+"\n\n"+cuerpo):`${REPO}/issues/new?title=${encodeURIComponent(titulo)}&body=${encodeURIComponent(cuerpo)}`;
+  window.open(url,"_blank","noopener");
+  cerrar($("repenviar"));
+}
+$("repenviar").addEventListener("click",enviarReporte);
+
+// ---------- Aviso del mejor día (en el calendario del teléfono; un sitio sin servidor no puede mandar notificaciones) ----------
+const URL_LITRA=/github\.io$/.test(location.hostname)?location.origin+location.pathname:"https://dcergutz.github.io/Litra/";
+const p2=n=>String(n).padStart(2,"0");
+const icsFecha=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+const icsTxt=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+const icsDoblar=l=>{const o=[];let r=l;while(r.length>60){o.push(r.slice(0,60));r=" "+r.slice(60)}o.push(r);return o.join("\r\n")};
+function eventoMejor(){
+  const m=ultimoMejor;if(!m)return null;
+  const h=+$("avhora").value||8,ahora=new Date();
+  const ini=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate(),h,0,0);
+  let sum=(m.d-ini.getDay()+7)%7;if(sum===0&&ini<=ahora)sum=7;ini.setDate(ini.getDate()+sum);
+  const fin=new Date(ini.getTime()+15*60000);
+  const finMes=new Date(ahora.getFullYear(),ahora.getMonth()+1,0,23,59,0);
+  const rrule=ini<=finMes?`RRULE:FREQ=WEEKLY;BYDAY=${["SU","MO","TU","WE","TH","FR","SA"][m.d]};UNTIL=${icsFecha(finMes)}`:"";
+  const r=m.r,titulo="Litra: hoy te conviene cargar";
+  const det=`${r.b?`Con ${r.b.t} pagas unos ${fmt(r.real)} por litro`:`Pagas unos ${fmt(r.real)} por litro`} de ${fuelName()} en ${r.s.ca} · ${r.s.di} (${r.s.co}). Precios y descuentos cambian: revisa Litra antes de cargar. ${URL_LITRA}`;
+  return {ini,fin,rrule,titulo,det,seRepite:!!rrule,finMes};
+}
+function armarAviso(){
+  const e=eventoMejor();if(!e)return;
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Litra//ES","CALSCALE:GREGORIAN","BEGIN:VEVENT",`UID:litra-${Date.now()}@litra`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART:${icsFecha(e.ini)}`,`DTEND:${icsFecha(e.fin)}`,e.rrule,`SUMMARY:${icsTxt(e.titulo)}`,`DESCRIPTION:${icsTxt(e.det)}`,`URL:${URL_LITRA}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsTxt(e.titulo)}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].filter(Boolean).map(icsDoblar).join("\r\n")+"\r\n";
+  const a=$("avics");
+  if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);
+  const u=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));a.dataset.url=u;a.href=u;
+  if(IOS)a.removeAttribute("download");else a.setAttribute("download","litra-mejor-dia.ics");
+  let g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.titulo)}&details=${encodeURIComponent(e.det)}&dates=${icsFecha(e.ini)}/${icsFecha(e.fin)}&ctz=America/Santiago`;
+  if(e.rrule)g+=`&recur=${encodeURIComponent(e.rrule)}`;
+  $("avgoo").href=g;
+  const dn=DIAS[ultimoMejor.d].toLowerCase();
+  $("avque").textContent=`Te aviso cada ${dn} ${ultimoMejor.donde}, con la bencinera y el precio de hoy.`;
+  $("avnota").textContent=e.seRepite?`El aviso queda en el calendario de tu teléfono y se repite cada ${dn} hasta el ${e.finMes.getDate()} ${MESES[e.finMes.getMonth()]}, porque los descuentos cambian cada mes. El próximo mes vuelve a Litra y agrégalo de nuevo. Litra no puede mandarte notificaciones por su cuenta y no guarda tus datos.`:`El aviso queda en el calendario de tu teléfono para el ${e.ini.getDate()} ${MESES[e.ini.getMonth()]}. Los descuentos cambian cada mes, así que no se repite. Litra no puede mandarte notificaciones por su cuenta y no guarda tus datos.`;
+}
+$("avhora").addEventListener("change",armarAviso);
+
 document.addEventListener("click",e=>{
   const t=e.target;
   if(t.tagName==="DIALOG"){cerrar(t);return}
@@ -576,6 +689,9 @@ document.addEventListener("click",e=>{
   const rb=t.closest("[data-st]");if(rb){const k=rb.dataset.st;abierta=abierta===k?null:k;const y=rb.getBoundingClientRect().top;render();const nb=[...document.querySelectorAll("[data-st]")].find(x=>x.dataset.st===k);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return}
   const vm=t.closest("[data-mas]");if(vm){verN+=10;render();return}
   const fv=t.closest("[data-fav]");if(fv){const k=fv.dataset.fav;st.favs=st.favs.includes(k)?st.favs.filter(x=>x!==k):[...st.favs,k];render();save();return}
+  const rp=t.closest("[data-rep]");if(rp){const v=rp.dataset.rep;cerrar(rp);abrirReporte(v==="gen"?"gen":"desc",+v);return}
+  const rs=t.closest("[data-repst]");if(rs){abrirReporte("st",rs.dataset.repst);return}
+  if(t.closest("[data-aviso]")){armarAviso();abrir("sh-aviso");return}
   const ab=t.closest("[data-about]");if(ab){cerrar(ab);abrir("sh-about");return}
   const l=t.closest("[data-loc]");if(l){const v=l.dataset.loc;if(v===CERCA&&!st.geo){pedirGPS()}else{st.co=v;if(v!==CERCA)geoOff();render()}cerrar(l);return}
   if(t.closest("[data-gps]")){pedirGPS();return}
